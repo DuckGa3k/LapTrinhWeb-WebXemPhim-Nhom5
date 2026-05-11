@@ -4,6 +4,7 @@
         private $PhimModel;
         private $TapPhimModel;
         private $ChiTietTheLoaiModel;
+        private $data = [];
         public function __construct()
         {
             $this->PhimModel = $this->model("admin","PhimModel");
@@ -38,10 +39,14 @@
                 $Phim['thumbnail_public_id'] = CloudinaryHelper::getImageUrl($Phim['thumbnail_public_id']);
                 $Phim['poster_public_id'] = CloudinaryHelper::getImageUrl($Phim['poster_public_id']);
                 $Phim['trailer_public_id'] = CloudinaryHelper::getVideoUrl($Phim['trailer_public_id']);
-                echo '<pre>'; print_r($Phim); echo '</pre>';
+                // echo '<pre>'; print_r($Phim); echo '</pre>';
                 // echo "<a href='{$Phim['thumbnail_public_id']}'>Thumbnail</a><br>";
                 // echo "<a href='{$Phim['poster_public_id']}'>Poster</a><br>";
                 // echo "<a href='{$Phim['trailer_public_id']}'>Trailer</a><br>";
+                $this->data['content'] = "phim/index";
+                $this->data['title'] = "Quản lý phim";
+                $this->data['sub_content']['dsPhim'] = $dsPhim;
+                $this->render("layouts/admin_layout", $this->data);
             }
         }
     }

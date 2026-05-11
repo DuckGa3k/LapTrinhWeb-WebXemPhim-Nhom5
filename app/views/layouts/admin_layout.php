@@ -4,8 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title??"Không tồn tại"?></title>
+    <!-- Thư viện JS được load ở đầu trước khi trang được render -->
+    <?php
+        if(isset($special_link)){
+            foreach($special_link as $link){
+                echo $link;
+            }
+        }
+    ?>
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/admin/css/bootstrap.css">
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/admin/css/font.css">
+    <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/admin/css/sidebar.css">
+    <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/admin/css/layout.css">
     <?php
         if(isset($css_cdn)){
             foreach($css_cdn as $link){
@@ -20,19 +30,30 @@
             }
         }
     ?>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Do file này sẽ được hiển thị trong class Controller nên có thể dùng $this->render() -->
-    <?php $this->render("admin/blocks/header") ?>
+    
+    <div class="d-flex" id="wrapper">
+        <?php $this->render("admin/blocks/sidebar") ?>
+        <div id="page-content-wrapper" class="w-100">
+            <?php 
+                $this->render("admin/blocks/header", $sub_content??[]);
+                $this->render("admin/" . ($content??"dashboard/index"), $sub_content??[]); 
+                $this->render("admin/blocks/footer");
+            ?>
+        </div>
+    </div>
      <!-- $sub_content ở đây thực chất là 1 biến mảng sau khi extract($data)
       Còn $content xác định xem file nào sẽ được mở -->
-    <?php 
-        $this->render("admin/" . $content, $sub_content) 
-    ?>
-    <?php $this->render("admin/blocks/footer") ?>
+    <script>
+        // Nhúng giá trị PHP vào JS
+        const WEB_ROOT = '<?php echo _WEB_ROOT; ?>';
+    </script>
     <script src="<?php echo _WEB_ROOT . "/public/assets/admin/js/bootstrap.bundle.js" ?>"></script>
+    <script src="<?php echo _WEB_ROOT . "/public/assets/admin/js/sidebar.js" ?>"></script>
     <?php
         if(isset($js_cdn)){
             foreach($js_cdn as $link){

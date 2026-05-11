@@ -7,4 +7,9 @@
             $this->data = $this->query($sql, [], true)->fetchAll();
             return $this->data;
         }
+        public function laySoPhimTheoQuocGia($ma_quoc_gia){
+            $sql = "SELECT COUNT(Maphim) as soluong FROM {$this->table} WHERE Maquocgia = :ma_quoc_gia";
+            $this->data = $this->query($sql, [":ma_quoc_gia"=>$ma_quoc_gia], true)->fetch();
+            return $this->data['soluong'];
+        }
     }

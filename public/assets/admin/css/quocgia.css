@@ -1,0 +1,23 @@
+#add-container, #search-form{
+    margin: auto;
+    width: 95%;
+}
+@media screen and (min-width: 576px) {
+    #add-container, #search-form{
+        width: 80%;
+    }
+}
+@media screen and (min-width: 992px) {
+    #search-form{
+        width: 75%;
+    }
+    #add-container{
+        width: 50%;
+        margin-left: 2em;
+    }
+}
+@media screen and (min-width: 1200px) {
+    #add-container{
+        width: 40%;
+    }
+}
