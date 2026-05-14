@@ -1,0 +1,94 @@
+/* Tinh chỉnh tiêu đề thể loại */
+.category-header h1 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.category-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: #0d6efd; /* Màu xanh chủ đạo của bạn */
+    border-radius: 2px;
+}
+
+/* Hiệu ứng Movie Card */
+.movie-card {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.movie-poster-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 2/3; /* Giữ tỷ lệ ảnh chuẩn poster */
+}
+
+.movie-poster-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Lớp phủ đen mờ khi hover */
+.movie-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movie-overlay i {
+    color: #fff;
+    font-size: 3rem;
+    transform: scale(0.5);
+    transition: transform 0.3s ease;
+}
+
+/* Hiệu ứng khi Hover */
+.movie-card:hover .movie-poster-wrapper img {
+    transform: scale(1.1); /* Phóng to ảnh nhẹ */
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+.movie-card:hover .movie-overlay i {
+    transform: scale(1);
+}
+
+.movie-card:hover .movie-title {
+    color: #0d6efd !important; /* Đổi màu chữ khi hover */
+}
+
+.movie-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color 0.2s;
+}
+
+/* Responsive tinh chỉnh */
+@media (max-width: 576px) {
+    .category-header h1 {
+        font-size: 1.4rem;
+    }
+}
+.body{
+   background-color: red !important;
+}

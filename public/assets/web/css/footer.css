@@ -1,0 +1,103 @@
+/* ================= FOOTER ================= */
+
+footer {
+    position: relative;
+    overflow: hidden;
+}
+
+/* nền logo mờ giữa footer */
+footer::before{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background-image: url("../images/logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* logo */
+footer h2{
+    letter-spacing: 1px;
+}
+
+/* social button */
+footer .rounded-circle{
+    transition: all 0.3s ease;
+}
+
+footer .rounded-circle:hover{
+    transform: translateY(-3px);
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+/* menu link */
+footer .fw-semibold{
+    position: relative;
+    transition: 0.3s;
+}
+
+footer .fw-semibold::after{
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background-color: #ffc107;
+    transition: 0.3s;
+}
+
+footer .fw-semibold:hover{
+    color: #ffc107 !important;
+}
+
+footer .fw-semibold:hover::after{
+    width: 100%;
+}
+
+/* app button */
+footer .border{
+    background-color: rgba(255,255,255,0.03);
+    transition: all 0.3s ease;
+}
+
+footer .border:hover{
+    transform: translateY(-4px);
+    border-color: #ffc107 !important;
+    background-color: rgba(255,193,7,0.08);
+}
+
+/* text */
+footer p{
+    font-size: 15px;
+}
+
+/* mobile */
+@media screen and (max-width: 768px){
+
+    footer h2{
+        font-size: 24px;
+    }
+
+    footer .d-flex.flex-wrap.gap-4{
+        gap: 15px !important;
+    }
+
+    footer .rounded-circle{
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    footer::before{
+        width: 300px;
+        height: 300px;
+    }
+}
