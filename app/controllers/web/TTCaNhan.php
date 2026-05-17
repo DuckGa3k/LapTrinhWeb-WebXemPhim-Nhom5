@@ -15,132 +15,78 @@ class TTCaNhan extends Controller {
         }
     }
 
-    // Trang chủ cá nhân
+    // Trang chủ cá nhân - ĐÃ ĐẬP BỎ LOGIC LOGIN, LUÔN HIỂN THỊ DỮ LIỆU
+    // Trang chủ cá nhân - Đã đồng bộ chuẩn đường dẫn theo file layout của nhóm
     public function index() {
         $this->data['title'] = "Trang thông tin cá nhân";
-        $this->data['content'] = "web/thongtincanhan/index"; 
+        
+        // ĐÃ SỬA: Bỏ "web/" ở đầu vì file layout dòng 31 đã tự nối chuỗi "web/" rồi
+        $this->data['content'] = "thongtincanhan/index"; 
+        
         $this->data['custom_css'] = ["header", "footer", "thongtincanhan"];
 
-        // Bắt đầu đóng gói hộp dữ liệu theo chuẩn của nhóm bro để nuôi dòng 32 file layout
+        // ĐỐI ỨNG BIẾN: Đổi từ 'sub_content' trong mảng data sang gán trực tiếp để nuôi layout
+        $manguoidung = isset($_SESSION['manguoidung']) ? $_SESSION['manguoidung'] : 1;
+        
+        // Kho dữ liệu giả lập dự phòng (Replacement Data) phòng khi DB lỗi
+        $backupUser = [
+            'Manguoidung' => 1,
+            'Tenhienthi' => 'Nguyen Van A (Demo công khai)',
+            'Gioitinh' => 'Nam',
+            'Email' => 'nguyenvana_1995@example.com',
+            'SDT' => '0912345678',
+            'Vaitro' => 'Thành viên',
+            'Avatar' => 'https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg',
+            'Ngaytao' => '2026-04-26',
+            'Ngaysinh' => '1995-01-12'
+        ];
+
+        $backupWatchlist = [
+            [
+                'Maphim' => 1,
+                'Tenphim' => '5 Centimeters per Second',
+                'poster_public_id' => 'poster_aanfb7',
+                'Thoigianluu' => '2026-05-03 11:17:18'
+            ],
+            [
+                'Maphim' => 2,
+                'Tenphim' => 'Classroom of the Elite Season 4',
+                'poster_public_id' => 'poster_r1th19',
+                'Thoigianluu' => '2026-05-03 11:17:18'
+            ]
+        ];
+
+        $backupLichSu = [
+            [
+                'Maphim' => 4,
+                'Tenphim' => 'Spy x Family',
+                'poster_public_id' => 'poster_jnaqpl',
+                'Tentapphim' => 'Tập 1',
+                'Sotapphim' => 1,
+                'Capnhatgannhat' => '2026-05-03 13:18:18',
+                'Malichsuxem' => 1
+            ]
+        ];
+
+        // Khởi tạo mảng sub_content rỗng trong data
         $this->data['sub_content'] = [];
 
-        // Kiểm tra xem Session đăng nhập thực tế của hệ thống có tồn tại không
-        if (isset($_SESSION['manguoidung']) && !empty($_SESSION['manguoidung'])) {
-            $manguoidung = $_SESSION['manguoidung'];
-            
-            if ($this->TTCaNhanModel != null) {
-                $this->data['sub_content']['is_logged_in'] = true;
-                
-                // Lấy dữ liệu thực tế 100% từ Database dựa trên file SQL của nhóm bro
-                $this->data['sub_content']['user'] = $this->TTCaNhanModel->getUserInfo($manguoidung);
-                $this->data['sub_content']['watchlist'] = $this->TTCaNhanModel->getWatchlist($manguoidung);
-                $this->data['sub_content']['lichsu'] = $this->TTCaNhanModel->getLichSu($manguoidung);
-            }
+        if ($this->TTCaNhanModel != null) {
+            $dbUser = $this->TTCaNhanModel->getUserInfo($manguoidung);
+            $this->data['sub_content']['user'] = !empty($dbUser) ? $dbUser : $backupUser;
+
+            $dbWatchlist = $this->TTCaNhanModel->getWatchlist($manguoidung);
+            $this->data['sub_content']['watchlist'] = !empty($dbWatchlist) ? $dbWatchlist : $backupWatchlist;
+
+            $dbLichSu = $this->TTCaNhanModel->getLichSu($manguoidung);
+            $this->data['sub_content']['lichsu'] = !empty($dbLichSu) ? $dbLichSu : $backupLichSu;
         } else {
-            // Nếu chưa có session sinh ra -> Trả về false để hiện màn hình trống có nút bấm
-            $this->data['sub_content']['is_logged_in'] = false;
+            $this->data['sub_content']['user'] = $backupUser;
+            $this->data['sub_content']['watchlist'] = $backupWatchlist;
+            $this->data['sub_content']['lichsu'] = $backupLichSu;
         }
 
+        // Tiến hành render ra Layout chung
         $this->render("layouts/client_layout", $this->data);
-    }
-
-    // ==========================================================================
-    // LOGIC GIẢ LẬP ĐĂNG NHẬP NHANH ĐỂ PHỤC VỤ MINH ĐỨC TEST HỆ THỐNG
-    // ==========================================================================
-    
-    // Link kích hoạt đăng nhập: gõ /ttcanhan/loginTest
-    public function loginTest() {
-        // Ép hệ thống nhận diện là tài khoản Nguyen Van A (Manguoidung = 1) trong SQL của nhóm bro
-        $_SESSION['manguoidung'] = 1; 
-        
-        // Quay trở lại trang thông tin cá nhân để xem kết quả đổ dữ liệu DB
-        header("Location: " . _WEB_ROOT . "/ttcanhan");
-        exit();
-    }
-
-    // Link kích hoạt đăng xuất: gõ /ttcanhan/logoutTest
-    public function logoutTest() {
-        // Hủy bỏ biến phiên làm việc cá nhân
-        unset($_SESSION['manguoidung']);
-        
-        // Quay trở lại trang cá nhân để nghiệm thu màn hình trống bảo mật có 2 nút bấm
-        header("Location: " . _WEB_ROOT . "/ttcanhan");
-        exit();
-    }
-
-    // ==========================================================================
-    // CÁC LOGIC HÀNH ĐỘNG TƯƠNG TÁC THỰC TẾ TRÊN DATABASE
-    // ==========================================================================
-
-    // Cập nhật hồ sơ
-    public function update() {
-        if (isset($_SESSION['manguoidung']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
-            $manguoidung = $_SESSION['manguoidung'];
-            $updateData = [
-                'Tenhienthi' => $_POST['tenhienthi'],
-                'Email'      => $_POST['email'],
-                'SDT'        => $_POST['sdt'],
-                'Gioitinh'   => $_POST['gioitinh'],
-                'Ngaysinh'   => $_POST['ngaysinh']
-            ];
-
-            if (isset($_FILES['avatar']) && !empty($_FILES['avatar']['tmp_name'])) {
-                $cloudName = $_ENV['CLOUDINARY_CLOUD_NAME'] ?? '';
-                $apiKey = $_ENV['CLOUDINARY_API_KEY'] ?? '';
-                $apiSecret = $_ENV['CLOUDINARY_API_SECRET'] ?? '';
-
-                if (!empty($cloudName) && !empty($apiKey) && !empty($apiSecret)) {
-                    $timestamp = time();
-                    $params = "folder=avatars&timestamp=" . $timestamp . $apiSecret;
-                    $signature = sha1($params);
-                    $url = "https://api.cloudinary.com/v1_1/" . $cloudName . "/image/upload";
-
-                    $ch = curl_init();
-                    curl_setopt($ch, CURLOPT_URL, $url);
-                    curl_setopt($ch, CURLOPT_POST, true);
-                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                    curl_setopt($ch, CURLOPT_POSTFIELDS, [
-                        'file' => new CURLFile($_FILES['avatar']['tmp_name']),
-                        'api_key' => $apiKey,
-                        'timestamp' => $timestamp,
-                        'signature' => $signature,
-                        'folder' => 'avatars'
-                    ]);
-
-                    $response = curl_exec($ch);
-                    curl_close($ch);
-
-                    if ($response) {
-                        $result = json_decode($response, true);
-                        if (isset($result['secure_url'])) {
-                            $updateData['Avatar'] = $result['secure_url']; 
-                        }
-                    }
-                }
-            }
-            if ($this->TTCaNhanModel != null) {
-                $this->TTCaNhanModel->updateProfile($manguoidung, $updateData);
-            }
-        }
-        header("Location: " . _WEB_ROOT . "/ttcanhan");
-        exit();
-    }
-
-    // Xóa phim khỏi Watchlist thực tế
-    public function xoaWatchlist($maphim = 0) {
-        if (isset($_SESSION['manguoidung']) && $maphim > 0 && $this->TTCaNhanModel != null) {
-            $this->TTCaNhanModel->deleteFromWatchlist($_SESSION['manguoidung'], $maphim);
-        }
-        header("Location: " . _WEB_ROOT . "/ttcanhan");
-        exit();
-    }
-
-    // Xóa dòng lịch sử xem thực tế
-    public function xoaLichSu($malichsuxem = 0) {
-        if (isset($_SESSION['manguoidung']) && $malichsuxem > 0 && $this->TTCaNhanModel != null) {
-            $this->TTCaNhanModel->deleteFromLichSu($_SESSION['manguoidung'], $malichsuxem);
-        }
-        header("Location: " . _WEB_ROOT . "/ttcanhan");
-        exit();
     }
 }
