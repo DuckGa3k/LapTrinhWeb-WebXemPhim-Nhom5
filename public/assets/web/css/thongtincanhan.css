@@ -1,0 +1,358 @@
+:root {
+  --movie-bg-main: #141414;
+  --movie-bg-card: #1f1f1f;
+  --movie-bg-input: #2d2d2d;
+  --movie-text-white: #ffffff;
+  --movie-text-muted: #aaaaaa;
+
+  /* ĐÃ SỬA: Ép đúng mã màu #007bff bốc từ ảnh nút Đăng ký của bro */
+  --movie-primary: #007bff;
+
+  --movie-warn: #ffb830;
+  --movie-radius: 12px;
+}
+/* Đảm bảo giao diện ăn nhập theo phong cách Dark Mode toàn trang */
+body {
+  background-color: var(--movie-bg-main) !important;
+  color: var(--movie-text-white) !important;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.profile-main-container {
+  max-width: 1240px;
+  margin: 15px auto !important; /* ĐÃ SỬA: Giảm từ 40px xuống 15px để khít với Header/Footer */
+  padding: 0 20px;
+  box-sizing: border-box;
+  background-color: var(--movie-bg-main);
+  color: var(--movie-text-white);
+}
+
+.profile-layout-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 992px) {
+  .profile-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SIDEBAR CARD THÔNG TIN */
+.profile-info-card {
+  background: var(--movie-bg-card) !important;
+  border-radius: var(--movie-radius);
+  padding: 20px 25px !important; /* ĐÃ SỬA: Giảm padding để hộp gọn hơn, không đẩy sát xuống dưới */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2b2b2b;
+}
+
+.profile-avatar-container {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 20px;
+}
+
+.profile-user-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--movie-primary);
+}
+
+.profile-upload-badge {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: var(--movie-primary);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.profile-upload-badge:hover {
+  transform: scale(1.1);
+}
+
+.profile-user-name {
+  text-align: center;
+  margin-bottom: 5px;
+  font-size: 1.4rem;
+  color: var(--movie-text-white);
+}
+
+.profile-user-status {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.profile-role-tag {
+  background: rgba(
+    0,
+    123,
+    255,
+    0.15
+  ) !important; /* ĐÃ SỬA: Nền mờ màu xanh ăn theo #007bff */
+  color: var(--movie-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* CẤU TRÚC ĐỔ LƯỚI FORM INPUT */
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.profile-group-full {
+  grid-column: span 2;
+}
+
+.profile-input-group label {
+  display: block;
+  color: var(--movie-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.profile-input-group input,
+.profile-input-group select {
+  width: 100%;
+  background: var(--movie-bg-input);
+  border: 1px solid #3d3d3d;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #fff;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.profile-input-group input:focus,
+.profile-input-group select:focus {
+  border-color: var(--movie-primary) !important;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5) !important; /* Đổ bóng xanh khi focus */
+}
+.profile-btn-submit {
+  width: 100%;
+  background: var(--movie-primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.profile-btn-submit:hover {
+  background: #0056b3 !important; /* ĐÃ SỬA: Khi hover sẽ chuyển sang tông xanh đậm hơn một chút cho chuẩn bài UX */
+}
+
+/* KHỐI NỘI DUNG PHẢI */
+.profile-section-box {
+  background: var(--movie-bg-card);
+  border-radius: var(--movie-radius);
+  padding: 20px !important; /* ĐÃ SỬA: Giảm từ 25px xuống 20px */
+  margin-bottom: 20px !important; /* ĐÃ SỬA: Giảm khoảng cách giữa Kho Phim Tủ và Lịch Sử */
+  border: 1px solid #2b2b2b;
+  box-sizing: border-box;
+}
+
+.profile-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0 !important;
+  margin-bottom: 15px !important; /* ĐÃ SỬA: Thu hẹp khoảng cách với lưới phim bên dưới */
+  border-bottom: 1px solid #2b2b2b;
+  padding-bottom: 10px !important;
+}
+
+.profile-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px !important; /* ĐÃ SỬA: Giảm khoảng cách bao quanh các section bên cột phải */
+}
+
+.profile-section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.text-danger {
+  color: var(--movie-primary);
+}
+.text-warning {
+  color: var(--movie-warn);
+}
+.profile-section-count {
+  color: var(--movie-text-muted);
+  font-size: 0.9rem;
+}
+
+/* LƯỚI CARD WATCHLIST */
+.profile-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.profile-movie-card {
+  background: #171717;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.profile-movie-card:hover {
+  transform: translateY(-5px);
+}
+
+.profile-card-thumb {
+  position: relative;
+  aspect-ratio: 2/3;
+  background: #222;
+}
+.profile-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0;
+  transition: 0.3s;
+}
+.profile-movie-card:hover .profile-card-overlay {
+  opacity: 1;
+}
+
+.profile-btn-play {
+  background: var(--movie-primary);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.profile-btn-delete-item {
+  background: rgba(255, 255, 255, 0.2);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.profile-btn-delete-item:hover {
+  background: var(--movie-primary);
+}
+
+.profile-card-info {
+  padding: 10px;
+}
+.profile-movie-title {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--movie-text-white);
+}
+.profile-movie-meta {
+  font-size: 0.75rem;
+  color: var(--movie-text-muted);
+}
+
+/* DANH SÁCH DÒNG LỊCH SỬ */
+.profile-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.profile-history-item {
+  display: flex;
+  align-items: center;
+  background: #171717;
+  padding: 12px;
+  border-radius: 8px;
+  gap: 15px;
+  position: relative;
+}
+.profile-history-thumb {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.profile-history-info {
+  flex: 1;
+}
+.profile-history-name {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--movie-text-white);
+}
+.profile-ep-badge {
+  background: #333;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--movie-warn);
+}
+.profile-history-time {
+  font-size: 0.8rem;
+  color: var(--movie-text-muted);
+  margin-top: 5px;
+}
+
+.profile-btn-remove-history {
+  background: transparent;
+  border: none;
+  color: var(--movie-text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.profile-btn-remove-history:hover {
+  color: var(--movie-primary);
+}
+
+.profile-empty-state {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--movie-text-muted);
+}
+.profile-empty-state i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #333;
+}
