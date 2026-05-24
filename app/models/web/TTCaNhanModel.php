@@ -1,112 +1,163 @@
 <?php
+
 class TTCaNhanModel extends Model {
-    
-    // ĐẶT CODE Ở ĐÂY: Khai báo tường minh để PHP 8.2+ không báo lỗi tạo thuộc tính động
-    public $db;
 
-    // Hàm khởi tạo để ép kiểm tra thuộc tính kết nối DB của hệ thống
     public function __construct() {
-        // Nếu class cha (Model) có hàm __construct để nạp DB, mình phải gọi lại nó
-        if (method_exists('Model', '__construct')) {
-            parent::__construct();
-        }
-        
-        // Bây giờ dòng này hoàn toàn hợp lệ và không bị dính Deprecated nữa
-        if (!isset($this->db) || $this->db === null) {
-            $this->db = null;
-        }
+
+        parent::__construct();
     }
 
-    // Lấy thông tin tài khoản người dùng dựa trên mã ID
+    // =========================
+    // USER INFO
+    // =========================
+
     public function getUserInfo($manguoidung) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('nguoidung')
-                    ->where('Manguoidung', '=', $manguoidung)
-                    ->first();
-            } catch (Exception $e) {
-                return []; 
-            }
-        }
-        return [];
+
+        $sql = "SELECT *
+                FROM nguoidung
+                WHERE Manguoidung = ?";
+
+        $statement =
+            $this->query($sql, [$manguoidung], true);
+
+        $result =
+            $statement->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result : [];
     }
 
-    // Cập nhật thông tin hồ sơ vào cơ sở dữ liệu
-    public function updateProfile($manguoidung, $data) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('nguoidung')
-                    ->where('Manguoidung', '=', $manguoidung)
-                    ->update($data);
-            } catch (Exception $e) {
-                return false;
-            }
+    public function updateUser($manguoidung, $data) {
+
+        $sql = "UPDATE nguoidung
+
+                SET
+
+                    Tenhienthi = ?,
+
+                    Email = ?,
+
+                    SDT = ?,
+
+                    Gioitinh = ?,
+
+                    Ngaysinh = ?";
+
+        $params = [
+
+            $data['Tenhienthi'],
+
+            $data['Email'],
+
+            $data['SDT'],
+
+            $data['Gioitinh'],
+
+            $data['Ngaysinh']
+        ];
+
+        // Có avatar mới thì update
+        if (!empty($data['Avatar'])) {
+
+            $sql .= ", Avatar = ?";
+
+            $params[] = $data['Avatar'];
         }
-        return false;
+
+        $sql .= " WHERE Manguoidung = ?";
+
+        $params[] = $manguoidung;
+
+        return $this->query($sql, $params);
     }
 
-    // Lấy danh sách phim lưu (Watchlist) của người dùng
+    // =========================
+    // WATCHLIST
+    // =========================
+
     public function getWatchlist($manguoidung) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('chitietwatchlist as w')
-                    ->select('p.Maphim, p.Tenphim, p.poster_public_id, w.Thoigianluu')
-                    ->join('phim as p', 'w.Maphim = p.Maphim')
-                    ->where('w.Manguoidung', '=', $manguoidung)
-                    ->orderBy('w.Thoigianluu', 'DESC')
-                    ->get();
-            } catch (Exception $e) {
-                return [];
-            }
-        }
-        return [];
+
+        $sql = "SELECT
+
+                    p.Maphim,
+
+                    p.Tenphim,
+
+                    p.poster_public_id,
+
+                    w.Thoigianluu
+
+                FROM chitietwatchlist w
+
+                INNER JOIN phim p
+                    ON w.Maphim = p.Maphim
+
+                WHERE w.Manguoidung = ?
+
+                ORDER BY w.Thoigianluu DESC";
+
+        $statement =
+            $this->query($sql, [$manguoidung], true);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Xóa bộ phim khỏi danh sách Watchlist thực tế
-    public function deleteFromWatchlist($manguoidung, $maphim) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('chitietwatchlist')
-                    ->where('Manguoidung', '=', $manguoidung)
-                    ->where('Maphim', '=', $maphim)
-                    ->delete();
-            } catch (Exception $e) {
-                return false;
-            }
-        }
-        return false;
+    public function deleteWatchlist($manguoidung, $maphim) {
+
+        $sql = "DELETE FROM chitietwatchlist
+
+                WHERE Manguoidung = ?
+
+                AND Maphim = ?";
+
+        return $this->query($sql, [$manguoidung, $maphim]);
     }
 
-    // Lấy lịch sử xem (Join lồng: lichsuxem -> tapphim -> phim)
+    // =========================
+    // HISTORY
+    // =========================
+
     public function getLichSu($manguoidung) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('lichsuxem as l')
-                    ->select('p.Maphim, p.Tenphim, p.poster_public_id, t.Tentapphim, t.Sotapphim, l.Capnhatgannhat, l.Malichsuxem')
-                    ->join('tapphim as t', 'l.Matapphim = t.Matapphim')
-                    ->join('phim as p', 't.Maphim = p.Maphim')
-                    ->where('l.Manguoidung', '=', $manguoidung)
-                    ->orderBy('l.Capnhatgannhat', 'DESC')
-                    ->get();
-            } catch (Exception $e) {
-                return [];
-            }
-        }
-        return [];
+
+        $sql = "SELECT
+
+                    l.Malichsuxem,
+
+                    l.Capnhatgannhat,
+
+                    p.Maphim,
+
+                    p.Tenphim,
+
+                    p.poster_public_id,
+
+                    t.Tentapphim,
+
+                    t.Sotapphim
+
+                FROM lichsuxem l
+
+                INNER JOIN tapphim t
+                    ON l.Matapphim = t.Matapphim
+
+                INNER JOIN phim p
+                    ON t.Maphim = p.Maphim
+
+                WHERE l.Manguoidung = ?
+
+                ORDER BY l.Capnhatgannhat DESC";
+
+        $statement =
+            $this->query($sql, [$manguoidung], true);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Xóa dòng lịch sử xem phim cụ thể
-    public function deleteFromLichSu($manguoidung, $malichsuxem) {
-        if ($this->db && method_exists($this->db, 'table')) {
-            try {
-                return $this->db->table('lichsuxem')
-                    ->where('Manguoidung', '=', $manguoidung)
-                    ->where('Malichsuxem', '=', $malichsuxem)
-                    ->delete();
-            } catch (Exception $e) {
-                return false;
-            }
-        }
-        return false;
+    public function deleteLichSu($malichsu) {
+
+        $sql = "DELETE FROM lichsuxem
+
+                WHERE Malichsuxem = ?";
+
+        return $this->query($sql, [$malichsu]);
     }
 }
