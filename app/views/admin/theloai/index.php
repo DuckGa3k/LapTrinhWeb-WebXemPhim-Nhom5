@@ -37,23 +37,23 @@ class="input-group my-3">
   <small id="error-ten-the-loai" class="text-danger"></small>
 </div>
 
-<table id="table-the-loai" class="table table-bordered border-dark table-hover mx-auto mt-2 text-center align-middle" style="width: 90%">
+<table id="table-the-loai" class="table table-hover mx-auto mt-2 text-start align-middle" style="width: 95%">
   <thead>
     <tr>
       <th scope="col">STT</th>
       <th scope="col">Tên thể loại</th>
-      <th scope="col">Hành động</th>
+      <th scope="col" class="text-center">Hành động</th>
     </tr>
   </thead>
   <tbody>
     <?php foreach($dsTheLoai as $index=>$theloai){ ?>
     <tr>
-      <td scope="row" style="width: 100px;"><?php echo $stt; ?></td>
+      <td scope="row" style="width: 80px;"><?php echo $stt; ?></td>
       <td scope="row"><?php echo isset($theloai['Tentheloai'])?htmlspecialchars($theloai['Tentheloai']):""; ?></td>
       <td scope="row" style="width: 150px;">
-        <div class="dropdown">
-          <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-            Tùy chọn
+        <div class="dropdown d-flex justify-content-center">
+          <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <li><button class="dropdown-item btn-edit" data-ma-the-loai="<?php echo htmlspecialchars($theloai['Matheloai']); ?>" data-ten-the-loai="<?php echo htmlspecialchars($theloai['Tentheloai']); ?>">Chỉnh sửa</button></li>

@@ -8,12 +8,9 @@
         <div class="ms-auto d-flex align-items-center">
             <div class="dropdown">
                 <a href="#" class="text-white text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown">
-                    <i class="fas fa-user-circle me-2"></i><span class="d-none d-md-inline">Xin chào, Giáo viên <?php echo isset($ten_admin)?htmlspecialchars($ten_admin):"Không tồn tại"; ?></span>
+                    <i class="fas fa-user-circle me-2"></i><span class="d-none d-md-inline">Xin chào, Admin</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2"></i> Hồ sơ</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-key me-2"></i> Đổi mật khẩu</a></li>
-                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
                 </ul>
             </div>

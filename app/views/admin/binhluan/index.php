@@ -66,7 +66,7 @@
   <small id="error-ten-the-loai" class="text-danger"></small>
 </div>
 
-<table id="table-binh-luan" class="table table-bordered table-hover mx-auto mt-2 text-center align-middle" style="width: 95%">
+<table id="table-binh-luan" class="table table-hover mx-auto mt-2 text-start align-middle" style="width: 95%">
   <thead>
     <tr>
       <th scope="col">STT</th>
@@ -74,9 +74,8 @@
       <th scope="col">Phim</th>
       <th scope="col">Nội dung</th>
       <th scope="col">Thời gian</th>
-      <th scope="col">Trạng thái</th>
-      <th scope="col">Bình luận cha</th>
-      <th scope="col">Hành động</th>
+      <th scope="col" class="text-center">Trạng thái</th>
+      <th scope="col" class="text-center">Hành động</th>
     </tr>
   </thead>
   <tbody>
@@ -87,7 +86,7 @@
       <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($binhluan['Tenphim'])?htmlspecialchars($binhluan['Tenphim']):""; ?></td>
       <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($binhluan['Noidung'])?htmlspecialchars($binhluan['Noidung']):""; ?></td>
       <td scope="row"><?php echo isset($binhluan['Ngaytao'])?time_elapsed_string($binhluan['Ngaytao']):"" ?></td>
-      <td scope="row"><?php 
+      <td scope="row" class="text-center"><?php 
         if(isset($binhluan['Trangthai'])){
             if($binhluan['Trangthai'] == 0){
               echo '<i class="fa-solid fa-eye-slash" title="Đã ẩn"></i>';
@@ -98,15 +97,14 @@
           echo "";
         }
       ?></td>
-      <td scope="row"><?php echo isset($binhluan['Mabinhluancha'])?htmlspecialchars($binhluan['Mabinhluancha']):""; ?></td>
       <td scope="row" style="width: 150px;">
-        <div class="dropdown">
-          <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-            Tùy chọn
+        <div class="dropdown d-flex justify-content-center">
+          <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <!-- <li><button class="dropdown-item btn-edit" data-ma-binh-luan="<?php echo htmlspecialchars($binhluan['Mabinhluan']); ?>" data-noi-dung="<?php echo htmlspecialchars($binhluan['Noidung']); ?>">Thay đổi trạng thái</button></li> -->
-            <li><button class="dropdown-item btn-view-detail">Xem đầy đủ bình luận</button></li>
+            <li><button class="dropdown-item btn-view-detail">Xem đầy đủ cuộc trò chuyện</button></li>
             <?php 
             if($binhluan['Trangthai'] == 0){
               echo '<li><button class="dropdown-item btn-show">Hiện bình luận</button></li>';

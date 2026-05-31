@@ -1,0 +1,34 @@
+#table-phim .dropdown-toggle::after, #filter-form .dropdown-toggle::after {
+    display: none;
+}
+/* Giới hạn chiều cao menu dữ liệu và tạo thanh cuộn mượt */
+#filter-form .dropdown-menu {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.075); /* Tạo bóng đổ nhẹ cho sang */
+    border: 1px solid #e9ecef;
+}
+
+/* Định dạng từng dòng chứa checkbox */
+#filter-form .dropdown-menu li {
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Hiệu ứng khi di chuột vào dòng */
+#filter-form .dropdown-menu li:hover {
+    background-color: #f8f9fa; /* Màu nền xám nhạt nhẹ nhàng */
+    color: #0d6efd; /* Đổi màu chữ sang màu xanh Bootstrap */
+}
+
+/* Định dạng khoảng cách cho ô checkbox */
+#filter-form .dropdown-menu li input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}

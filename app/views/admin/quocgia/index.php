@@ -36,12 +36,12 @@ class="input-group my-3 mx-auto w-75">
   </div>
   <small id="error-ten-quoc-gia" class="text-danger"></small>
 </div>
-<table id="table-quoc-gia" class="table table-bordered border-dark table-hover mx-auto mt-2 text-center align-middle" style="width: 90%">
+<table id="table-quoc-gia" class="table table-hover mx-auto mt-2 text-start align-middle" style="width: 95%">
   <thead>
     <tr>
       <th scope="col">STT</th>
       <th scope="col">Tên quốc gia</th>
-      <th scope="col">Hành động</th>
+      <th scope="col" class="text-center">Hành động</th>
     </tr>
   </thead>
   <tbody>
@@ -50,9 +50,9 @@ class="input-group my-3 mx-auto w-75">
       <td scope="row" style="width: 100px;"><?php echo $stt; ?></td>
       <td scope="row"><?php echo isset($quocgia['Tenquocgia'])?htmlspecialchars($quocgia['Tenquocgia']):""; ?></td>
       <td scope="row" style="width: 150px;">
-        <div class="dropdown">
-          <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-            Tùy chọn
+        <div class="dropdown d-flex justify-content-center">
+          <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <li><button class="dropdown-item btn-edit" data-ma-quoc-gia="<?php echo htmlspecialchars($quocgia['Maquocgia']); ?>" data-ten-quoc-gia="<?php echo htmlspecialchars($quocgia['Tenquocgia']); ?>">Chỉnh sửa</button></li>

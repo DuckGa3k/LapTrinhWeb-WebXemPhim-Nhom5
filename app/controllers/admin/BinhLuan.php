@@ -10,6 +10,7 @@
             $this->data['content'] = "binhluan/index";
             $this->data['title'] = "Quản lý bình luận";
             $this->data['custom_css'][0] = 'pagination';
+            $this->data['custom_css'][1] = 'binhluan';
             $this->data['custom_js'][0] = 'pagination';
             // Tạo điều kiện lọc
             $search_conditions = [];
@@ -18,7 +19,7 @@
             //         array_push($search_conditions, ['Tentheloai',"LIKE",htmlspecialchars(trim($_GET['ten-the-loai']))]);
             // }
             // Tạo phân trang
-            $so_ban_ghi_moi_trang = 10;
+            $so_ban_ghi_moi_trang = 5;
             $so_binh_luan = $this->BinhLuanModel->laySoBanGhi($search_conditions);
             $so_trang = ceil($so_binh_luan/$so_ban_ghi_moi_trang);
             $this->data['sub_content']['pagination_info']['so_ban_ghi_moi_trang'] = $so_ban_ghi_moi_trang;

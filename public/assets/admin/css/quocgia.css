@@ -1,3 +1,6 @@
+#table-quoc-gia .dropdown-toggle::after {
+    display: none;
+}
 #add-container, #search-form{
     margin: auto;
     width: 95%;

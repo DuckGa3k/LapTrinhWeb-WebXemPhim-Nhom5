@@ -2,6 +2,11 @@
     class TheLoaiModel extends Model{
         private $table = "theloai";
         private $data;
+        public function layToanBoTheLoai(){
+            $sql = "SELECT * FROM {$this->table}";
+            $this->data = $this->query($sql, [], true)->fetchAll();
+            return $this->data;
+        }
         public function layDSTheLoai($so_ban_ghi_moi_trang = 10, $trang = 1, $search_conditions = []){
             //search_conditions là 1 mảng có dạng [[0]=>[[0]=>"Tên cột",[1]=>"Phép toán",[2]=>"Giá trị"], [1]=>[[0]=>"Tên cột", [1]=>"Phép toán", [2]=>"Giá trị"]]
             //ví dụ [[0]=>["Hoten","LIKE","Nguyen An"], [1]=>["Gioitinh","=","Nam"]]

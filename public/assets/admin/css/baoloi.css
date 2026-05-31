@@ -1,0 +1,3 @@
+#table-bao-loi .dropdown-toggle::after {
+    display: none;
+}
