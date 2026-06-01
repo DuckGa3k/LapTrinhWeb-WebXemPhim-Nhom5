@@ -1,15 +1,28 @@
 <?php
+require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 class TrangChu extends Controller
 {
     private $data = [];
+    private $trangChuModel;
 
     public function __construct()
     {
-        // có thể load model nếu cần
+        $this->trangChuModel = $this->model("web", "TrangChuModel");
     }
 
     public function index()
     {
+        // Lấy danh sách 12 phim mới nhất
+        $phims = $this->trangChuModel->layDanhSachPhim(12);
+
+        // Chuyển đổi ID ảnh Cloudinary thành URL
+        if (!empty($phims)) {
+            foreach ($phims as &$phim) {
+                $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
+            }
+        }
+
+        $this->data['sub_content']['phims'] = $phims;
         $this->data['content'] = 'trangchu/index';
         $this->data['title'] = 'Trang chủ';
         

@@ -20,11 +20,22 @@ class DangNhapController extends Controller
 
             $user = $this->userModel->getUserByEmail($email);
 
-            if ($user && password_verify($password, $user['Matkhau'])) {
-                // Lưu thông tin vào Session
-                $_SESSION['user_login'] = $user;
-                header("Location: " . _WEB_ROOT . "/trangchu");
-                exit;
+            if ($user) {
+                // Kiểm tra mật khẩu (hỗ trợ cả hash và văn bản thuần cho dữ liệu mẫu)
+                $checkPass = false;
+                if (password_verify($password, $user['Matkhau'])) {
+                    $checkPass = true;
+                } elseif ($password === $user['Matkhau']) {
+                    $checkPass = true;
+                }
+
+                if ($checkPass) {
+                    $_SESSION['user_login'] = $user;
+                    header("Location: " . _WEB_ROOT . "/trangchu");
+                    exit;
+                } else {
+                    $this->data['sub_content']['thong_bao'] = "Email hoặc mật khẩu không chính xác!";
+                }
             } else {
                 $this->data['sub_content']['thong_bao'] = "Email hoặc mật khẩu không chính xác!";
             }

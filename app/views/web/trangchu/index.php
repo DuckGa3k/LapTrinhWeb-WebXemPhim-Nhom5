@@ -22,12 +22,41 @@ $ds = $sub_content['phims'] ?? [];
         <a href="#" class="text-primary text-decoration-none">Xem tất cả <i class="fas fa-chevron-right ms-1"></i></a>
     </div>
 
-    <div class="row g-4">
-        <!-- Nếu có dữ liệu phim thì lặp ở đây, hiện tại hiển thị thông báo -->
-        <?php if(empty($ds)): ?>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-4">
+        <?php if (!empty($ds)): ?>
+            <?php foreach ($ds as $phim): ?>
+                <div class="col">
+                    <a href="<?php echo _WEB_ROOT; ?>/chitietphim/index/<?php echo $phim['Maphim']; ?>" class="text-decoration-none">
+                        <div class="card h-100 bg-transparent border-0 movie-card">
+                            <div class="position-relative overflow-hidden rounded-3 shadow">
+                                <img src="<?php echo $phim['thumbnail_url']; ?>" class="card-img-top" alt="<?php echo $phim['Tenphim']; ?>" 
+                                     style="aspect-ratio: 2/3; object-fit: cover; transition: transform 0.3s;">
+                                <div class="position-absolute top-0 end-0 p-2">
+                                    <span class="badge bg-primary"><?php echo $phim['Namsanxuat']; ?></span>
+                                </div>
+                                <div class="movie-overlay position-absolute bottom-0 start-0 w-100 p-2 text-center" 
+                                     style="background: linear-gradient(transparent, rgba(0,0,0,0.8)); opacity: 0; transition: 0.3s;">
+                                    <button class="btn btn-sm btn-light rounded-pill px-3 fw-bold">Xem ngay</button>
+                                </div>
+                            </div>
+                            <div class="card-body px-0 pt-2">
+                                <h6 class="text-white text-truncate mb-0"><?php echo $phim['Tenphim']; ?></h6>
+                                <small class="text-white-50 small"><?php echo ($phim['Dangphim'] == 1) ? 'Phim bộ' : 'Phim lẻ'; ?></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
             <div class="col-12">
-                <p class="text-white-50 italic">Hệ thống đang cập nhật danh sách phim mới...</p>
+                <p class="text-white-50 italic text-center py-5">Hệ thống đang cập nhật danh sách phim mới...</p>
             </div>
         <?php endif; ?>
     </div>
 </div>
+
+<style>
+    .movie-card:hover img { transform: scale(1.1); }
+    .movie-card:hover .movie-overlay { opacity: 1 !important; }
+    .card-img-top { border: 1px solid rgba(255,255,255,0.1); }
+</style>

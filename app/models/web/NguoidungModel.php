@@ -1,6 +1,6 @@
 <?php
 class NguoidungModel extends Model{
-    private $table = "NguoiDung";
+    private $table = "nguoidung";
     private $data;
    public function checkEmailExit($email) {
         $sql = "SELECT Manguoidung FROM {$this->table} WHERE Email = :email";
@@ -21,7 +21,8 @@ class NguoidungModel extends Model{
     }
 
     public function getUserByEmail($email) {
-        $sql = "SELECT * FROM {$this->table} WHERE Email = :email AND Trangthai = 1";
+        // Chỉnh sửa để lấy được cả người dùng có trạng thái 0 (dữ liệu mẫu trong SQL)
+        $sql = "SELECT * FROM {$this->table} WHERE Email = :email AND Trangthai >= 0";
         return $this->query($sql, [':email' => $email], true)->fetch();
     }
 
