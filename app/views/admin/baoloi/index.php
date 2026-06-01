@@ -44,7 +44,7 @@
   $trang_hien_tai = $pagination_info['trang_hien_tai']??1;;
   $so_ban_ghi_moi_trang = $pagination_info['so_ban_ghi_moi_trang']??5;
   $so_trang = $pagination_info['so_trang']??1;
-  $stt = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
+  // $stt = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
 ?>
 <div class="card shadow-sm border-0 mt-3 mb-1">
     <div class="card-body p-4">
@@ -114,7 +114,6 @@
   <table id="table-bao-loi" class="table table-hover mx-auto mt-2 text-start align-middle" style="width: 95%">
     <thead>
       <tr>
-        <th scope="col">STT</th>
         <th scope="col">Người dùng</th>
         <th scope="col">Nội dung</th>
         <th scope="col">Phim</th>
@@ -127,8 +126,10 @@
     <tbody>
       <?php foreach($dsBaoLoi as $baoloi){ ?>
       <tr>
-        <td scope="row" style="width: 100px;"><?php echo $stt; ?></td>
-        <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($baoloi['Tenhienthi'])?htmlspecialchars($baoloi['Tenhienthi']):""; ?></td>
+        <td scope="row" class="text-truncate" style="max-width: 200px;">
+          <a class="text-primary text-decoration-none fw-bold" href="<?php echo _WEB_ROOT . "/admin/nguoidung/index?ma-nguoi-dung=" . $baoloi['Manguoidung']; ?>">
+          <?php echo isset($baoloi['Tenhienthi'])?htmlspecialchars($baoloi['Tenhienthi']):""; ?></a>
+        </td>
         <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($baoloi['Noidung'])?htmlspecialchars($baoloi['Noidung']):""; ?></td>
         <td scope="row" style="max-width: 200px;"><?php echo isset($baoloi['Tenphim'])?htmlspecialchars($baoloi['Tenphim']):""; ?></td>
         <td scope="row">Tập <?php echo isset($baoloi['Sotapphim'])?htmlspecialchars($baoloi['Sotapphim']):""; ?></td>
@@ -144,23 +145,21 @@
                 $trangthai_text = "Chờ xử lý"; 
             }
         ?>
-        <td scope="row" class="text-center"><span class="badge bg-opacity-10 text-white" style="background-color: <?php echo $bg; ?>">
-            <?php echo $trangthai_text; ?></span>
+        <td scope="row" class="text-center btn-update-status" role="button" 
+        data-ma-bao-loi="<?php echo $baoloi['Mabaoloi']; ?>">
+          <span class="badge bg-opacity-10 text-white" style="background-color: <?php echo $bg; ?>">
+          <?php echo $trangthai_text; ?></span>
         </td> 
-        <td scope="row" style="width: 150px;">
-          <div class="dropdown d-flex justify-content-center">
-            <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-ellipsis-vertical"></i>
-            </button>
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-              <li><button class="dropdown-item btn-check-phim" data-ma-tap-phim="<?php echo htmlspecialchars($baoloi['Matapphim']); ?>" data-ma-tap-phim="<?php echo htmlspecialchars($baoloi['Matapphim']); ?>">Kiểm tra</button></li>
-              <li><button class="dropdown-item btn-edit" data-ma-bao-loi="<?php echo htmlspecialchars($baoloi['Mabaoloi']); ?>" data-ma-bao-loi="<?php echo htmlspecialchars($baoloi['Mabaoloi']); ?>">Cập nhật trạng thái</button></li>
-            </ul>
-          </div>
+        <td scope="row" class="text-center">
+          <button class="btn btn-outline-danger btn-check-phim" 
+          data-ma-tap-phim="<?php echo htmlspecialchars($baoloi['Matapphim']); ?>" 
+          data-ma-phim="<?php echo htmlspecialchars($baoloi['Maphim']); ?>">
+          <i class="fa-solid fa-magnifying-glass"></i> Kiểm tra
+        </button>
         </td>
       </tr>
     </tbody>
-    <?php $stt++; } ?>
+    <?php } ?>
   </table>
 </div>
 <?php 

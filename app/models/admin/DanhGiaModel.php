@@ -2,7 +2,7 @@
     class DanhGiaModel extends Model{
         private $table = "DanhGia";
         private $data;
-        public function layDSDanhGia($so_ban_ghi_moi_trang = 5, $trang = 1, $search_conditions = []){
+        public function layDSDanhGia($so_ban_ghi_moi_trang = 8, $trang = 1, $search_conditions = []){
             $sql = "SELECT dg.*, nd.Tenhienthi, p.Tenphim  FROM {$this->table} dg 
             LEFT JOIN nguoidung nd ON dg.Manguoidung = nd.Manguoidung 
             LEFT JOIN phim p ON dg.Maphim = p.Maphim WHERE 1=1";

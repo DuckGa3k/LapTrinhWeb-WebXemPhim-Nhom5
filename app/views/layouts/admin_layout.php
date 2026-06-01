@@ -54,6 +54,7 @@
     </script>
     <script src="<?php echo _WEB_ROOT . "/public/assets/admin/js/bootstrap.bundle.js" ?>"></script>
     <script src="<?php echo _WEB_ROOT . "/public/assets/admin/js/sidebar.js" ?>"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.all.min.js"></script>
     <?php
         if(isset($js_cdn)){
             foreach($js_cdn as $link){

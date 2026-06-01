@@ -99,7 +99,7 @@ class="input-group my-3">
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
 </div>
 <!-- Modal sửa thể loại -->
-<div class="modal" id="edit-modal" tabindex="-1">
+<div class="modal fade" id="edit-modal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">
@@ -122,13 +122,14 @@ class="input-group my-3">
       </div>
       <div class="modal-footer">
         <button id="btn-edit-save" type="button" class="btn btn-outline-success">Lưu</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Modal xóa thể loại -->
-<div class="modal" id="delete-modal" tabindex="-1">
+<div class="modal fade" id="delete-modal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">
@@ -139,7 +140,7 @@ class="input-group my-3">
       </div>
       <div class="modal-footer">
         <button id="btn-delete-confirm" type="button" class="btn btn-outline-success">Xác nhận</button>
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
       </div>
     </div>
   </div>

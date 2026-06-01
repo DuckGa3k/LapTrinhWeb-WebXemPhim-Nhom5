@@ -3,7 +3,7 @@
         private $table = "BaoLoi";
         private $data;
         public function layDSBaoLoi($so_ban_ghi_moi_trang = 5, $trang = 1, $search_conditions = []){
-            $sql = "SELECT bl.*, nd.Tenhienthi, tp.Sotapphim, p.Tenphim  FROM {$this->table} bl 
+            $sql = "SELECT bl.*, nd.Tenhienthi, tp.Sotapphim, p.Maphim, p.Tenphim  FROM {$this->table} bl 
             LEFT JOIN nguoidung nd ON bl.Manguoidung = nd.Manguoidung 
             LEFT JOIN tapphim tp ON bl.Matapphim = tp.Matapphim 
             LEFT JOIN phim p ON tp.Maphim = p.Maphim WHERE 1=1";
@@ -67,5 +67,15 @@
                 }
             }
             return ["where_clauses"=>$where_clauses, "params"=>$params];
+        }
+        public function layBaoLoiTheoMa($ma_bao_loi){
+            $sql = "SELECT * FROM {$this->table} WHERE Mabaoloi = :ma_bao_loi";
+            $this->data = $this->query($sql, [":ma_bao_loi"=>$ma_bao_loi], true)->fetch();
+            return $this->data;
+        }
+        public function capNhatTrangThai($ma_bao_loi){
+            $sql = "UPDATE {$this->table} SET Trangthai = 1 WHERE Mabaoloi = :ma_bao_loi";
+            $this->data = $this->query($sql, [":ma_bao_loi"=>$ma_bao_loi], false);
+            return $this->data;
         }
     }

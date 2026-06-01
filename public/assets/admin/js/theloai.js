@@ -19,8 +19,12 @@ if(btnAdd != null){
                 console.log(data);
                 const errorTenTheLoai = document.getElementById('error-ten-the-loai');
                 if(data.status){
-                    alert(data.message);
-                    window.location.reload();
+                    Swal.fire({
+                        title:data.message,
+                        icon:"info"
+                    }).then(function(){
+                        window.location.reload();
+                    });
                 }else{
                     if(errorTenTheLoai != null)
                         errorTenTheLoai.innerHTML = data.error_ten_the_loai;
@@ -62,13 +66,19 @@ if(btnEditSave != null){
         if(editMaTheLoaiData != null){
             maTheLoai = editMaTheLoaiData.value;
         }else{
-            alert("Không nhận được dữ liệu về mã thể loại");
+            Swal.fire({
+                title: "Không nhận được dữ liệu về mã thể loại",
+                icon: "error"
+            })
             return;
         }
         if(editTenTheLoaiData != null){
             tenTheLoai = editTenTheLoaiData.value;
         }else{
-             alert("Không nhận được dữ liệu về tên thể loại");
+             Swal.fire({
+                title: "Không nhận được dữ liệu về tên thể loại",
+                icon: "error"
+            })
              return;
         }
         fetch(WEB_ROOT + "/admin/theloai/suatheloai", {
@@ -84,9 +94,18 @@ if(btnEditSave != null){
         .then(response => response.json())
         .then(data=>{
             console.log(data);
-            alert(data.message);
             if(data.status){
-                window.location.reload();
+                Swal.fire({
+                    title: data.message,
+                    icon: "info"
+                }).then(function(){
+                    window.location.reload();
+                })
+            }else{
+                Swal.fire({
+                    title: data.message,
+                    icon: "error"
+                })
             }
         });
     })
@@ -128,9 +147,18 @@ if(btnDeleteComfirm != null){
         .then(response => response.json())
         .then(data=>{
             console.log(data);
-            alert(data.message);
             if(data.status){
-                window.location.reload();
+                Swal.fire({
+                    title: data.message,
+                    icon: "info"
+                }).then(function(){
+                    window.location.reload();
+                })
+            }else{
+                Swal.fire({
+                    title: data.message,
+                    icon: "error"
+                })
             }
         });
     })

@@ -35,7 +35,7 @@
             }
             // print_r($search_conditions);
             // Tạo phân trang
-            $so_ban_ghi_moi_trang = 5;
+            $so_ban_ghi_moi_trang = 8;
             $so_danh_gia = $this->DanhGiaModel->laySoBanGhi($search_conditions);
             $so_trang = ceil($so_danh_gia/$so_ban_ghi_moi_trang);
             $this->data['sub_content']['pagination_info']['so_ban_ghi_moi_trang'] = $so_ban_ghi_moi_trang;

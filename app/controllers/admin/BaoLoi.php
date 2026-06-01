@@ -11,6 +11,7 @@
             $this->data['title'] = "Quản lý báo lỗi";
             $this->data['custom_css'][0] = 'pagination';
             $this->data['custom_css'][1] = 'baoloi';
+            $this->data['custom_js'][1] = 'baoloi';
             $this->data['custom_js'][0] = 'pagination';
             $search_conditions = [];
             if(isset($_GET['noi-dung-bao-loi'])){
@@ -53,5 +54,18 @@
             }
             $this->data['sub_content']['so_bao_loi'] = $so_bao_loi;
             $this->render("layouts/admin_layout", $this->data);
+        }
+        public function capnhattrangthai($ma_bao_loi){
+            $response['status'] = false;
+            if(filter_var($ma_bao_loi, FILTER_VALIDATE_INT) == false){
+                $response['message'] = "Mã báo lỗi không hợp lệ";
+            }elseif($this->BaoLoiModel->layBaoLoiTheoMa($ma_bao_loi) === false){
+                $response['message'] = "Không tìm thấy báo lỗi có mã " . $ma_bao_loi;
+            }else{
+                $this->BaoLoiModel->capNhatTrangThai($ma_bao_loi);
+                $response['message'] = "Đã cập nhật trạng thái báo lỗi thành Đã xử lý";
+                $response['status'] = true;
+            }
+            echo json_encode($response);
         }
     }

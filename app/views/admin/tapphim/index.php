@@ -82,7 +82,7 @@
                                      <th style="width: 25%;">Tên tập</th>
                                      <th style="width: 30%;">Cloudinary Public ID</th>
                                      <th style="width: 15%;">Hiển thị</th>
-                                     <th style="width: 15%;" class="text-center">Thao tác</th>
+                                     <th style="width: 15%;" class="text-center">Hành động</th>
                                  </tr>
                              </thead>
                              <tbody>
@@ -92,7 +92,7 @@
                                          <tr>
                                              <td class="fw-bold text-primary">Tập <?php echo $tap_phim['Sotapphim']; ?></td>
                                              <td><span class="text-secondary small"><?php echo $tap_phim['Tentapphim']; ?></span></td>
-                                             <td><a href="<?php echo $tap_phim['VideoLink']; ?>"><code><?php echo $tap_phim['video_public_id']; ?></code></a></td>
+                                             <td><a href="<?php echo $tap_phim['VideoLink']; ?>"><code><?php echo $tap_phim['video_public_id']; ?></code> <i class="fa fa-external-link ms-2" aria-hidden="true"></i></a></td>
                                              <td scope="row">
                                                  <?php
                                                     if (isset($tap_phim['Chedohienthi'])) {
@@ -129,7 +129,7 @@
      </div>
  </div>
   <!-- Modal giới thiệu phim -->
- <div class="modal" id="preview-tap-modal" tabindex="-1">
+ <div class="modal fade" id="preview-tap-modal" tabindex="-1">
      <div class="modal-dialog modal-lg">
          <div class="modal-content">
              <div class="modal-header">

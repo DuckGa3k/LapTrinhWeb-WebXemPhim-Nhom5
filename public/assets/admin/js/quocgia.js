@@ -19,8 +19,12 @@ if(btnAdd != null){
                 console.log(data);
                 const errorTenQuocGia = document.getElementById('error-ten-quoc-gia');
                 if(data.status){
-                    alert(data.message);
-                    window.location.reload();
+                    Swal.fire({
+                        title:data.message,
+                        icon:"info"
+                    }).then(function(){
+                        window.location.reload();
+                    });
                 }else{
                     if(errorTenQuocGia != null)
                         errorTenQuocGia.innerHTML = data.error_ten_quoc_gia;
@@ -62,13 +66,19 @@ if(btnEditSave != null){
         if(editMaQuocGiaData != null){
             maQuocGia = editMaQuocGiaData.value;
         }else{
-            alert("Không nhận được dữ liệu về mã quốc gia");
+            Swal.fire({
+                title: "Không nhận được dữ liệu về mã quốc gia",
+                icon: "error"
+            })
             return;
         }
         if(editTenQuocGiaData != null){
             tenQuocGia = editTenQuocGiaData.value;
         }else{
-             alert("Không nhận được dữ liệu về tên quốc gia");
+             Swal.fire({
+                title: "Không nhận được dữ liệu về tên quốc gia",
+                icon: "error"
+            })
              return;
         }
         fetch(WEB_ROOT + "/admin/quocgia/suaquocgia", {
@@ -84,9 +94,18 @@ if(btnEditSave != null){
         .then(response => response.json())
         .then(data=>{
             console.log(data);
-            alert(data.message);
             if(data.status){
-                window.location.reload();
+                Swal.fire({
+                    title: data.message,
+                    icon: "info"
+                }).then(function(){
+                    window.location.reload();
+                })
+            }else{
+                Swal.fire({
+                    title: data.message,
+                    icon: "error"
+                })
             }
         });
     })
@@ -128,9 +147,18 @@ if(btnDeleteComfirm != null){
         .then(response => response.json())
         .then(data=>{
             console.log(data);
-            alert(data.message);
             if(data.status){
-                window.location.reload();
+                Swal.fire({
+                    title: data.message,
+                    icon: "info"
+                }).then(function(){
+                    window.location.reload();
+                })
+            }else{
+                Swal.fire({
+                    title: data.message,
+                    icon: "error"
+                })
             }
         });
     })

@@ -1,7 +1,3 @@
 #table-danh-gia .dropdown-toggle::after {
     display: none;
 }
-#page-content-wrapper {
-    background-color: dark;
-    color: white;
-}

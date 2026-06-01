@@ -93,11 +93,11 @@
                  </div>
              </div>
              <div class="row mb-4 justify-content-end">
-                 <div class="col-12 col-lg-4 col-xl-2">
+                 <div class="col-12 col-lg-4 col-xl-3">
                      <select class="form-select" name="sort-by" id="filterStatus">
                          <option value="">Sắp xếp theo</option>
-                         <option value="soluotxem-desc">Số lượt xem cao nhất</option>
-                         <option value="soluotxem-asc">Số lượt xem thấp nhất</option>
+                         <option value="soluotxem-desc">Số lượt xem giảm dẩn</option>
+                         <option value="soluotxem-asc">Số lượt xem tăng dần</option>
                          <option value="namsanxuat-desc">Năm sản xuất mới nhất</option>
                          <option value="namsanxuat-asc">Năm sản xuất cũ nhất</option>
                      </select>
@@ -122,14 +122,14 @@
          </form>
      </div>
  </div>
- <div class="d-flex justify-content-center gap-3">
+ <div id="xem-them-cot" class="d-flex justify-content-center gap-3">
      <label>Xem thêm cột: </label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="0">Tên khác</label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="1">Số tập</label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="2">Thumnbail</label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="3">Poster</label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="4">Trailer</label>
-     <label><input class="me-2 toggle-col" type="checkbox" value="5">Số lượt xem</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="0">Tên khác</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="1">Số tập</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="2">Thumnbail</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="3">Poster</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="4">Trailer</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="5">Số lượt xem</label>
  </div>
  <div class="table-responsive">
      <table id="table-phim" class="table table-hover mx-auto mt-2 text-center align-middle"
@@ -254,7 +254,7 @@
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
  </div>
  <!-- Modal giới thiệu phim -->
- <div class="modal" id="gioi-thieu-modal" tabindex="-1">
+ <div class="modal fade" id="gioi-thieu-modal" tabindex="-1">
      <div class="modal-dialog modal-lg">
          <div class="modal-content">
              <div class="modal-header">

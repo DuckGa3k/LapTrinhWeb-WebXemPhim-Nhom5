@@ -47,7 +47,7 @@ class="input-group my-3 mx-auto w-75">
   <tbody>
     <?php foreach($dsQuocGia as $quocgia){ ?>
     <tr>
-      <td scope="row" style="width: 100px;"><?php echo $stt; ?></td>
+      <td scope="row" style="width: 80px;"><?php echo $stt; ?></td>
       <td scope="row"><?php echo isset($quocgia['Tenquocgia'])?htmlspecialchars($quocgia['Tenquocgia']):""; ?></td>
       <td scope="row" style="width: 150px;">
         <div class="dropdown d-flex justify-content-center">
@@ -99,7 +99,7 @@ class="input-group my-3 mx-auto w-75">
 </div>
 
 <!-- Modal sửa quốc gia -->
-<div class="modal" id="edit-modal" tabindex="-1">
+<div class="modal fade" id="edit-modal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">
@@ -122,13 +122,14 @@ class="input-group my-3 mx-auto w-75">
       </div>
       <div class="modal-footer">
         <button id="btn-edit-save" type="button" class="btn btn-outline-success">Lưu</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Modal xóa quốc gia -->
-<div class="modal" id="delete-modal" tabindex="-1">
+<div class="modal fade" id="delete-modal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">
@@ -139,7 +140,7 @@ class="input-group my-3 mx-auto w-75">
       </div>
       <div class="modal-footer">
         <button id="btn-delete-confirm" type="button" class="btn btn-outline-success">Xác nhận</button>
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
       </div>
     </div>
   </div>

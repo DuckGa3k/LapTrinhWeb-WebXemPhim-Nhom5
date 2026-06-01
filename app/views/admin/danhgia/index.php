@@ -44,7 +44,7 @@
   $trang_hien_tai = $pagination_info['trang_hien_tai']??1;;
   $so_ban_ghi_moi_trang = $pagination_info['so_ban_ghi_moi_trang']??5;
   $so_trang = $pagination_info['so_trang']??1;
-  $stt = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
+//   $stt = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
 ?>
 <div class="card shadow-sm border-0 mt-3 mb-1"> 
     <div class="card-body p-4">
@@ -119,7 +119,7 @@
     data-search="true" >
     <thead>
       <tr>
-        <th scope="col">STT</th>
+        <!-- <th scope="col">STT</th> -->
         <th scope="col">Người dùng</th>
         <th scope="col">Nội dung</th>
         <th scope="col">Phim</th>
@@ -130,8 +130,10 @@
     <tbody>
       <?php foreach($dsDanhGia as $danhgia){ ?>
       <tr>
-        <td scope="row" style="width: 100px;"><?php echo $stt; ?></td>
-        <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($danhgia['Tenhienthi'])?htmlspecialchars($danhgia['Tenhienthi']):""; ?></td>
+        <td scope="row" class="text-truncate" style="max-width: 200px;">
+            <a class="text-primary text-decoration-none fw-bold" href="<?php echo _WEB_ROOT . "/admin/nguoidung/index?ma-nguoi-dung=" . $danhgia['Manguoidung']; ?>">
+            <?php echo isset($danhgia['Tenhienthi'])?htmlspecialchars($danhgia['Tenhienthi']):""; ?></a>
+        </td>
         <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo isset($danhgia['Noidung'])?htmlspecialchars($danhgia['Noidung']):""; ?></td>
         <?php 
           $html_xep_hang = "";
@@ -168,12 +170,15 @@
             }
           }
         ?>
-        <td scope="row" style="max-width: 200px;"><?php echo isset($danhgia['Tenphim'])?htmlspecialchars($danhgia['Tenphim']):""; ?></td>
+        <td scope="row" style="max-width: 200px;">
+            <a class="text-primary text-decoration-none fw-bold" href="<?php echo _WEB_ROOT . "/admin/phim/index?ma-phim=" . $danhgia['Maphim']; ?>">
+            <?php echo isset($danhgia['Tenphim'])?htmlspecialchars($danhgia['Tenphim']):""; ?></a>
+        </td>
         <td scope="row"><?php echo $html_xep_hang; ?></td>
         <td scope="row"><?php echo isset($danhgia['Thoigian'])?time_elapsed_string($danhgia['Thoigian']):""; ?></td>
       </tr>
     </tbody>
-    <?php $stt++; } ?>
+    <?php } ?>
   </table>
 </div>
 <?php 
