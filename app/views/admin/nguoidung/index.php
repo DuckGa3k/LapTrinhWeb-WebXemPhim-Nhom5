@@ -13,7 +13,7 @@
 ?>
 <div class="card shadow-sm border-0 mt-3 mb-1"> 
     <div class="card-body p-4">
-        <form id="filter-form" action="<?php echo _WEB_ROOT . "/admin/nguoidung/index"; ?>" method="GET" class="mx-auto">
+        <form id="filter-form" action="<?php echo _WEB_ROOT . "/admin/quan-ly-nguoi-dung"; ?>" method="GET" class="mx-auto">
             <!-- Thanh tìm kiếm chính -->
             <div class="row mb-4">
                 <div class="col-md-10">
@@ -124,18 +124,18 @@
   $search_string = !empty($query_string)?("&" . $query_string):""; //nếu ko tìm kiếm gì thì ko nối thêm gì vào URL 
  ?>
 <div id="my-pagination" class="d-flex flex-wrap justify-content-center gap-3 mt-3">
-  <a href="<?php echo (_WEB_ROOT . "/admin/nguoidung/index/?page=1" . $search_string); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+  <a href="<?php echo (_WEB_ROOT . "/admin/quan-ly-nguoi-dung?page=1" . $search_string); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-left fs-3"></i></a>
     <!-- chặn tương tác khi ở trang đầu -->
   <?php if ($trang_hien_tai <= 1) { ?>
       <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
           rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
   <?php }else{ ?>
-      <a href="<?php echo _WEB_ROOT . "/admin/nguoidung/index/?page=" . ($trang_hien_tai - 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+      <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-nguoi-dung?page=" . ($trang_hien_tai - 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
   <?php } ?>
   <?php for ($i = 1; $i <= $so_trang; $i++) { ?>
-      <a href="<?php echo _WEB_ROOT . "/admin/nguoidung/index/?page=" . $i . $search_string; ?>" class="pagination-item d-none p-1 px-3 
+      <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-nguoi-dung?page=" . $i . $search_string; ?>" class="pagination-item d-none p-1 px-3 
           border border-secondary rounded fs-4 text-dark text-decoration-none"><?php echo $i; ?></a>
   <?php } ?>
   <!-- chặn tương tác khi ở trang cuối -->
@@ -143,9 +143,9 @@
       <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
           rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
   <?php }else{ ?>
-      <a href="<?php echo _WEB_ROOT . "/admin/nguoidung/index/?page=" . ($trang_hien_tai + 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+      <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-nguoi-dung?page=" . ($trang_hien_tai + 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
   <?php } ?>
-  <a href="<?php echo _WEB_ROOT . "/admin/nguoidung/index/?page=" . $so_trang . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+  <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-nguoi-dung?page=" . $so_trang . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
 </div>

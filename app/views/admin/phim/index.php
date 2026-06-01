@@ -207,7 +207,7 @@
                                  <i class="fa-solid fa-ellipsis-vertical"></i>
                              </button>
                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                                 <li><a href="<?php echo _WEB_ROOT . "/admin/tapphim/chitiettap/" . $phim['Maphim'] ?>" ; class="dropdown-item btn-check-tai-nguyen" ?>Danh sách tập phim</a></li>
+                                 <li><a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $phim['Maphim'] ?>" ; class="dropdown-item btn-check-tai-nguyen" ?>Danh sách tập phim</a></li>
                                  <li><button class="dropdown-item btn-edit" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Cập nhật</button></li>
                                  <li><button class="dropdown-item btn-delete" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Xóa</button></li>
                                  <li><button class="dropdown-item btn-check-tai-nguyen" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Kiểm tra tài nguyên</button></li>
