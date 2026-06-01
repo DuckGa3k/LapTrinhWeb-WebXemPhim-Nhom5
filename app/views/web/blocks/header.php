@@ -47,8 +47,8 @@ $dsQuocGia = $dsQuocGia ?? [];
             <!-- Đăng nhập đăng ký -->
             <div class="beBlur col-3 d-none d-lg-flex order-4 gap-2 align-items-center">
 
-                <div class="w-50">
-                    <a href="#">
+                        <div class="w-50">
+                    <a href="<?php echo _WEB_ROOT; ?>/dangnhap">
                         <button type="button"
                             class="w-100 btn btn-outline-primary rounded-pill">
                             Đăng nhập
@@ -57,7 +57,7 @@ $dsQuocGia = $dsQuocGia ?? [];
                 </div>
 
                 <div class="w-50">
-                    <a href="#">
+                    <a href="<?php echo _WEB_ROOT; ?>/dangky">
                         <button type="button"
                             class="w-100 btn btn-primary rounded-pill">
                             Đăng ký
