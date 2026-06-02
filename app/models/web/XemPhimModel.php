@@ -68,4 +68,137 @@ public function layTheLoaiPhim($maPhim)
 
         return $this->query($sql, [$maPhim]);
     }
+    public function themDanhGia($data)
+{
+    $sql = "
+        INSERT INTO danhgia
+        (
+            Noidung,
+            Xephang,
+            Thoigian,
+            Manguoidung,
+            Maphim
+        )
+        VALUES
+        (
+            ?,
+            ?,
+            NOW(),
+            ?,
+            ?
+        )
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $data['Noidung'],
+            $data['Xephang'],
+            $data['Manguoidung'],
+            $data['Maphim']
+        ]
+    );
+}
+public function kiemTraDanhGia($manguoidung, $maphim)
+{
+    $sql = "
+        SELECT *
+        FROM danhgia
+        WHERE Manguoidung = ?
+        AND Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [$manguoidung, $maphim],
+        true
+    )->fetch();
+}
+public function capNhatDanhGia(
+    $manguoidung,
+    $maphim,
+    $xephang,
+    $noidung
+)
+{
+    $sql = "
+        UPDATE danhgia
+        SET
+            Xephang = ?,
+            Noidung = ?,
+            Thoigian = NOW()
+        WHERE
+            Manguoidung = ?
+        AND
+            Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $xephang,
+            $noidung,
+            $manguoidung,
+            $maphim
+        ]
+    );
+}
+public function layDiemTrungBinh($maphim)
+{
+    $sql = "
+        SELECT ROUND(AVG(Xephang),1) AS DiemTB
+        FROM danhgia
+        WHERE Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [$maphim],
+        true
+    )->fetch();
+}
+public function demDanhGia($maphim)
+{
+    $sql = "
+        SELECT COUNT(*) AS Tong
+        FROM danhgia
+        WHERE Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [$maphim],
+        true
+    )->fetch();
+}
+public function themBaoLoi($noidung, $manguoidung, $matapphim)
+{
+    $sql = "
+        INSERT INTO baoloi
+        (
+            Noidung,
+            Thoigian,
+            Trangthai,
+            Manguoidung,
+            Matapphim
+        )
+        VALUES
+        (
+            ?,
+            NOW(),
+            0,
+            ?,
+            ?
+        )
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $noidung,
+            $manguoidung,
+            $matapphim
+        ]
+    );
+}
 }

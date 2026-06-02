@@ -1,11 +1,129 @@
 <?php
 $videoUrl = "";
+$diemTB = $diemTB['DiemTB'] ?? 0;
+$soDanhGia = $soDanhGia['Tong'] ?? 0;
 
 if (!empty($tapHienTai['video_public_id'])) {
     $videoUrl = CloudinaryHelper::getVideoUrl($tapHienTai['video_public_id']);
 }
 ?>
+<!-- MODAL ĐÁNH GIÁ -->
+<div class="rating-modal" id="ratingModal">
 
+    <div class="rating-box">
+
+        <button
+            type="button"
+            class="rating-close"
+            id="closeRatingModal">
+
+            ×
+
+        </button>
+
+        <h3 class="rating-title">
+            Đánh giá phim
+        </h3>
+
+        <div class="rating-summary">
+
+            <span class="rating-average">
+                <?php echo $diemTB; ?>
+            </span>
+
+            <span>/ 5</span>
+
+            <span class="rating-count">
+                (<?php echo $soDanhGia; ?> đánh giá)
+            </span>
+
+        </div>
+
+        <!-- STAR -->
+        <div class="rating-stars">
+
+            <i class="fa-regular fa-star star" data-value="1"></i>
+            <i class="fa-regular fa-star star" data-value="2"></i>
+            <i class="fa-regular fa-star star" data-value="3"></i>
+            <i class="fa-regular fa-star star" data-value="4"></i>
+            <i class="fa-regular fa-star star" data-value="5"></i>
+
+        </div>
+
+        <div class="rating-text">
+
+            Chọn số sao đánh giá
+        </div>
+
+        <textarea
+            id="ratingContent"
+            class="rating-content"
+            placeholder="Nhận xét của bạn (không bắt buộc)"></textarea>
+
+        <div class="rating-footer">
+
+            <button
+                type="button"
+                id="submitRating"
+                class="rating-submit">
+
+                Gửi đánh giá
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<input
+    type="hidden"
+    id="movieId"
+    value="<?php echo $phim['Maphim']; ?>">
+<!-- MODAL BÁO LỖI -->
+<div class="rating-modal" id="reportModal">
+
+    <div class="rating-box">
+
+        <button
+            type="button"
+            class="rating-close"
+            id="closeReportModal">
+
+            ×
+
+        </button>
+
+        <h3 class="rating-title">
+            Báo lỗi phim
+        </h3>
+
+        <textarea
+            id="reportContent"
+            class="rating-content"
+            placeholder="Mô tả lỗi gặp phải..."></textarea>
+
+        <div class="rating-footer">
+
+            <button
+                type="button"
+                id="submitReport"
+                class="rating-submit">
+
+                Gửi báo lỗi
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<input
+    type="hidden"
+    id="tapId"
+    value="<?php echo $tapHienTai['Matapphim']; ?>">
 <div class="watch-container container-fluid px-0">
 
     <!-- VIDEO -->
@@ -165,14 +283,21 @@ if (!empty($tapHienTai['video_public_id'])) {
 
                             <div class="movie-actions-right">
 
-                                <button class="info-action-btn">
+                               <button
+    class="info-action-btn"
+    id="openRatingModal">
 
-                                    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-star"></i>
 
-                                    <span>Đánh giá</span>
+    <span>
+        <?php echo $diemTB; ?>/5
+    </span>
 
-                                </button>
+    <small>
+        <?php echo $soDanhGia; ?> đánh giá
+    </small>
 
+</button>
                                 <a href="#binhluan" class="info-action-btn">
 
                                     <i class="fa-solid fa-comment"></i>
@@ -251,33 +376,62 @@ if (!empty($tapHienTai['video_public_id'])) {
 
                 <div class="recommend-box">
 
-                    <h3 class="recommend-title">
-                        Phim đề xuất
-                    </h3>
+    <div class="recommend-header">
 
-                    <?php foreach ($phimDeXuat as $item): ?>
+        <h3 class="recommend-title">
+            <i class="fa-solid fa-fire"></i>
+            Phim đề xuất
+        </h3>
 
-                        <a
-                            href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
-                            class="recommend-item">
+        <a
+            href="<?php echo _WEB_ROOT; ?>/DanhSachPhimController"
+            class="recommend-all">
 
-                            <img
-                                src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
-                                alt="poster">
+            Xem tất cả
 
-                            <div class="recommend-content">
+        </a>
 
-                                <div class="recommend-name">
-                                    <?php echo $item['Tenphim']; ?>
-                                </div>
+    </div>
 
-                            </div>
+    <?php foreach ($phimDeXuat as $item): ?>
 
-                        </a>
+        <a
+            href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
+            class="recommend-item">
 
-                    <?php endforeach; ?>
+            <div class="recommend-thumb">
+
+                <img
+                    src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
+                    alt="poster">
+
+                <span class="recommend-quality">
+                    HD
+                </span>
+
+            </div>
+
+            <div class="recommend-content">
+
+                <div class="recommend-name">
+                    <?php echo $item['Tenphim']; ?>
+                </div>
+
+                <div class="recommend-rating">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <?php echo $item['IMDb'] ?? '0.0'; ?>
 
                 </div>
+
+            </div>
+
+        </a>
+
+    <?php endforeach; ?>
+
+</div>
 
             </div>
 
@@ -286,3 +440,4 @@ if (!empty($tapHienTai['video_public_id'])) {
     </div>
 
 </div>
+

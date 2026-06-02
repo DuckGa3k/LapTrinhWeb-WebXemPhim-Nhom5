@@ -50,10 +50,9 @@ $phimDeXuat = $phimDeXuat ?? [];
                     <!-- META -->
                     <div class="movie-meta">
 
-                        <span class="imdb">IMDb 0.0</span>
+                        <span class="imdb">IMDb <?php echo $phim['IMDb']; ?></span>
 
                         <span>T16</span>
-
                         <span>
                             <?php echo $phim['Namsanxuat']; ?>
                         </span>

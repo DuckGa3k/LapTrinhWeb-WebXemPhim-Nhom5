@@ -30,6 +30,9 @@ class XemPhimController extends Controller
         $tapHienTai = $this->XemPhimModel->layTapTheoId($matap);
         $phimDeXuat = $this->XemPhimModel->layPhimDeXuat($maphim);
         $dsTheLoai = $this->XemPhimModel->layTheLoaiPhim($maphim);
+        $diemTB = $this->XemPhimModel->layDiemTrungBinh($maphim);
+$soDanhGia = $this->XemPhimModel->demDanhGia($maphim);
+
         $this->XemPhimModel->tangLuotXem($maphim);
 
         $this->data['title'] = $phim['Tenphim'];
@@ -55,7 +58,118 @@ class XemPhimController extends Controller
         $this->data['sub_content']['phim'] = $phim;
         $this->data['sub_content']['dsTap'] = $dsTap;
         $this->data['sub_content']['tapHienTai'] = $tapHienTai;
+        $this->data['sub_content']['diemTB'] = $diemTB;
+$this->data['sub_content']['soDanhGia'] = $soDanhGia;
+        
 
         $this->render("layouts/client_layout", $this->data);
     }
+   public function danhGia()
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Method không hợp lệ'
+        ]);
+        exit;
+    }
+
+    if (!isset($_SESSION['user_login'])) {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Vui lòng đăng nhập'
+        ]);
+        exit;
+    }
+
+    $maphim = (int)$_POST['maphim'];
+    $xephang = (int)$_POST['xephang'];
+    $noidung = trim($_POST['noidung']);
+
+    $manguoidung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    if ($xephang < 1 || $xephang > 5) {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Số sao không hợp lệ'
+        ]);
+        exit;
+    }
+
+    $daDanhGia = $this->XemPhimModel
+        ->kiemTraDanhGia(
+            $manguoidung,
+            $maphim
+        );
+
+    if ($daDanhGia) {
+
+        $this->XemPhimModel->capNhatDanhGia(
+            $manguoidung,
+            $maphim,
+            $xephang,
+            $noidung
+        );
+
+    } else {
+
+        $this->XemPhimModel->themDanhGia([
+            'Maphim' => $maphim,
+            'Manguoidung' => $manguoidung,
+            'Xephang' => $xephang,
+            'Noidung' => $noidung
+        ]);
+    }
+
+    header('Content-Type: application/json');
+
+    echo json_encode([
+        'success' => true
+    ]);
+
+    exit;
+}
+public function baoLoi()
+{
+    header('Content-Type: application/json');
+
+    if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    if (!isset($_SESSION['user_login'])) {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Vui lòng đăng nhập'
+        ]);
+        exit;
+    }
+
+    $matapphim = (int)$_POST['matapphim'];
+    $noidung = trim($_POST['noidung']);
+
+    $manguoidung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $this->XemPhimModel->themBaoLoi(
+        $noidung,
+        $manguoidung,
+        $matapphim
+    );
+
+    echo json_encode([
+        'success' => true
+    ]);
+
+    exit;
+}
 }
