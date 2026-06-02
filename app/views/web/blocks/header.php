@@ -44,28 +44,45 @@ $dsQuocGia = $dsQuocGia ?? [];
                 </button>
             </div>
 
-            <!-- Đăng nhập đăng ký -->
+            <!-- Đăng nhập đăng ký / Dropdown thông tin cá nhân -->
             <div class="beBlur col-3 d-none d-lg-flex order-4 gap-2 align-items-center">
-
-                        <div class="w-50">
-                    <a href="<?php echo _WEB_ROOT; ?>/dangnhap">
-                        <button type="button"
-                            class="w-100 btn btn-outline-primary rounded-pill">
-                            Đăng nhập
+                <?php if(isset($_SESSION['user_login']) && !empty($_SESSION['user_login'])): ?>
+                    <?php
+                        $userLogin = $_SESSION['user_login'];
+                        $tenHienThi = $userLogin['Tenhienthi'] ?? ($userLogin['tenhienthi'] ?? ($userLogin['Email'] ?? 'Tài khoản'));
+                    ?>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="text-truncate" style="display:inline-block;max-width:140px;vertical-align:middle;"> <?php echo htmlspecialchars($tenHienThi); ?></span>
                         </button>
-                    </a>
-                </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="<?php echo _WEB_ROOT; ?>/thongtincanhan">
+                                    Thông tin cá nhân
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="<?php echo _WEB_ROOT; ?>/dangxuat">
+                                    Đăng xuất
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                <?php else: ?>
+                    <div class="w-50">
+                        <a href="<?php echo _WEB_ROOT; ?>/dangnhap">
+                            <button type="button" class="w-100 btn btn-outline-primary rounded-pill">Đăng nhập</button>
+                        </a>
+                    </div>
 
-                <div class="w-50">
-                    <a href="<?php echo _WEB_ROOT; ?>/dangky">
-                        <button type="button"
-                            class="w-100 btn btn-primary rounded-pill">
-                            Đăng ký
-                        </button>
-                    </a>
-                </div>
-
+                    <div class="w-50">
+                        <a href="<?php echo _WEB_ROOT; ?>/dangky">
+                            <button type="button" class="w-100 btn btn-primary rounded-pill">Đăng ký</button>
+                        </a>
+                    </div>
+                <?php endif; ?>
             </div>
+
 
             <!-- Search -->
             <div class="beBlur d-flex col-12 col-md-7 col-lg-5 col-xl-6 order-last order-md-3 position-relative align-items-center justify-content-center pt-1 m-auto">

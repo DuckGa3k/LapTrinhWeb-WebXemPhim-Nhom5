@@ -13,7 +13,12 @@
     $routes['quen-mat-khau/index'] = 'QuenMatKhauController/index';
     $routes['quen-mat-khau'] = 'QuenMatKhauController/index';
 
+    // Auth (client)
+    $routes['dangxuat/index'] = 'DangXuatController/index';
+    $routes['dangxuat'] = 'DangXuatController/index';
+
     // Trang chủ ổn định
+
     $routes['trangchu/index'] = 'trangchu/index';
     $routes['trangchu'] = 'trangchu/index';
 

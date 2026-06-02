@@ -149,4 +149,19 @@ body {
     visibility: visible;
     transform: translateX(10px) translateY(25px);
 }
+/* Điều chỉnh khoảng cách/hiển thị dropdown tên tài khoản để không bị vướng header */
+#header .dropdown-menu{ 
+    margin-top: 8px;
+    z-index: 2000;
+}
+
+#header .dropdown-toggle{ 
+    line-height: 1;
+}
+
+#header .dropdown{ 
+    margin-top: 4px;
+}
+
 /* Kết thúc Style cho Header */
+
