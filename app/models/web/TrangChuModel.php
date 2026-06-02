@@ -8,4 +8,19 @@ class TrangChuModel extends Model{
         $this->data = $this->query($sql, [], true)->fetchAll();
         return $this->data;
     }
+    public function layPhimTheoMaPhim($maphim){
+        $sql = "SELECT * FROM {$this->table} WHERE Maphim = ?";
+        $this->data = $this->query($sql, [$maphim], true)->fetch();
+        return $this->data;
+    }
+    public function layDanhSachPhimTheoTheLoai($matheloai, $limit){
+        $limit = (int)$limit;
+        $sql = "SELECT p.* FROM {$this->table} p 
+                JOIN chitiettheloai ct ON p.Maphim = ct.Maphim 
+                WHERE ct.Matheloai = ? 
+                ORDER BY p.Maphim DESC 
+                LIMIT $limit";
+        $this->data = $this->query($sql, [$matheloai], true)->fetchAll();
+        return $this->data;
+    }
 }

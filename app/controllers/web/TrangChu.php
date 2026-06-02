@@ -12,12 +12,19 @@ class TrangChu extends Controller
 
     public function index()
     {
-        // Lấy danh sách 12 phim mới nhất
-        $phims = $this->trangChuModel->layDanhSachPhim(12);
+        // Lấy danh sách 16 phim (tương ứng với dữ liệu mẫu của bạn)
+        $phims = $this->trangChuModel->layDanhSachPhim(16);
+        //Hiển thị ảnh từ Cloudinary
+        foreach ($phims as &$phim) {
+            $phim['poster_url'] = CloudinaryHelper::getImageUrl($phim['poster_public_id']);
+        }
 
         // Chuyển đổi ID ảnh Cloudinary thành URL
         if (!empty($phims)) {
             foreach ($phims as &$phim) {
+                // Lấy URL cho poster (ảnh dọc)
+                $phim['poster_url'] = CloudinaryHelper::getImageUrl($phim['poster_public_id']);
+                // Lấy URL cho thumbnail (ảnh ngang)
                 $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
             }
         }
@@ -26,8 +33,8 @@ class TrangChu extends Controller
         $this->data['content'] = 'trangchu/index';
         $this->data['title'] = 'Trang chủ';
         
-        // Load CSS và JS mặc định cho trang chủ
-        $this->data['custom_css'] = ['header', 'footer'];
+        // Thêm 'chitietphim' vào custom_css để sử dụng các class .recommend-grid
+        $this->data['custom_css'] = ['header', 'footer', 'chitietphim'];
         $this->data['custom_js'] = ['header'];
 
         $this->render('layouts/client_layout', $this->data);
