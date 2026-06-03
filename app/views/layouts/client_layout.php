@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title??"Không tồn tại"?></title>
+    <link rel="icon" type="image/png" href="<?php echo _WEB_ROOT . "/public/assets/web/images/web_icon.png"; ?>">
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/web/css/bootstrap.css">
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/web/css/font.css">
     <?php
