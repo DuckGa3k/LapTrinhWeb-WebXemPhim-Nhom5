@@ -253,3 +253,60 @@ if(watchlistBtn)
         }
     );
 }
+// 10. Thêm Yêu Thích
+const favoriteBtn =
+    document.querySelector(".favorite-btn");
+
+if(favoriteBtn)
+{
+    favoriteBtn.addEventListener(
+        "click",
+        function(e)
+        {
+            e.preventDefault();
+
+            fetch(
+                WEB_ROOT +
+                "/ChiTietPhimController/toggleYeuThich",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":
+                        "application/x-www-form-urlencoded"
+                    },
+                    body:
+                        "maphim=" +
+                        encodeURIComponent(MA_PHIM)
+                }
+            )
+            .then(res => res.json())
+            .then(data => {
+
+                if(data.success)
+                {
+                    if(data.action === "add")
+                    {
+                        favoriteBtn.classList.add("active");
+
+                        showToast(
+                            "Đã thêm vào yêu thích!"
+                        );
+                    }
+                    else
+                    {
+                        favoriteBtn.classList.remove("active");
+
+                        showToast(
+                            "Đã xóa khỏi yêu thích!"
+                        );
+                    }
+                }
+                else
+                {
+                    showToast(data.message);
+                }
+
+            });
+        }
+    );
+}

@@ -272,4 +272,63 @@ public function daCoTrongWatchlist($maNguoiDung, $maPhim)
         true
     )->fetch();
 }
+public function themYeuThich($maNguoiDung, $maPhim)
+{
+    $sql = "
+        INSERT INTO danhsachyeuthich
+        (
+            Manguoidung,
+            Maphim,
+            Thoigian
+        )
+        VALUES
+        (
+            ?,
+            ?,
+            NOW()
+        )
+    ";
+
+     return $this->query(
+        $sql,
+        [
+            $maNguoiDung,
+            $maPhim
+        ]
+    );
+}
+public function daYeuThich($maNguoiDung, $maPhim)
+{
+    $sql = "
+        SELECT *
+        FROM danhsachyeuthich
+        WHERE Manguoidung = ?
+        AND Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $maNguoiDung,
+            $maPhim
+        ],
+        true
+    )->fetch();
+}
+public function xoaYeuThich($maNguoiDung, $maPhim)
+{
+    $sql = "
+        DELETE FROM danhsachyeuthich
+        WHERE Manguoidung = ?
+        AND Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $maNguoiDung,
+            $maPhim
+        ]
+    );
+}
 }

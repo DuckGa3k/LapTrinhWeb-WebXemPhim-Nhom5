@@ -160,15 +160,16 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                     </a>
 
-                    <a href="#" class="action-btn">
+                    <a href="#"
+                        class="action-btn favorite-btn <?= $daYeuThich ? 'active' : '' ?>">
                         <i class="fas fa-heart"></i>
                         <span>Yêu thích</span>
                     </a>
 
                     <a href="#" class="action-btn watchlist-btn">
-    <i class="fas fa-plus"></i>
-    <span>Watchlist</span>
-</a>
+                        <i class="fas fa-plus"></i>
+                        <span>Watchlist</span>
+                    </a>
 
                     <a href="#" class="action-btn share-btn">
                         <i class="fas fa-share"></i>
@@ -490,40 +491,38 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                         <?php endif; ?>
 
                     </div>
-</div>
-                    <!-- =========================
+                </div>
+                <!-- =========================
                      TAB ĐỀ XUẤT
                 ========================== -->
 
-                    <div class="tab-content" id="recommend">
+                <div class="tab-content" id="recommend">
 
-                        <div class="recommend-section">
+                    <div class="recommend-section">
 
-                            <h3 class="recommend-title">
-                                Có thể bạn sẽ thích
-                            </h3>
+                        <h3 class="recommend-title">
+                            Có thể bạn sẽ thích
+                        </h3>
 
-                            <div class="recommend-grid">
+                        <div class="recommend-grid">
 
-                                <?php foreach ($phimDeXuat as $item): ?>
+                            <?php foreach ($phimDeXuat as $item): ?>
 
-                                    <a
-                                        href="http://localhost/LapTrinhWeb-WebXemPhim-Nhom5/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
-                                        class="recommend-card">
+                                <a
+                                    href="http://localhost/LapTrinhWeb-WebXemPhim-Nhom5/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
+                                    class="recommend-card">
 
-                                        <img
-                                            src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
-                                            alt="<?php echo $item['Tenphim']; ?>">
+                                    <img
+                                        src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
+                                        alt="<?php echo $item['Tenphim']; ?>">
 
-                                        <div class="recommend-name">
-                                            <?php echo $item['Tenphim']; ?>
-                                        </div>
+                                    <div class="recommend-name">
+                                        <?php echo $item['Tenphim']; ?>
+                                    </div>
 
-                                    </a>
+                                </a>
 
-                                <?php endforeach; ?>
-
-                            </div>
+                            <?php endforeach; ?>
 
                         </div>
 
@@ -534,6 +533,8 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
             </div>
 
         </div>
+
+    </div>
 
 </section>
 <div id="toast"></div>

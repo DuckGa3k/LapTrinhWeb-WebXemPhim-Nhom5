@@ -215,4 +215,53 @@ public function themWatchlist()
         'success' => true
     ]);
 }
+public function toggleYeuThich()
+{
+    header('Content-Type: application/json');
+
+    if(!isset($_SESSION['user_login']))
+    {
+        echo json_encode([
+            'success' => false,
+            'message' => 'Vui lòng đăng nhập'
+        ]);
+        exit;
+    }
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $maPhim =
+        $_POST['maphim'] ?? 0;
+
+    if(
+        $this->ChiTietPhimModel->daYeuThich(
+            $maNguoiDung,
+            $maPhim
+        )
+    )
+    {
+        $this->ChiTietPhimModel->xoaYeuThich(
+            $maNguoiDung,
+            $maPhim
+        );
+
+        echo json_encode([
+            'success' => true,
+            'action' => 'remove'
+        ]);
+    }
+    else
+    {
+        $this->ChiTietPhimModel->themYeuThich(
+            $maNguoiDung,
+            $maPhim
+        );
+
+        echo json_encode([
+            'success' => true,
+            'action' => 'add'
+        ]);
+    }
+}
 }
