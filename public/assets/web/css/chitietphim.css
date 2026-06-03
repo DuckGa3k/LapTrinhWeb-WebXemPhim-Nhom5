@@ -746,37 +746,47 @@ body{
 /* Container bọc 3 nút nằm ngang */
 .comment-actions {
     display: flex;
-    align-items: center;
-    gap: 12px;         /* Khoảng cách giữa các nút */
-    margin-top: 8px;
-    margin-bottom: 8px;
+    align-items: center;      /* QUAN TRỌNG: Căn giữa tất cả các nút theo chiều dọc */
+    justify-content: flex-start; /* Sắp xếp các nút bắt đầu từ bên trái */
+    gap: 8px;                /* Khoảng cách giữa các nút (bạn có thể chỉnh từ 8px - 12px) */
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
-/* Base style chung cho toàn bộ các nút hành động trong comment */
-.comment-actions button, 
+/* Base style áp dụng đồng bộ cho cả 3 nút */
+.comment-actions .reply-btn,
+.comment-actions .like-btn,
 .comment-actions .toggle-replies-btn {
-    background: rgba(255, 255, 255, 0.05); /* Nền tối nhẹ tiệp với theme */
+    display: inline-flex;     /* Thay vì block hay inline */
+    align-items: center;      /* Căn giữa icon và chữ bên trong nút */
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #b0b3b8;    /* Màu xám sáng nhẹ dễ đọc */
-    padding: 6px 12px;
-    border-radius: 20px; /* Bo góc dạng capsule xịn sò */
+    color: #b0b3b8;
+    
+    /* Đồng bộ kích thước bằng cách dùng padding cố định, không set width/height cứng */
+    padding: 6px 14px;        
+    border-radius: 20px;
+    
+    /* Đồng bộ font chữ tránh bị lệch do font hệ thống */
+    font-family: inherit;     
     font-size: 13px;
     font-weight: 500;
+    line-height: 1;           /* QUAN TRỌNG: Đưa line-height về 1 để không bị đẩy text */
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;          /* Khoảng cách giữa icon và chữ */
+    gap: 6px;                 /* Khoảng cách giữa icon và text trong nút */
     transition: all 0.2s ease-in-out;
+    box-sizing: border-box;   /* Đảm bảo padding không làm nở nút */
 }
 
-/* Hiệu ứng Hover chung */
+/* Hiệu ứng Hover chung cho các nút */
 .comment-actions button:hover,
 .comment-actions .toggle-replies-btn:hover {
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
 }
 
-/* CSS riêng tạo điểm nhấn màu Vàng cho nút Trả Lời */
+/* Nút Trả lời màu vàng */
 .comment-actions .reply-btn {
     color: #cca43b;
     border-color: rgba(204, 164, 59, 0.3);
@@ -787,17 +797,9 @@ body{
     border-color: #ffca28;
 }
 
-/* CSS cho nút Like khi trạng thái đã được Like */
+/* Nút Like khi đã được thích */
 .comment-actions .like-btn.liked {
-    color: #2196f3; /* Đổi sang màu xanh dương giống Facebook/Youtube */
+    color: #2196f3;
     background: rgba(33, 150, 243, 0.15);
     border-color: rgba(33, 150, 243, 0.4);
-}
-.comment-actions .like-btn.liked:hover {
-    color: #64b5f6;
-}
-
-/* Định dạng riêng nút Ẩn/Hiện phản hồi */
-.comment-actions .toggle-replies-btn {
-    color: #8e9297;
 }

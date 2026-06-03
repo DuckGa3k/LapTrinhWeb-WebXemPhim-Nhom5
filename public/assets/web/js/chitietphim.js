@@ -207,3 +207,49 @@ document
     });
 
 });
+// 9. Thêm Watchlist
+const watchlistBtn =
+    document.querySelector(".watchlist-btn");
+
+if(watchlistBtn)
+{
+    watchlistBtn.addEventListener(
+        "click",
+        function(e)
+        {
+            e.preventDefault();
+
+            fetch(
+                WEB_ROOT +
+                "/ChiTietPhimController/themWatchlist",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":
+                        "application/x-www-form-urlencoded"
+                    },
+                    body:
+                        "maphim=" +
+                        encodeURIComponent(MA_PHIM)
+                }
+            )
+            .then(res => res.json())
+            .then(data => {
+
+                if(data.success)
+                {
+                    showToast(
+                        "Đã thêm vào Watchlist!"
+                    );
+                }
+                else
+                {
+                    showToast(
+                        data.message
+                    );
+                }
+
+            });
+        }
+    );
+}

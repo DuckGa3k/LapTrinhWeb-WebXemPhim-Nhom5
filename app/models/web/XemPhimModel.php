@@ -201,22 +201,47 @@ public function themBaoLoi($noidung, $manguoidung, $matapphim)
         ]
     );
 }
-public function layDanhSachBinhLuan($maphim)
+public function themWatchlist($maNguoiDung, $maPhim)
 {
     $sql = "
-        SELECT bl.*,
-               nd.Hoten
-        FROM binhluan bl
-        INNER JOIN nguoidung nd
-            ON nd.Manguoidung = bl.Manguoidung
-        WHERE bl.Maphim = ?
-        AND bl.Trangthai = 1
-        ORDER BY bl.Ngaytao ASC
+        INSERT INTO chitietwatchlist
+        (
+            Manguoidung,
+            Maphim,
+            Thoigianluu
+        )
+        VALUES
+        (
+            ?,
+            ?,
+            NOW()
+        )
     ";
 
     return $this->query(
         $sql,
-        [$maphim]
-    )->fetchAll();
+        [
+            $maNguoiDung,
+            $maPhim
+        ]
+    );
+}
+public function daCoTrongWatchlist($maNguoiDung, $maPhim)
+{
+    $sql = "
+        SELECT *
+        FROM chitietwatchlist
+        WHERE Manguoidung = ?
+        AND Maphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $maNguoiDung,
+            $maPhim
+        ],
+        true
+    )->fetch();
 }
 }

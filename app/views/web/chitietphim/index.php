@@ -165,10 +165,10 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                         <span>Yêu thích</span>
                     </a>
 
-                    <a href="#" class="action-btn">
-                        <i class="fas fa-plus"></i>
-                        <span>Thêm vào</span>
-                    </a>
+                    <a href="#" class="action-btn watchlist-btn">
+    <i class="fas fa-plus"></i>
+    <span>Watchlist</span>
+</a>
 
                     <a href="#" class="action-btn share-btn">
                         <i class="fas fa-share"></i>
@@ -247,10 +247,9 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                         <?php else: ?>
 
-                            <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>/<? php; ?>" class="episode-item movie-full">
+                            <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>" class="episode-item movie-full">
 
                                 <i class="fas fa-play"></i>
-
                                 Full HD
 
                             </a>
@@ -261,268 +260,270 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                     <!-- COMMENT -->
 
-<div class="comment-box">
+                    <div class="comment-box">
 
-    <h3 class="comment-title">
+                        <h3 class="comment-title">
 
-        <i class="fas fa-comments"></i>
+                            <i class="fas fa-comments"></i>
 
-        Bình luận (<?php echo $tongBinhLuan ?? 0; ?>)
+                            Bình luận (<?php echo $tongBinhLuan ?? 0; ?>)
 
-    </h3>
+                        </h3>
 
-    <?php if (!isset($_SESSION['user_login'])): ?>
+                        <?php if (!isset($_SESSION['user_login'])): ?>
 
-        <div class="comment-login">
-            Vui lòng
-            <a href="<?php echo _WEB_ROOT; ?>/DangNhapController">
-                đăng nhập
-            </a>
-            để tham gia bình luận.
-        </div>
+                            <div class="comment-login">
+                                Vui lòng
+                                <a href="<?php echo _WEB_ROOT; ?>/DangNhapController">
+                                    đăng nhập
+                                </a>
+                                để tham gia bình luận.
+                            </div>
 
-    <?php endif; ?>
-
-    <textarea
-        placeholder="Viết bình luận..."
-        class="comment-input"
-        id="commentContent"
-        <?php echo !isset($_SESSION['user_login']) ? 'disabled' : ''; ?>></textarea>
-
-    <div class="comment-action">
-
-        <button
-            class="comment-btn"
-            id="submitComment"
-            <?php echo !isset($_SESSION['user_login']) ? 'disabled' : ''; ?>>
-
-            Gửi
-
-        </button>
-
-    </div>
-
-</div>
-
-<!-- DANH SÁCH BÌNH LUẬN -->
-
-<div class="comment-list">
-
-<?php if (!empty($dsBinhLuan)): ?>
-
-    <?php foreach ($dsBinhLuan as $bl): ?>
-
-        <?php if (empty($bl['Mabinhluancha'])): ?>
-
-            <div class="comment-item">
-
-                <div class="comment-avatar">
-
-                    <?php if (!empty($bl['Avatar'])): ?>
-
-                        <img
-                            src="<?php echo CloudinaryHelper::getImageUrl($bl['Avatar']); ?>"
-                            alt="avatar">
-
-                    <?php else: ?>
-
-                        <img
-                            src="https://ui-avatars.com/api/?name=<?php echo urlencode($bl['Tenhienthi']); ?>&background=3b82f6&color=fff"
-                            alt="avatar">
-
-                    <?php endif; ?>
-
-                </div>
-
-                <div class="comment-content">
-
-                    <div class="comment-header">
-
-                        <span class="comment-user">
-                            <?php echo htmlspecialchars($bl['Tenhienthi']); ?>
-                        </span>
-
-                        <span class="comment-time">
-                            <?php echo $bl['Ngaytao']; ?>
-                        </span>
-
-                    </div>
-
-                    <div class="comment-text">
-                        <?php echo nl2br(htmlspecialchars($bl['Noidung'])); ?>
-                    </div>
-
-                 <?php
-// Tính số lượng phản hồi (reply) trước để chuẩn bị render nút
-$soReply = 0;
-foreach ($dsBinhLuan as $reply) {
-    if ($reply['Mabinhluancha'] == $bl['Mabinhluan']) {
-        $soReply++;
-    }
-}
-?>
-
-<div class="comment-actions">
-    <button class="reply-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
-        <i class="fas fa-reply"></i> Trả lời
-    </button>
-
-    <button class="like-btn <?php echo !empty($bl['DaLike']) ? 'liked' : ''; ?>" data-id="<?php echo $bl['Mabinhluan']; ?>">
-        <i class="fas fa-thumbs-up"></i>
-        <span class="like-count"><?php echo $bl['TongLike'] ?? 0; ?></span>
-    </button>
-
-    <?php if($soReply > 0): ?>
-        <button class="toggle-replies-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
-            <i class="fas fa-chevron-down"></i> 
-            <span class="toggle-text">Xem <?php echo $soReply; ?> phản hồi</span>
-        </button>
-    <?php endif; ?>
-</div>
-                    <!-- REPLY LIST -->
-
-                    <div
-    class="comment-children"
-    id="children-<?php echo $bl['Mabinhluan']; ?>"
-    style="display:none;">
-
-                        <?php foreach ($dsBinhLuan as $reply): ?>
-
-                            <?php if ($reply['Mabinhluancha'] == $bl['Mabinhluan']): ?>
-
-                                <div class="reply-item">
-
-                                    <div class="comment-avatar">
-
-                                        <?php if (!empty($reply['Avatar'])): ?>
-
-                                            <img
-                                                src="<?php echo CloudinaryHelper::getImageUrl($reply['Avatar']); ?>"
-                                                alt="avatar">
-
-                                        <?php else: ?>
-
-                                            <img
-                                                src="https://ui-avatars.com/api/?name=<?php echo urlencode($reply['Tenhienthi']); ?>&background=6366f1&color=fff"
-                                                alt="avatar">
-
-                                        <?php endif; ?>
-
-                                    </div>
-
-                                    <div class="comment-content">
-
-                                        <div class="comment-header">
-
-                                            <span class="comment-user">
-                                                <?php echo htmlspecialchars($reply['Tenhienthi']); ?>
-                                            </span>
-
-                                            <span class="comment-time">
-                                                <?php echo $reply['Ngaytao']; ?>
-                                            </span>
-
-                                        </div>
-
-                                        <div class="comment-text">
-                                            <?php echo nl2br(htmlspecialchars($reply['Noidung'])); ?>
-                                        </div>
-                                        <div class="comment-actions">
-
-    <button
-        class="like-btn <?php echo !empty($reply['DaLike']) ? 'liked' : ''; ?>"
-        data-id="<?php echo $reply['Mabinhluan']; ?>">
-
-        <i class="fas fa-thumbs-up"></i>
-
-        <span class="like-count">
-            <?php echo $reply['TongLike'] ?? 0; ?>
-        </span>
-
-    </button>
-
-</div>
-
-                                    </div>
-
-                                </div>
-
-                            <?php endif; ?>
-
-                        <?php endforeach; ?>
-
-                    </div>
-
-                    <!-- REPLY FORM -->
-
-                    <div
-                        class="reply-form"
-                        id="reply-form-<?php echo $bl['Mabinhluan']; ?>"
-                        style="display:none;">
+                        <?php endif; ?>
 
                         <textarea
-                            class="reply-input"
-                            placeholder="Nhập phản hồi..."></textarea>
+                            placeholder="Viết bình luận..."
+                            class="comment-input"
+                            id="commentContent"
+                            <?php echo !isset($_SESSION['user_login']) ? 'disabled' : ''; ?>></textarea>
 
-                        <button
-                            class="send-reply-btn"
-                            data-parent="<?php echo $bl['Mabinhluan']; ?>">
+                        <div class="comment-action">
 
-                            Gửi
+                            <button
+                                class="comment-btn"
+                                id="submitComment"
+                                <?php echo !isset($_SESSION['user_login']) ? 'disabled' : ''; ?>>
 
-                        </button>
+                                Gửi
+
+                            </button>
+
+                        </div>
 
                     </div>
 
-                </div>
+                    <!-- DANH SÁCH BÌNH LUẬN -->
 
-            </div>
+                    <div class="comment-list">
 
-        <?php endif; ?>
+                        <?php if (!empty($dsBinhLuan)): ?>
 
-    <?php endforeach; ?>
+                            <?php foreach ($dsBinhLuan as $bl): ?>
 
-<?php else: ?>
+                                <?php if (empty($bl['Mabinhluancha'])): ?>
 
-    <div class="empty-comment">
-        Chưa có bình luận nào.
-    </div>
+                                    <div class="comment-item">
 
-<?php endif; ?>
+                                        <div class="comment-avatar">
 
+                                            <?php if (!empty($bl['Avatar'])): ?>
+
+                                                <img
+                                                    src="<?php echo CloudinaryHelper::getImageUrl($bl['Avatar']); ?>"
+                                                    alt="avatar">
+
+                                            <?php else: ?>
+
+                                                <img
+                                                    src="https://ui-avatars.com/api/?name=<?php echo urlencode($bl['Tenhienthi']); ?>&background=3b82f6&color=fff"
+                                                    alt="avatar">
+
+                                            <?php endif; ?>
+
+                                        </div>
+
+                                        <div class="comment-content">
+
+                                            <div class="comment-header">
+
+                                                <span class="comment-user">
+                                                    <?php echo htmlspecialchars($bl['Tenhienthi']); ?>
+                                                </span>
+
+                                                <span class="comment-time">
+                                                    <?php echo $bl['Ngaytao']; ?>
+                                                </span>
+
+                                            </div>
+
+                                            <div class="comment-text">
+                                                <?php echo nl2br(htmlspecialchars($bl['Noidung'])); ?>
+                                            </div>
+
+                                            <?php
+                                            // Tính số lượng phản hồi (reply) trước để chuẩn bị render nút
+                                            $soReply = 0;
+                                            foreach ($dsBinhLuan as $reply) {
+                                                if ($reply['Mabinhluancha'] == $bl['Mabinhluan']) {
+                                                    $soReply++;
+                                                }
+                                            }
+                                            ?>
+
+                                            <div class="comment-actions">
+                                                <button class="reply-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
+                                                    <i class="fas fa-reply"></i> Trả lời
+                                                </button>
+
+                                                <button class="like-btn <?php echo !empty($bl['DaLike']) ? 'liked' : ''; ?>" data-id="<?php echo $bl['Mabinhluan']; ?>">
+                                                    <i class="fas fa-thumbs-up"></i>
+                                                    <span class="like-count"><?php echo $bl['TongLike'] ?? 0; ?></span>
+                                                </button>
+
+                                                <?php if ($soReply > 0): ?>
+                                                    <button class="toggle-replies-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
+                                                        <i class="fas fa-chevron-down"></i>
+                                                        <span class="toggle-text">Xem <?php echo $soReply; ?> phản hồi</span>
+                                                    </button>
+                                                <?php endif; ?>
+                                            </div>
+                                            <!-- REPLY LIST -->
+
+                                            <div
+                                                class="comment-children"
+                                                id="children-<?php echo $bl['Mabinhluan']; ?>"
+                                                style="display:none;">
+
+                                                <?php foreach ($dsBinhLuan as $reply): ?>
+
+                                                    <?php if ($reply['Mabinhluancha'] == $bl['Mabinhluan']): ?>
+
+                                                        <div class="reply-item">
+
+                                                            <div class="comment-avatar">
+
+                                                                <?php if (!empty($reply['Avatar'])): ?>
+
+                                                                    <img
+                                                                        src="<?php echo CloudinaryHelper::getImageUrl($reply['Avatar']); ?>"
+                                                                        alt="avatar">
+
+                                                                <?php else: ?>
+
+                                                                    <img
+                                                                        src="https://ui-avatars.com/api/?name=<?php echo urlencode($reply['Tenhienthi']); ?>&background=6366f1&color=fff"
+                                                                        alt="avatar">
+
+                                                                <?php endif; ?>
+
+                                                            </div>
+
+                                                            <div class="comment-content">
+
+                                                                <div class="comment-header">
+
+                                                                    <span class="comment-user">
+                                                                        <?php echo htmlspecialchars($reply['Tenhienthi']); ?>
+                                                                    </span>
+
+                                                                    <span class="comment-time">
+                                                                        <?php echo $reply['Ngaytao']; ?>
+                                                                    </span>
+
+                                                                </div>
+
+                                                                <div class="comment-text">
+                                                                    <?php echo nl2br(htmlspecialchars($reply['Noidung'])); ?>
+                                                                </div>
+                                                                <div class="comment-actions">
+
+                                                                    <button
+                                                                        class="like-btn <?php echo !empty($reply['DaLike']) ? 'liked' : ''; ?>"
+                                                                        data-id="<?php echo $reply['Mabinhluan']; ?>">
+
+                                                                        <i class="fas fa-thumbs-up"></i>
+
+                                                                        <span class="like-count">
+                                                                            <?php echo $reply['TongLike'] ?? 0; ?>
+                                                                        </span>
+
+                                                                    </button>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    <?php endif; ?>
+
+                                                <?php endforeach; ?>
+
+                                            </div>
+
+                                            <!-- REPLY FORM -->
+
+                                            <div
+                                                class="reply-form"
+                                                id="reply-form-<?php echo $bl['Mabinhluan']; ?>"
+                                                style="display:none;">
+
+                                                <textarea
+                                                    class="reply-input"
+                                                    placeholder="Nhập phản hồi..."></textarea>
+
+                                                <button
+                                                    class="send-reply-btn"
+                                                    data-parent="<?php echo $bl['Mabinhluan']; ?>">
+
+                                                    Gửi
+
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                <?php endif; ?>
+
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <div class="empty-comment">
+                                Chưa có bình luận nào.
+                            </div>
+
+                        <?php endif; ?>
+
+                    </div>
 </div>
-
-                <!-- =========================
+                    <!-- =========================
                      TAB ĐỀ XUẤT
                 ========================== -->
 
-                <div class="tab-content" id="recommend">
+                    <div class="tab-content" id="recommend">
 
-                    <div class="recommend-section">
+                        <div class="recommend-section">
 
-                        <h3 class="recommend-title">
-                            Có thể bạn sẽ thích
-                        </h3>
+                            <h3 class="recommend-title">
+                                Có thể bạn sẽ thích
+                            </h3>
 
-                        <div class="recommend-grid">
+                            <div class="recommend-grid">
 
-                            <?php foreach ($phimDeXuat as $item): ?>
+                                <?php foreach ($phimDeXuat as $item): ?>
 
-                                <a
-                                    href="http://localhost/LapTrinhWeb-WebXemPhim-Nhom5/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
-                                    class="recommend-card">
+                                    <a
+                                        href="http://localhost/LapTrinhWeb-WebXemPhim-Nhom5/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
+                                        class="recommend-card">
 
-                                    <img
-                                        src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
-                                        alt="<?php echo $item['Tenphim']; ?>">
+                                        <img
+                                            src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>"
+                                            alt="<?php echo $item['Tenphim']; ?>">
 
-                                    <div class="recommend-name">
-                                        <?php echo $item['Tenphim']; ?>
-                                    </div>
+                                        <div class="recommend-name">
+                                            <?php echo $item['Tenphim']; ?>
+                                        </div>
 
-                                </a>
+                                    </a>
 
-                            <?php endforeach; ?>
+                                <?php endforeach; ?>
+
+                            </div>
 
                         </div>
 
@@ -533,8 +534,6 @@ foreach ($dsBinhLuan as $reply) {
             </div>
 
         </div>
-
-    </div>
 
 </section>
 <div id="toast"></div>
