@@ -3,42 +3,51 @@
    CHI TIẾT PHIM
 ========================= */
 
-body{
-    background: #1f1f1f;
+/* =========================
+   THAY ĐỔI TOÀN CỤC (BODY & BANNER)
+========================= */
+
+body {
+    /* Đổi từ #1f1f1f sang màu Đen sâu sang xịn mịn hơn */
+    background: #0a0c10; 
     color: white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Font hiện đại nếu chưa có */
 }
 
 /* ===== BANNER ===== */
-
-.movie-banner{
+.movie-banner {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 580px; 
     overflow: hidden;
-    background: #111;
+    background: #0a0c10; /* Khớp tuyệt đối với nền body mới */
 }
 
-.banner-img{
+.banner-img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover; 
+    object-position: top center; 
 }
 
-.banner-overlay{
+.banner-overlay {
     position: absolute;
     inset: 0;
+    /* Phủ gradient mịn đi từ trong suốt hoàn toàn về màu Đen sâu #0a0c10 */
     background: linear-gradient(
         to bottom,
-        rgba(0,0,0,0.15),
-        rgba(0,0,0,0.75)
+        rgba(10, 12, 16, 0) 0%,         /* Đỉnh trong suốt hiện rõ mặt nhân vật */
+        rgba(10, 12, 16, 0.15) 40%, 
+        rgba(10, 12, 16, 0.5) 70%,      /* Mờ dịu phần thân dưới */
+        rgba(10, 12, 16, 0.85) 90%, 
+        rgba(10, 12, 16, 1) 100%        /* Đáy tiệp hoàn toàn vào body, giữ được ảnh mờ mờ ở dưới */
     );
 }
 
-/* ===== WRAPPER ===== */
-
-.movie-wrapper{
+/* ===== WRAPPER KÉO THÔNG TIN ===== */
+.movie-wrapper {
     position: relative;
-    margin-top: -180px;
+    margin-top: -130px; /* Giữ khoảng cách vừa phải để lộ chân ảnh mờ */
     z-index: 10;
     padding-bottom: 50px;
 }
@@ -84,71 +93,149 @@ body{
 
 /* meta */
 
-.movie-meta{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
+/* ===== 1. TIÊU ĐỀ PHIM (Nếu chưa sửa) ===== */
+.movie-title {
+    font-size: 42px; /* Giảm nhẹ xuống một chút nhìn sẽ tinh tế và vừa vặn hơn */
+    font-weight: 700;
+    margin-top: 15px;
+    line-height: 1.2;
+    letter-spacing: -0.5px; /* Giúp tiêu đề liền mạch, hiện đại */
 }
 
-.movie-meta span{
-    background: #2d2d2d;
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-.imdb{
-    background: #ffcc00 !important;
-    color: black;
-    font-weight: bold;
-}
-
-/* category */
-
-.movie-category{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.movie-category .genre-item{
-    background: #2563eb;
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 14px;
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.movie-category .genre-item:hover{
-    background: #1d4ed8;
-}
-/* status */
-
-.movie-status{
-    margin-top: 20px;
-    color: #8fff8f;
-    font-size: 15px;
-}
-
-/* description */
-
-.movie-description{
-    margin-top: 25px;
-}
-
-.movie-description h3{
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.movie-description p{
-    color: #d1d1d1;
-    line-height: 1.8;
+.movie-sub-title {
+    color: #9ca3af;
     font-size: 16px;
+    margin-top: 8px;
+}
+
+/* ===== 2. THẺ META (IMDb, T16, NĂM...) ===== */
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* Giảm gap để các thẻ đứng gần nhau hơn */
+    margin-top: 24px;
+}
+
+.movie-meta span {
+    /* Đổi sang màu nền tối mịn xuyên thấu nhẹ thay vì màu xám thô cứng #2d2d2d */
+    background: rgba(255, 255, 255, 0.08); 
+    color: #e5e7eb;
+    padding: 6px 14px;
+    border-radius: 8px; /* Bo góc nhẹ kiểu công nghệ, không quá tròn */
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Thẻ IMDb màu vàng thương hiệu nổi bật */
+.imdb {
+    background: #f4d06f !important; /* Dùng chung màu vàng cam với nút Xem Ngay */
+    color: #000 !important;
+    font-weight: 700 !important;
+    border: none !important;
+}
+
+/* Thẻ Full HD đơn lẻ phía dưới */
+.movie-meta + .movie-meta {
+    margin-top: 10px;
+}
+
+/* ===== 3. THỂ LOẠI (GENRES) ===== */
+.movie-category {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.movie-category .genre-item {
+    /* Thay thế màu xanh lam đậm lỗi thời bằng màu xanh gradient phủ mờ dịu mắt */
+    background: rgba(59, 130, 246, 0.15); 
+    color: #60a5fa;
+    padding: 8px 18px;
+    border-radius: 20px; /* Thể loại thì bo tròn hẳn để phân biệt với thẻ Meta */
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    transition: all 0.2s ease;
+}
+
+.movie-category .genre-item:hover {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== 4. TRẠNG THÁI PHIM ===== */
+.movie-status {
+    margin-top: 20px;
+    color: #4ade80; /* Màu xanh lá mint hiện đại */
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ===== 5. PHẦN GIỚI THIỆU PHIM ===== */
+.movie-description {
+    margin-top: 35px;
+}
+
+.movie-description h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+/* Gạch chân mờ dưới chữ Giới thiệu */
+.movie-description h3::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.movie-description p {
+    color: #9ca3af; /* Màu xám dịu mắt chống mỏi khi đọc text dài */
+    line-height: 1.7;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* ===== 6. BOX THÔNG TIN CHI TIẾT (MỚI THÊM THEO MOCKUP) ===== */
+.movie-extra {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.03); /* Tạo một khung kính mờ bọc chân trang */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Chia làm 2 cột gọn gàng */
+    gap: 12px 20px;
+}
+
+.extra-item {
+    color: #9ca3af;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.extra-item span {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 6px;
+    min-width: 80px; /* Giữ các chữ tiêu đề thẳng hàng */
+    display: inline-block;
 }
 
 /* ===== RIGHT ===== */
@@ -809,4 +896,92 @@ body{
 
 .favorite-btn.active i{
     color:red ;
+}
+.movie-extra{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.extra-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    padding:16px;
+    border-radius:16px;
+
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+
+    transition:.3s;
+}
+
+.extra-item:hover{
+    border-color:rgba(255,255,255,.15);
+    transform:translateY(-2px);
+}
+
+.extra-icon{
+    width:50px;
+    height:50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+    font-size:20px;
+}
+
+.extra-icon.blue{
+    background:rgba(59,130,246,.15);
+    color:#3b82f6;
+}
+
+.extra-icon.green{
+    background:rgba(34,197,94,.15);
+    color:#22c55e;
+}
+
+.extra-icon.purple{
+    background:rgba(139,92,246,.15);
+    color:#8b5cf6;
+}
+
+.extra-content{
+    display:flex;
+    flex-direction:column;
+}
+
+.extra-content span{
+    color:#9ca3af;
+    font-size:14px;
+}
+
+.extra-content strong{
+    color:#fff;
+    font-size:18px;
+    margin-top:2px;
+}
+.movie-description{
+    margin-top:30px;
+    padding:20px;
+
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:18px;
+}
+
+.movie-description h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.movie-description h3 i{
+    color:#f4d06f;
 }

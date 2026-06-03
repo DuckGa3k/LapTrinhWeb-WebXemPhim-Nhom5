@@ -113,33 +113,60 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                     <!-- DESCRIPTION -->
                     <div class="movie-description">
 
-                        <h3>Giới thiệu:</h3>
+    <h3>
+        <i class="fas fa-circle-info"></i>
+        Giới thiệu
+    </h3>
 
-                        <p>
-                            <?php echo $phim['Gioithieu']; ?>
-                        </p>
+    <p>
+        <?php echo $phim['Gioithieu']; ?>
+    </p>
 
-                    </div>
+</div>
 
                     <!-- EXTRA -->
                     <div class="movie-extra">
 
-                        <div class="extra-item">
-                            <span>Thời lượng:</span>
-                            <?php echo $phim['Thoiluong'] ?? 'Đang cập nhật'; ?>
-                        </div>
+    <div class="extra-item">
+        <div class="extra-icon blue">
+            <i class="fa-solid fa-clock"></i>
+        </div>
 
-                        <div class="extra-item">
-                            <span>Quốc gia:</span>
-                            <?php echo $phim['Tenquocgia'] ?? 'Đang cập nhật'; ?>
-                        </div>
+        <div class="extra-content">
+            <span>Thời lượng</span>
+            <strong>
+                <?php echo $phim['Thoiluong'] ?? 'Đang cập nhật'; ?> phút
+            </strong>
+        </div>
+    </div>
 
-                        <div class="extra-item">
-                            <span>Năm:</span>
-                            <?php echo $phim['Namsanxuat']; ?>
-                        </div>
+    <div class="extra-item">
+        <div class="extra-icon green">
+            <i class="fas fa-globe"></i>
+        </div>
 
-                    </div>
+        <div class="extra-content">
+            <span>Quốc gia</span>
+            <strong>
+                <?php echo $phim['Tenquocgia'] ?? 'Đang cập nhật'; ?>
+            </strong>
+        </div>
+    </div>
+
+    <div class="extra-item">
+        <div class="extra-icon purple">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="extra-content">
+            <span>Năm phát hành</span>
+            <strong>
+                <?php echo $phim['Namsanxuat']; ?>
+            </strong>
+        </div>
+    </div>
+
+</div>
 
                 </div>
 
