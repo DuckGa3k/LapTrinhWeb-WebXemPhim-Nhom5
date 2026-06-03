@@ -103,6 +103,11 @@
             false);
             return ["success"=>$this->data, "ma_phim"=>$this->lastInsertId()];
         }
+        public function kiemTraTenPhimDaTonTaiVaKhacMaPhim($ma_phim, $ten_phim){
+            $sql = "SELECT Maphim FROM {$this->table} WHERE Maphim != :ma_phim AND Tenphim = :ten_phim";
+            $this->data = $this->query($sql, [":ma_phim"=>$ma_phim, ":ten_phim"=>$ten_phim], true)->fetch();
+            return $this->data;
+        }
         public function capNhatPhim($data, $ma_phim){
             //$data có dạng ['column'=>value]
             $allowed_column = ["Tenphim", "Tenkhac", "Gioithieu", "Namsanxuat", "Thoiluong", "Dangphim", "Sotapdukien", 
@@ -119,6 +124,11 @@
             $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
             $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Maphim = :ma_phim";
             $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }
+        public function layPublicIDCacTaiNguyenTheoPhim($ma_phim){
+            $sql = "SELECT thumbnail_public_id, poster_public_id, trailer_public_id FROM {$this->table} WHERE Maphim = :ma_phim";
+            $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetch();
             return $this->data;
         }
     }

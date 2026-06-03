@@ -24,14 +24,38 @@ class CloudinaryHelper {
         return "https://res.cloudinary.com/" . $cloudName . "/video/upload/{$transformations}/{$publicId}";
     }
 
-    public static function uploadResource($tmpFilePath, $movieName, $resourceType = "image"){
+    public static function uploadResource($tmpFilePath, $resourceType = "image"){
         try{
             $uploadApi = new \Cloudinary\Api\Upload\UploadApi();
-            $folderPath = 'web_phim/' . $movieName; //thư mục lưu tài nguyên 
+
             $result = $uploadApi->upload($tmpFilePath, [
                 'resource_type' => $resourceType
             ]);
             return ['status' => true, 'public_id' => $result['public_id']];
+        }catch(Exception $e){
+            return ['status'  => false,'message' => $e->getMessage()];
+        }
+    }
+
+    public static function deleteResource($publicID, $resourceType = 'image'){
+        try{
+            $uploadApi = new \Cloudinary\Api\Upload\UploadApi();
+
+            $result = $uploadApi->destroy($publicID, [
+                'resource_type' => $resourceType,
+                'invalidate'    => true //xóa cả bản sao lưu
+            ]);
+            // Nếu thành công, $result['result'] sẽ trả về chuỗi 'ok'
+            if (isset($result['result']) && $result['result'] === 'ok') {
+                return [
+                    'status' => true,
+                    'message' => 'Xóa tài nguyên trên Cloudinary thành công!'
+                ];
+            }
+            return [
+                'status' => false,
+                'message' => 'Không tìm thấy file hoặc file đã bị xóa trước đó.'
+            ];
         }catch(Exception $e){
             return ['status'  => false,'message' => $e->getMessage()];
         }

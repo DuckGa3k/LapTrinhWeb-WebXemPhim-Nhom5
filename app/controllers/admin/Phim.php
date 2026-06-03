@@ -137,17 +137,17 @@
                     foreach($valid_data['the_loai'] as $ma_the_loai){
                         $this->ChiTietTheLoaiModel->themChiTietTheLoai($ma_phim, $ma_the_loai);
                     }
-                    $upload_poster_result = CloudinaryHelper::uploadResource($_FILES['poster-phim']['tmp_name'], $valid_data['ten_phim'], "image");
-                    $upload_thumbnail_result = CloudinaryHelper::uploadResource($_FILES['thumbnail-phim']['tmp_name'], $valid_data['ten_phim'], "image");
-                    if($upload_poster_result['status'] == true && $upload_thumbnail_result == true){
+                    $upload_poster_result = CloudinaryHelper::uploadResource($_FILES['poster-phim']['tmp_name'], "image");
+                    $upload_thumbnail_result = CloudinaryHelper::uploadResource($_FILES['thumbnail-phim']['tmp_name'], "image");
+                    if($upload_poster_result['status'] == true && $upload_thumbnail_result['status'] == true){
                         $this->PhimModel->capNhatPhim(
                             ["thumbnail_public_id"=>$upload_thumbnail_result['public_id'],
                             "poster_public_id"=>$upload_poster_result['public_id']],
                          $ma_phim);
                     }
                     if(isset($_FILES['trailer-phim']) && $_FILES['trailer-phim']['error'] === UPLOAD_ERR_OK){
-                        $upload_trailer_result = CloudinaryHelper::uploadResource($_FILES['trailer-phim']['tmp_name'], $valid_data['ten_phim'], "video");
-                        if($upload_trailer_result == true){
+                        $upload_trailer_result = CloudinaryHelper::uploadResource($_FILES['trailer-phim']['tmp_name'], "video");
+                        if($upload_trailer_result['status'] == true){
                             $this->PhimModel->capNhatPhim(["trailer_public_id"=>$upload_trailer_result['public_id']], $ma_phim);
                         }
                     }
@@ -166,17 +166,38 @@
             $errors = [];
             $valid_data = [];
 
-            // Kiểm tra tên phim
+            if($is_update){
+                if(!isset($post_data['ma-phim'])){
+                    $errors['ma_phim'] = "Chưa nhận được dữ liệu về mã phim";
+                }elseif($this->PhimModel->layPhimTheoMa($post_data['ma-phim']) === false){
+                    $errors['ma_phim'] = "Không tìm thấy phim có mã " . $post_data['ma-phim'] . ", có thể nó đã bị xóa hoặc dữ liệu gửi lên không chính xác!";
+                }else{
+                    $valid_data['ma_phim'] = $post_data['ma-phim'];
+                }
+            }
+
             if(!isset($post_data['ten-phim'])){
                 $errors['ten_phim'] = "Chưa nhận được dữ liệu về tên phim";
             }elseif(empty(trim($post_data['ten-phim']))){
                 $errors['ten_phim'] = "Tên phim không được để trống";
             }elseif(mb_strlen($post_data['ten-phim']) > 250){ 
                 $errors['ten_phim'] = "Tên phim quá dài (chỉ được <=250 ký tự)";
-            }elseif($this->PhimModel->kiemTraTenPhimDaTonTai($post_data['ten-phim'])){
-                $errors['ten_phim'] = "Tên phim đã tồn tại";
             }else{
-                $valid_data['ten_phim'] = $post_data['ten-phim'];
+                $co_trung_ten = false;
+                if($is_update){
+                    if($this->PhimModel->kiemTraTenPhimDaTonTaiVaKhacMaPhim($post_data['ma-phim'], $post_data['ten-phim'])){
+                        $errors['ten_phim'] = "Tên phim mới trùng với tên phim đã có";
+                        $co_trung_ten = true;
+                    }
+                }else{
+                    if($this->PhimModel->kiemTraTenPhimDaTonTai($post_data['ten-phim'])){
+                        $errors['ten_phim'] = "Tên phim đã tồn tại";
+                        $co_trung_ten = true;
+                    }
+                }
+                if(!$co_trung_ten){
+                    $valid_data['ten_phim'] = $post_data['ten-phim'];
+                } 
             }
 
             // Kiểm tra tên khác
@@ -303,26 +324,53 @@
 
             // Kiểm tra poster
             $allowed_image_type = ['image/jpeg', 'image/png'];
-            if(!isset($post_file['poster-phim']) || $post_file['poster-phim']['error'] !== UPLOAD_ERR_OK){
-                $errors['poster_phim'] = "Chưa nhận được dữ liệu về Poster phim";
-            }elseif(!in_array($post_file['poster-phim']['type'], $allowed_image_type)){
-                $errors['poster_phim'] = "Định dạng Poster không hợp lệ (yêu cầu .png hoặc .jpeg)";
-            }elseif($post_file['poster-phim']['size'] > 5 * 1024 * 1024){
-                $errors['poster_phim'] = "Kích thước Poster tải lên quá lớn (tối đa 5MB)";
+            if($is_update){
+                // Khi update, nếu người dùng đổi ảnh khác thì $_FILES sẽ có giá trị mới thì ta mới thay ảnh cũ, ko thì để nguyên 
+                // validate tương tự khi thêm phim
+                if(isset($post_file['poster-phim']) && $post_file['poster-phim']['error'] === UPLOAD_ERR_OK){
+                    if(!in_array($post_file['poster-phim']['type'], $allowed_image_type)){
+                        $errors['poster_phim'] = "Định dạng Poster không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                    }elseif($post_file['poster-phim']['size'] > 5 * 1024 * 1024){
+                        $errors['poster_phim'] = "Kích thước Poster tải lên quá lớn (tối đa 5MB)";
+                    }else{
+                        $validData['poster_phim'] = true;
+                    }
+                }
             }else{
-                $validData['poster_phim'] = true;
+                if(!isset($post_file['poster-phim']) || $post_file['poster-phim']['error'] !== UPLOAD_ERR_OK){
+                    $errors['poster_phim'] = "Chưa nhận được dữ liệu về Poster phim";
+                }elseif(!in_array($post_file['poster-phim']['type'], $allowed_image_type)){
+                    $errors['poster_phim'] = "Định dạng Poster không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                }elseif($post_file['poster-phim']['size'] > 5 * 1024 * 1024){
+                    $errors['poster_phim'] = "Kích thước Poster tải lên quá lớn (tối đa 5MB)";
+                }else{
+                    $validData['poster_phim'] = true;
+                }
             }
-
+            
             // Kiểm tra thumbnail
-            if(!isset($post_file['thumbnail-phim']) || $post_file['thumbnail-phim']['error'] !== UPLOAD_ERR_OK){
-                $errors['thumbnail_phim'] = "Chưa nhận được dữ liệu về Thumbnail phim";
-            }elseif(!in_array($post_file['thumbnail-phim']['type'], $allowed_image_type)){
-                $errors['thumbnail_phim'] = "Định dạng Thumbnail không hợp lệ (yêu cầu .png hoặc .jpeg)";
-            }elseif($post_file['thumbnail-phim']['size'] > 5 * 1024 * 1024){
-                $errors['thumbnail_phim'] = "Kích thước Thumbnail tải lên quá lớn (tối đa 5MB)";
+            if($is_update){
+                if(isset($post_file['thumbnail-phim']) && $post_file['thumbnail-phim']['error'] === UPLOAD_ERR_OK){
+                    if(!in_array($post_file['thumbnail-phim']['type'], $allowed_image_type)){
+                        $errors['thumbnail_phim'] = "Định dạng Thumbnail không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                    }elseif($post_file['thumbnail-phim']['size'] > 5 * 1024 * 1024){
+                        $errors['thumbnail_phim'] = "Kích thước Thumbnail tải lên quá lớn (tối đa 5MB)";
+                    }else{
+                        $validData['thumbnail_phim'] = true;
+                    }
+                }
             }else{
-                $validData['thumbnail_phim'] = true;
+                if(!isset($post_file['thumbnail-phim']) || $post_file['thumbnail-phim']['error'] !== UPLOAD_ERR_OK){
+                    $errors['thumbnail_phim'] = "Chưa nhận được dữ liệu về Thumbnail phim";
+                }elseif(!in_array($post_file['thumbnail-phim']['type'], $allowed_image_type)){
+                    $errors['thumbnail_phim'] = "Định dạng Thumbnail không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                }elseif($post_file['thumbnail-phim']['size'] > 5 * 1024 * 1024){
+                    $errors['thumbnail_phim'] = "Kích thước Thumbnail tải lên quá lớn (tối đa 5MB)";
+                }else{
+                    $validData['thumbnail_phim'] = true;
+                }
             }
+                
 
             // Kiểm tra trailer (có thể tải lên hoặc ko)
             $allowed_video_type = ['video/mp4', 'video/webm', 'video/quicktime'];
@@ -336,5 +384,84 @@
                 }
             }
             return ["errors"=>$errors, "valid_data"=>$valid_data];
+        }
+        public function suaphim($ma_phim){
+            $this->data['content'] = "phim/sua";
+            $this->data['title'] = "Sửa phim";
+            $this->data['custom_css'][] = "suaphim";
+            $this->data['custom_js'][] = 'suaphim';
+            $this->data['sub_content']['dsQuocGia'] = $this->QuocGiaModel->layToanBoQuocGia();
+            $this->data['sub_content']['dsTheLoai'] = $this->TheLoaiModel->layToanBoTheLoai();
+            $this->data['sub_content']['ma_phim'] = $ma_phim;
+            $this->data['sub_content']['cac_the_loai_phim'] = $this->ChiTietTheLoaiModel->layTheLoaiTheoMaPhim($ma_phim);
+            $this->data['sub_content']['thong_tin_phim'] = $this->PhimModel->layPhimTheoMa($ma_phim);
+            $this->render("layouts/admin_layout", $this->data);
+        }
+        public function postSuaPhim(){
+            $response['status'] = false;
+            $response['postData'] = $_POST;
+            $response['postFiles'] = $_FILES;
+            $validator = $this->validatePhim($_POST, $_FILES, true);
+            $response['errors'] = $validator['errors'];
+            $response['valid_data'] = $validator['valid_data'];
+            if(!empty($validator['errors'])){
+                $response['message'] = "Có lỗi xảy ra khi lưu phim!";
+                
+            }else{
+                $valid_data = $validator['valid_data'];
+                $dataToUpdate['Maphim'] = $valid_data['ma_phim'];
+                $dataToUpdate['Tenphim'] = $valid_data['ten_phim'];
+                $dataToUpdate['Tenkhac'] = $valid_data['ten_khac'];
+                $dataToUpdate['Gioithieu'] = $valid_data['gioi_thieu'];
+                $dataToUpdate['Namsanxuat'] = $valid_data['nam_san_xuat'];
+                $dataToUpdate['Thoiluong'] = $valid_data['thoi_luong'];
+                $dataToUpdate['Dangphim'] = $valid_data['dang_phim'];
+                $dataToUpdate['Sotapdukien'] = $valid_data['so_tap_du_kien'];
+                $dataToUpdate['Trangthai'] = $valid_data['trang_thai'];
+                $dataToUpdate['Chedohienthi'] = $valid_data['che_do_hien_thi'];
+                $dataToUpdate['IMDb'] = $valid_data['diem_imdb'];
+                $dataToUpdate['Maquocgia'] = $valid_data['quoc_gia'];
+                $old_public_id = $this->PhimModel->layPublicIDCacTaiNguyenTheoPhim($dataToUpdate['Maphim']);
+                // nếu có tải tài nguyên mới lên thì thêm mới và xóa cái cũ (cả tài nguyên trên cloudinary)
+                if(isset($_FILES['poster-phim']) && $_FILES['poster-phim']['error'] === UPLOAD_ERR_OK){
+                    $upload_poster_result = CloudinaryHelper::uploadResource($_FILES['poster-phim']['tmp_name'], "image");
+                    if($upload_poster_result['status'] == true){
+                        $dataToUpdate["poster_public_id"] = $upload_poster_result['public_id']; //public_id mới
+                    }
+                    if(!empty($old_public_id['poster_public_id'])){
+                        CloudinaryHelper::deleteResource($old_public_id['poster_public_id'], "image"); //xóa tài nguyên cũ (nếu có) theo public_id cũ
+                    }
+                }       
+                if(isset($_FILES['thumbnail-phim']) && $_FILES['thumbnail-phim']['error'] === UPLOAD_ERR_OK){
+                    $upload_thumbnail_result = CloudinaryHelper::uploadResource($_FILES['thumbnail-phim']['tmp_name'], "image");
+                    if($upload_thumbnail_result['status'] == true){
+                        $dataToUpdate["thumbnail_public_id"] = $upload_thumbnail_result['public_id']; //public_id mới
+                    }
+                    if(!empty($old_public_id['thumbnail_public_id'])){
+                        CloudinaryHelper::deleteResource($old_public_id['thumbnail_public_id'], "image"); //xóa tài nguyên cũ (nếu có) theo public_id cũ
+                    }
+                }
+                if(isset($_FILES['trailer-phim']) && $_FILES['trailer-phim']['error'] === UPLOAD_ERR_OK){
+                    $upload_trailer_result = CloudinaryHelper::uploadResource($_FILES['trailer-phim']['tmp_name'], "video");
+                    if($upload_trailer_result == true){
+                        $dataToUpdate["trailer_public_id"] = $upload_trailer_result['public_id']; //public_id mới
+                    }
+                    if(!empty($old_public_id['trailer_public_id'])){
+                        CloudinaryHelper::deleteResource($old_public_id['trailer_public_id'], "video"); //xóa tài nguyên cũ theo (nếu có) public_id cũ
+                    }
+                }
+                $response['dataToUpdate'] = $dataToUpdate;
+                
+                if($this->PhimModel->capNhatPhim($dataToUpdate, $dataToUpdate['Maphim'])){
+                    // xóa chi tiết thể loại cũ và thêm chi tiết thể loại mới
+                    $this->ChiTietTheLoaiModel->xoaChiTietTheLoaiTheoMaPhim($dataToUpdate['Maphim']);
+                    foreach($valid_data['the_loai'] as $ma_the_loai){
+                        $this->ChiTietTheLoaiModel->themChiTietTheLoai($dataToUpdate['Maphim'], $ma_the_loai);
+                    }
+                    $response['status'] = true;
+                    $response['message'] = "Đã lưu thay đổi về phim!";
+                }
+            }
+            echo json_encode($response);
         }
     }

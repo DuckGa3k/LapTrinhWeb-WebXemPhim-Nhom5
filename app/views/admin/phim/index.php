@@ -46,7 +46,11 @@
                          <?php
                             if (isset($dsQuocGia)) {
                                 foreach ($dsQuocGia as $quoc_gia) {
-                                    echo '<li><input type="checkbox" name="quoc-gia[]" value=' . $quoc_gia['Maquocgia'] . '>' . $quoc_gia['Tenquocgia'] . '</li>';
+                                    echo '<li>
+                                    <label class="dropdown-item d-flex align-items-center gap-2 py-1">
+                                    <input type="checkbox" name="quoc-gia[]" value=' . $quoc_gia['Maquocgia'] . '>' . $quoc_gia['Tenquocgia'] . '
+                                    </label>
+                                    </li>';
                                 }
                             }
                             ?>
@@ -61,7 +65,11 @@
                          <?php
                             if (isset($dsTheLoai)) {
                                 foreach ($dsTheLoai as $the_loai) {
-                                    echo '<li><input type="checkbox" name="the-loai[]" value=' . $the_loai['Matheloai'] . '>' . $the_loai['Tentheloai'] . '</li>';
+                                    echo '<li>
+                                        <label class="dropdown-item d-flex align-items-center gap-2 py-1">
+                                            <input type="checkbox" name="the-loai[]" value=' . $the_loai['Matheloai'] . '>' . $the_loai['Tentheloai'] . 
+                                        '</label>
+                                    </li>';
                                 }
                             }
                             ?>
@@ -94,7 +102,7 @@
              </div>
              <div class="row mb-4 justify-content-end">
                  <div class="col-12 col-lg-4 col-xl-3">
-                     <select class="form-select" name="sort-by" id="filterStatus">
+                     <select class="form-select" name="sort-by" id="filterSort">
                          <option value="">Sắp xếp theo</option>
                          <option value="soluotxem-desc">Số lượt xem giảm dẩn</option>
                          <option value="soluotxem-asc">Số lượt xem tăng dần</option>
@@ -133,7 +141,7 @@
      <label>Xem thêm cột: </label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="0">Tên khác</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="1">Số tập</label>
-     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="2">Thumnbail</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="2">Thumbnail</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="3">Poster</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="4">Trailer</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="5">Số lượt xem</label>
@@ -218,8 +226,8 @@
                                  <i class="fa-solid fa-ellipsis-vertical"></i>
                              </button>
                              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                                 <li><a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $phim['Maphim'] ?>" ; class="dropdown-item btn-check-tai-nguyen" ?>Danh sách tập phim</a></li>
-                                 <li><button class="dropdown-item btn-edit" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Cập nhật</button></li>
+                                 <li><a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $phim['Maphim']; ?>" class="dropdown-item btn-check-tai-nguyen" ?>Danh sách tập phim</a></li>
+                                 <li><a href="<?php echo _WEB_ROOT . "/admin/sua-phim/" . $phim['Maphim']; ?>" class="dropdown-item">Cập nhật</a></li>
                                  <li><button class="dropdown-item btn-delete" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Xóa</button></li>
                                  <li><button class="dropdown-item btn-check-tai-nguyen" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Kiểm tra tài nguyên</button></li>
                              </ul>

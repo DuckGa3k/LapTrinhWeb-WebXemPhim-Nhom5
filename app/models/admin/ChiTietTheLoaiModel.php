@@ -3,7 +3,7 @@
         private $table = "chitiettheloai";
         private $data;
         public function layTheLoaiTheoMaPhim($ma_phim){
-            $sql = "SELECT tl.Tentheloai FROM {$this->table} cttl 
+            $sql = "SELECT cttl.*, tl.Tentheloai FROM {$this->table} cttl 
             LEFT JOIN Theloai tl ON cttl.Matheloai = tl.Matheloai WHERE cttl.Maphim = :ma_phim";
             $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetchAll();
             return $this->data;
@@ -16,6 +16,11 @@
         public function themChiTietTheLoai($ma_phim, $ma_the_loai){
             $sql = "INSERT INTO {$this->table}(Maphim, Matheloai) VALUES(:ma_phim, :ma_the_loai);";
             $this->data = $this->query($sql, [":ma_phim"=>$ma_phim, ":ma_the_loai"=>$ma_the_loai], false);
+            return $this->data;
+        }
+        public function xoaChiTietTheLoaiTheoMaPhim($ma_phim){
+            $sql = "DELETE FROM {$this->table} WHERE Maphim = :ma_phim";
+            $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], false);
             return $this->data;
         }
     }
