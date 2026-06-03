@@ -23,4 +23,17 @@ class CloudinaryHelper {
         $transformations = "f_auto,q_auto,vc_auto";
         return "https://res.cloudinary.com/" . $cloudName . "/video/upload/{$transformations}/{$publicId}";
     }
+
+    public static function uploadResource($tmpFilePath, $movieName, $resourceType = "image"){
+        try{
+            $uploadApi = new \Cloudinary\Api\Upload\UploadApi();
+            $folderPath = 'web_phim/' . $movieName; //thư mục lưu tài nguyên 
+            $result = $uploadApi->upload($tmpFilePath, [
+                'resource_type' => $resourceType
+            ]);
+            return ['status' => true, 'public_id' => $result['public_id']];
+        }catch(Exception $e){
+            return ['status'  => false,'message' => $e->getMessage()];
+        }
+    }
 }

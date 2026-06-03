@@ -33,11 +33,13 @@
                         <label class="form-label fw-semibold">Quốc gia <span class="text-danger">*</span></label>
                         <select class="form-select" name="quoc-gia">
                             <option value="">-- Chọn quốc gia --</option>
-                            <option value="VN">Việt Nam</option>
-                            <option value="US">Âu Mỹ</option>
-                            <option value="KR">Hàn Quốc</option>
-                            <option value="JP">Nhật Bản</option>
-                            <option value="CN">Trung Quốc</option>
+                            <?php
+                            if (isset($dsQuocGia)) {
+                                foreach ($dsQuocGia as $quoc_gia) {
+                                    echo '<option value="' . $quoc_gia['Maquocgia'] . '">' . $quoc_gia['Tenquocgia'] . '</option>';
+                                }
+                            }
+                            ?>
                         </select>
                         <small id="error-quoc-gia" class="text-danger d-block mt-1"></small>
                     </div>
@@ -50,37 +52,28 @@
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Thời lượng (Phút)</label>
-                        <input type="number" class="form-control" name="thoi-luong" min="1" placeholder="Ví dụ: 120">
+                        <input type="number" class="form-control" name="thoi-luong" min="1" placeholder="Ví dụ: 120" value="1">
                         <small id="error-thoi-luong" class="text-danger d-block mt-1"></small>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold d-block">Thể loại phim <span class="text-danger">*</span></label>
                         <div class="dropdown">
-                            <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start d-flex justify-content-between align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button class="btn btn-outline-secondary dropdown-toggle w-100 d-flex justify-content-between align-items-center text-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 -- Chọn thể loại --
                             </button>
                             <ul class="dropdown-menu dropdown-menu-checkbox w-100 p-2">
-                                <li>
-                                    <label class="dropdown-item d-flex align-items-center gap-2 py-1">
-                                        <input type="checkbox" class="form-check-input m-0" name="the-loai[]" value="hanh-dong"> Hành động
-                                    </label>
-                                </li>
-                                <li>
-                                    <label class="dropdown-item d-flex align-items-center gap-2 py-1">
-                                        <input type="checkbox" class="form-check-input m-0" name="the-loai[]" value="tinh-cam"> Tình cảm
-                                    </label>
-                                </li>
-                                <li>
-                                    <label class="dropdown-item d-flex align-items-center gap-2 py-1">
-                                        <input type="checkbox" class="form-check-input m-0" name="the-loai[]" value="kinh-di"> Kinh dị
-                                    </label>
-                                </li>
-                                <li>
-                                    <label class="dropdown-item d-flex align-items-center gap-2 py-1">
-                                        <input type="checkbox" class="form-check-input m-0" name="the-loai[]" value="hai-huoc"> Hài hước
-                                    </label>
-                                </li>
+                                <?php
+                                if (isset($dsTheLoai)) {
+                                    foreach ($dsTheLoai as $the_loai) { ?>
+                                        <li>
+                                            <label class="dropdown-item d-flex align-items-center gap-2 py-1">
+                                                <input type="checkbox" class="form-check-input m-0" name="the-loai[]" value="<?php echo $the_loai['Matheloai']; ?>"> <?php echo $the_loai['Tentheloai']; ?>
+                                            </label>
+                                        </li>
+                                <?php  }
+                                }
+                                ?>
                             </ul>
                         </div>
                         <small id="error-the-loai" class="text-danger d-block mt-1"></small>
@@ -89,8 +82,8 @@
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Dạng phim <span class="text-danger">*</span></label>
                         <select class="form-select" name="dang-phim">
-                            <option value="phim-le" selected>Phim lẻ</option>
-                            <option value="phim-bo">Phim bộ</option>
+                            <option value="0" selected>Phim lẻ</option>
+                            <option value="1">Phim bộ</option>
                         </select>
                         <small id="error-dang-phim" class="text-danger d-block mt-1"></small>
                     </div>
@@ -104,8 +97,8 @@
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Trạng thái <span class="text-danger">*</span></label>
                         <select class="form-select" name="trang-thai">
-                            <option value="chua-hoan-thanh" selected>Chưa hoàn thành</option>
-                            <option value="da-hoan-thanh">Đã hoàn thành</option>
+                            <option value="0" selected>Chưa hoàn thành</option>
+                            <option value="1">Đã hoàn thành</option>
                         </select>
                         <small id="error-trang-thai" class="text-danger d-block mt-1"></small>
                     </div>
@@ -113,15 +106,15 @@
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Chế độ hiển thị <span class="text-danger">*</span></label>
                         <select class="form-select" name="che-do-hien-thi">
-                            <option value="an" selected>Ẩn</option>
-                            <option value="hien">Hiện</option>
+                            <option value="0" selected>Ẩn</option>
+                            <option value="1">Hiện</option>
                         </select>
                         <small id="error-che-do-hien-thi" class="text-danger d-block mt-1"></small>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Điểm IMDb</label>
-                        <input type="number" class="form-control" name="diem-imdb" step="0.1" min="0" max="10" placeholder="Ví dụ: 8.5">
+                        <input type="number" class="form-control" name="diem-imdb" step="0.1" min="1" max="10" placeholder="Ví dụ: 8.5" value="1">
                         <small id="error-diem-imdb" class="text-danger d-block mt-1"></small>
                     </div>
                 </div>
@@ -212,7 +205,7 @@
 
         <div class="d-flex justify-content-end gap-2 mb-5">
             <button type="button" class="btn btn-light border px-4">Hủy bỏ</button>
-            <button type="submit" class="btn btn-primary px-5"><i class="fas fa-save me-2"></i>Lưu thông tin</button>
+            <button id="btn-save" type="submit" class="btn btn-primary px-5"><i class="fas fa-save me-2"></i>Lưu thông tin</button>
         </div>
 
     </form>

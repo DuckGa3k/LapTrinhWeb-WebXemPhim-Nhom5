@@ -13,4 +13,9 @@
             $this->data = $this->query($sql, [":ma_the_loai"=>$ma_the_loai], true)->fetch();
             return $this->data['soluong'];
         }
+        public function themChiTietTheLoai($ma_phim, $ma_the_loai){
+            $sql = "INSERT INTO {$this->table}(Maphim, Matheloai) VALUES(:ma_phim, :ma_the_loai);";
+            $this->data = $this->query($sql, [":ma_phim"=>$ma_phim, ":ma_the_loai"=>$ma_the_loai], false);
+            return $this->data;
+        }
     }

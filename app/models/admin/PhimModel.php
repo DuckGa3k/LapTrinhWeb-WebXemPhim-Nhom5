@@ -78,4 +78,47 @@
             $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetch();
             return $this->data;
         }
+        public function kiemTraTenPhimDaTonTai($ten_phim){
+            $sql = "SELECT Maphim FROM {$this->table} WHERE Tenphim = :ten_phim";
+            $this->data = $this->query($sql, [":ten_phim"=>$ten_phim], true)->fetch();
+            return $this->data;
+        }
+        public function themPhim($data){
+            $sql = "INSERT INTO {$this->table}(Tenphim, Tenkhac, Gioithieu, Namsanxuat, Thoiluong, Dangphim, Sotapdukien, 
+            Trangthai, Chedohienthi, thumbnail_public_id, poster_public_id, trailer_public_id, Soluotxem, IMDb, Maquocgia) 
+            VALUES (:ten_phim, :ten_khac, :gioi_thieu, :nam_san_xuat, :thoi_luong, :dang_phim, :so_tap_du_kien, 
+            :trang_thai, :che_do_hien_thi, '', '', '', 0, :diem_imdb, :quoc_gia)";
+            $this->data = $this->query($sql, 
+            [":ten_phim"=>$data['ten_phim'],
+            ":ten_khac"=>$data['ten_khac'],
+            ":gioi_thieu"=>$data['gioi_thieu'],
+            ":nam_san_xuat"=>$data['nam_san_xuat'],
+            ":dang_phim"=>$data['dang_phim'],
+            ":thoi_luong"=>$data['thoi_luong'],
+            ":so_tap_du_kien"=>$data['so_tap_du_kien'],
+            ":trang_thai"=>$data['trang_thai'],
+            ":che_do_hien_thi"=>$data['che_do_hien_thi'],
+            ":diem_imdb"=>$data['diem_imdb'],
+            ":quoc_gia"=>$data['quoc_gia']],
+            false);
+            return ["success"=>$this->data, "ma_phim"=>$this->lastInsertId()];
+        }
+        public function capNhatPhim($data, $ma_phim){
+            //$data có dạng ['column'=>value]
+            $allowed_column = ["Tenphim", "Tenkhac", "Gioithieu", "Namsanxuat", "Thoiluong", "Dangphim", "Sotapdukien", 
+            "Trangthai", "Chedohienthi", "thumbnail_public_id", "poster_public_id", "trailer_public_id", "IMDb", "Maquocgia"]; 
+            $fields = [];
+            $params[':ma_phim'] = $ma_phim;
+            foreach($data as $column=>$value){
+                if(in_array($column, $allowed_column)){
+                    $placeholder = ":" . $column;
+                    $fields[] =  $column . "=" . $placeholder; //Tạo mảng có dạng ["Noidung=:Noidung", "Hinhanh=:Hinhanh"]
+                    $params[$placeholder] = $value;
+                }
+            }
+            $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
+            $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Maphim = :ma_phim";
+            $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }
     }
