@@ -122,6 +122,13 @@
          </form>
      </div>
  </div>
+ <div class="row mb-4 mx-auto" style="width:95%">
+    <div class="col-8 col-sm-6 col-md-4 col-lg-3 col-xl-2 mx-auto mx-lg-0 p-0">
+        <a href="<?php echo _WEB_ROOT . "/admin/them-phim"; ?>" class="btn btn-primary w-100">
+            <i class="fa-solid fa-circle-plus me-2"></i>Tạo phim mới
+        </a>
+    </div>
+</div>
  <div id="xem-them-cot" class="d-flex justify-content-center gap-3">
      <label>Xem thêm cột: </label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="0">Tên khác</label>
@@ -130,7 +137,9 @@
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="3">Poster</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="4">Trailer</label>
      <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="5">Số lượt xem</label>
+     <label class="me-3"><input class="me-2 toggle-col" type="checkbox" value="6">Điểm IMDb</label>
  </div>
+ 
  <div class="table-responsive">
      <table id="table-phim" class="table table-hover mx-auto mt-2 text-center align-middle"
          data-toggle="table"
@@ -154,6 +163,7 @@
                  <th class="table-phim-col-3 d-none" scope="col">Poster</th>
                  <th class="table-phim-col-4 d-none" scope="col">Trailer</th>
                  <th class="table-phim-col-5 d-none" scope="col">Số lượt xem</th>
+                 <th class="table-phim-col-6 d-none" scope="col">Điểm IMDb</th>
                  <th scope="col">Hành động</th>
              </tr>
          </thead>
@@ -201,6 +211,7 @@
                      <td class="table-phim-col-3 d-none" scope="row"><a class="text-decoration-none link-success fw-bold" href="<?php echo $phim['poster_link']; ?>" target="_blank">Xem</a></td>
                      <td class="table-phim-col-4 d-none" scope="row"><a class="text-decoration-none link-success fw-bold" href="<?php echo $phim['trailer_link']; ?>" target="_blank">Xem</a></td>
                      <td class="table-phim-col-5 d-none" scope="row"><?php echo htmlspecialchars($phim['Soluotxem']) ?></td>
+                     <td class="table-phim-col-6 d-none" scope="row"><?php echo htmlspecialchars($phim['IMDb']) ?></td>
                      <td scope="row" style="width: 150px;">
                          <div class="dropdown d-flex justify-content-center">
                              <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">

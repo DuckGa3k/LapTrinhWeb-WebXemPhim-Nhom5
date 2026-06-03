@@ -1,85 +1,169 @@
-<div id="content">
-    <div class="container-fluid">
-        <h2 class="mb-4">Tổng quan hệ thống</h2>
+<div class="dashboard-content p-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="h4 fw-bold text-dark mb-1">Tổng Quan Hệ Thống Phân Tích</h2>
+            <p class="text-muted small mb-0">Theo dõi thời gian thực lưu lượng xem phim, báo lỗi và tài nguyên cloud.</p>
+        </div>
+    </div>
 
-        <div class="row g-3 mb-4">
-            <div class="col-md-3">
-                <div class="card card-stat bg-primary text-white p-3">
-                    <small>Tổng số Phim</small>
-                    <h3 class="fw-bold">120</h3> 
-                    <i class="fas fa-video position-absolute end-0 bottom-0 m-3 opacity-25 fa-2x"></i>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-stat bg-success text-white p-3">
-                    <small>Người dùng mới (24h)</small>
-                    <h3 class="fw-bold">15</h3>
-                    <i class="fas fa-user-plus position-absolute end-0 bottom-0 m-3 opacity-25 fa-2x"></i>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-stat bg-danger text-white p-3">
-                    <small>Báo lỗi chưa sửa</small>
-                    <h3 class="fw-bold">8</h3>
-                    <i class="fas fa-bug position-absolute end-0 bottom-0 m-3 opacity-25 fa-2x"></i>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-stat bg-warning text-dark p-3">
-                    <small>Cloudinary Credits</small>
-                    <h3 class="fw-bold">16.5 / 51</h3>
-                    <div class="progress mt-2" style="height: 5px;">
-                        <div class="progress-bar bg-dark" style="width: 32%"></div>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card-modern p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">Kho Phim Hệ Thống</span>
+                        <h3 class="fw-bold text-primary mb-0">22</h3>
+                    </div>
+                    <div class="icon-shape bg-primary-subtle text-primary">
+                        <i class="fa-solid fa-clapperboard fs-5"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-lg-8">
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header bg-white fw-bold">Báo lỗi gần đây</div>
-                    <div class="card-body p-0">
-                        <table class="table table-hover mb-0">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Phim</th>
-                                    <th>Nội dung lỗi</th>
-                                    <th>Thời gian</th>
-                                    <th>Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Lật Mặt 7</td>
-                                    <td><span class="badge bg-secondary">Link hỏng</span></td>
-                                    <td>10 phút trước</td>
-                                    <td><button class="btn btn-sm btn-outline-primary">Xử lý</button></td>
-                                </tr>
-                                </tbody>
-                        </table>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card-modern p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">User Mới (Tháng)</span>
+                        <h3 class="fw-bold text-success mb-0">148</h3>
+                    </div>
+                    <div class="icon-shape bg-success-subtle text-success">
+                        <i class="fa-solid fa-user-plus fs-5"></i>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="col-lg-4">
-                <div class="card shadow-sm">
-                    <div class="card-header bg-white fw-bold">Bình luận chờ duyệt</div>
-                    <div class="list-group list-group-flush">
-                        <div class="list-group-item">
-                            <div class="d-flex justify-content-between">
-                                <h6 class="mb-1 text-primary">User_01</h6>
-                                <small>Vừa xong</small>
-                            </div>
-                            <p class="mb-1 small">Phim hay quá, khi nào có tập mới vậy admin?</p>
-                            <div class="mt-2">
-                                <button class="btn btn-sm btn-success py-0">Duyệt</button>
-                                <button class="btn btn-sm btn-danger py-0">Xóa</button>
-                            </div>
-                        </div>
-                        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card-modern p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">Sự Cố Cần Xử Lý</span>
+                        <h3 class="fw-bold text-danger mb-0">3</h3>
+                    </div>
+                    <div class="icon-shape bg-danger-subtle text-danger">
+                        <i class="fa-solid fa-triangle-exclamation fs-5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card-modern p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">Bình luận cần xem xét</span>
+                        <h3 class="fw-bold text-warning mb-0">3</h3>
+                    </div>
+                    <div class="icon-shape bg-warning-subtle text-warning">
+                        <i class="fa fa-question-circle fs-5" aria-hidden="true"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold"><i class="fa-solid fa-chart-line text-primary me-2"></i>Xu hướng lượt xem</span>
+                    
+                    <div class="dropdown card-header-dropdown">
+                        <button class="btn btn-sm btn-light border-0 dropdown-toggle px-2.5 py-1 text-secondary font-medium fs-7 rounded-pill" 
+                                type="button" id="viewsTimeFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-regular fa-calendar-days me-1 text-muted"></i> Tháng này
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 fs-7" aria-labelledby="viewsTimeFilter">
+                            <li><a class="dropdown-item py-2 fw-medium" href="#" data-value="week">Tuần này</a></li>
+                            <li><a class="dropdown-item py-2 fw-medium active" href="#" data-value="month">Tháng này</a></li>
+                            <li><a class="dropdown-item py-2 fw-medium" href="#" data-value="year">Năm này</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 fw-medium text-primary" href="#" data-value="all">Toàn thời gian</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-wrapper">
+                        <canvas id="viewsTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-header py-3">
+                    <i class="fa-solid fa-chart-pie text-success me-2"></i>Thị hiếu thể loại phim
+                </div>
+                <div class="card-body">
+                    <div class="chart-wrapper">
+                        <canvas id="genreDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold"><i class="fa-solid fa-chart-simple text-info me-2"></i>Top 5 phim xem nhiều nhất</span>
+                    
+                    <div class="dropdown card-header-dropdown">
+                        <button class="btn btn-sm btn-light border-0 dropdown-toggle px-2.5 py-1 text-secondary font-medium fs-7 rounded-pill" 
+                                type="button" id="topMoviesTimeFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-regular fa-calendar-days me-1 text-muted"></i> Toàn thời gian
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 fs-7" aria-labelledby="topMoviesTimeFilter">
+                            <li><a class="dropdown-item py-2 fw-medium" href="#" data-value="week">Tuần này</a></li>
+                            <li><a class="dropdown-item py-2 fw-medium" href="#" data-value="month">Tháng này</a></li>
+                            <li><a class="dropdown-item py-2 fw-medium" href="#" data-value="year">Năm này</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 fw-medium text-primary active" href="#" data-value="all">Toàn thời gian</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-wrapper">
+                        <canvas id="topMoviesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header py-3">
+                    <i class="fa-solid fa-cloud-sun text-secondary me-2"></i>Giám sát Cloudinary Credits
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center h-100">
+                        <div class="col-sm-6">
+                            <div class="chart-wrapper" style="height: 200px;">
+                                <canvas id="cloudinaryCreditChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="ps-sm-2 py-2">
+                                <div class="mb-3">
+                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-network-wired text-muted me-1"></i> Băng thông thực tế</small>
+                                    <span class="fw-bold text-dark fs-5">112.61 MB</span>
+                                </div>
+                                <div class="mb-3">
+                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-photo-film text-muted me-1"></i> Số lượng tệp tải lên</small>
+                                    <span class="fw-bold text-dark fs-5">56 tệp tin</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-wand-magic-sparkles text-muted me-1"></i> Biến đổi sinh ra</small>
+                                    <span class="fw-bold text-dark fs-5">2.98 K <span class="fs-7 text-muted fw-normal">units</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>

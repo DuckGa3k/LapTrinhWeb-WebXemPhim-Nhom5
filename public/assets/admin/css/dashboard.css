@@ -1,0 +1,120 @@
+/* admin-dashboard.css - Phong cách Dashboard Hiện đại 2026 */
+
+:root {
+    --card-radius: 14px;
+    --transition-smooth: all 0.25s ease-in-out;
+}
+
+/* Thẻ số liệu hiện đại (Glassmorphic nhẹ & Bóng mịn) */
+.stat-card-modern {
+    border: none !important;
+    border-radius: var(--card-radius);
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: var(--transition-smooth);
+}
+
+.stat-card-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Khu vực icon hình tròn mềm */
+.icon-shape {
+    width: 48px;
+    height: 48px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.stat-card-modern:hover .icon-shape {
+    transform: scale(1.05);
+}
+
+/* Khu vực biểu đồ & bảng */
+.dashboard-card {
+    border: none !important;
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    background: #ffffff;
+}
+
+.dashboard-card .card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid #f1f2f4 !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #495057;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* Tùy chỉnh thanh cuộn thu gọn và bảng dữ liệu sạch */
+.table-modern thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: #6c757d;
+    border-bottom: 2px solid #f1f2f4;
+}
+
+.table-modern tbody tr {
+    border-bottom: 1px solid #f8f9fa;
+    transition: var(--transition-smooth);
+}
+
+.table-modern tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table-modern tbody tr:hover {
+    background-color: #fcfdfd;
+}
+
+/* Code block hiển thị ID Cloudinary tinh tế */
+code.cloud-id {
+    background-color: #f1f3f5;
+    color: #495057;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* Tùy chỉnh Dropdown Filter trong Card Header */
+.card-header-dropdown .btn-light {
+    background-color: #f1f3f5 !important;
+    font-size: 0.8rem !important;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.card-header-dropdown .btn-light:hover {
+    background-color: #e9ecef !important;
+    color: #212529 !important;
+}
+
+.card-header-dropdown .dropdown-menu {
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 140px;
+}
+
+.card-header-dropdown .dropdown-item {
+    border-radius: 6px;
+    color: #495057;
+}
+
+.card-header-dropdown .dropdown-item.active, 
+.card-header-dropdown .dropdown-item:active {
+    background-color: #e8f0fe !important;
+    color: #1a73e8 !important;
+}

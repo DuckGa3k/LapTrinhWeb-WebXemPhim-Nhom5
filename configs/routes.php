@@ -55,6 +55,7 @@
 // router cho trang admin
 $routes['admin/dashboard'] = 'admin/dashboard/index';
 $routes['admin/quan-ly-phim'] = 'admin/phim/index';
+$routes['admin/them-phim'] = 'admin/phim/themphim';
 $routes['admin/quan-ly-tap-phim/(\d+)'] = 'admin/tapphim/chitiettap/$1';
 $routes['admin/quan-ly-the-loai'] = 'admin/theloai/index';
 $routes['admin/quan-ly-quoc-gia'] = 'admin/quocgia/index';

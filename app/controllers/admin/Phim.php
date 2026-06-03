@@ -107,4 +107,12 @@
             $this->data['sub_content']['dsTheLoai'] = $this->TheLoaiModel->layToanBoTheLoai();
             $this->render("layouts/admin_layout", $this->data);
         }
+        public function themphim(){
+            $this->data['content'] = "phim/them";
+            $this->data['title'] = "Thêm phim";
+            $this->data['custom_css'][] = "themphim";
+            $this->data['custom_js'][] = 'themphim';
+
+            $this->render("layouts/admin_layout", $this->data);
+        }
     }
