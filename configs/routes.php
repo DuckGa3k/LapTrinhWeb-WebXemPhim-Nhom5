@@ -29,14 +29,14 @@
 
     // chi tiết phim
     $routes['chitietphim/(\d+)'] = 'ChiTietPhimController/index/$1';
-    $routes['chitietphim/index/(\d+)'] = 'ChiTietPhimController/index/$1';
-    $routes['chitietphim'] = 'ChiTietPhimController/index';
+    $routes['chitietphimcontroller/index/$1'] = 'ChiTietPhimController/index/$1';
+    $routes['chitietphim'] = 'ChiTietPhimController/index'; // Route mặc định cho chi tiết phim nếu không có ID
 
-// Route cho trang xem phim (bao gồm cả bí danh chitietxemphim)
+// Route cho trang xem phim
 $routes['xem-phim/(\d+)/(\d+)'] = 'XemPhimController/index/$1/$2';
 $routes['xem-phim/(\d+)'] = 'XemPhimController/index/$1';
-$routes['chitietxemphim/(\d+)/(\d+)'] = 'XemPhimController/index/$1/$2';
-$routes['chitietxemphim/(\d+)'] = 'XemPhimController/index/$1';
+$routes['xem-phim'] = 'XemPhimController/index'; // Route mặc định cho xem phim nếu không có ID
+
 
 // Route cho trang tìm kiếm nâng cao
 $routes['timkiemnangcao/index'] = 'TimKiemNangCao/index';
