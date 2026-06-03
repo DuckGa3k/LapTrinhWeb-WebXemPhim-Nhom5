@@ -350,57 +350,63 @@ body{
 }
 /*Bình luận*/
 .comment-box{
-    margin-top: 50px;
-    background: #1f2233;
-    border-radius: 20px;
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,0.06);
+    margin-top:30px;
+    background:#1f2233;
+    border-radius:18px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.06);
 }
 
 .comment-title{
-    font-size: 28px;
-    margin-bottom: 15px;
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:15px;
+    color:#fff;
 }
 
 .comment-login{
-    color: #aaa;
-    margin-bottom: 20px;
+    color:#aaa;
+    margin-bottom:15px;
 }
 
 .comment-login a{
-    color: #f4d06f;
-    text-decoration: none;
+    color:#f4d06f;
+    text-decoration:none;
 }
 
 .comment-input{
-    width: 100%;
-    height: 140px;
-    background: #111522;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 15px;
-    padding: 18px;
-    color: white;
-    resize: none;
-    outline: none;
-    margin-bottom: 20px;
+    width:100%;
+    min-height:90px;
+    background:#111522;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:14px;
+    color:#fff;
+    resize:vertical;
+    outline:none;
+    margin-bottom:15px;
+    font-size:14px;
+    line-height:1.6;
 }
 
 .comment-input:focus{
-    border-color: #f4d06f;
+    border-color:#f4d06f;
 }
 
 .comment-btn{
-    background: #f4d06f;
-    color: black;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-weight: bold;
+    background:#f4d06f;
+    color:#000;
+    border:none;
+    padding:10px 22px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
 }
-.movie-full{
-    background: #f4d06f;
-    color: black;
-    font-weight: bold;
+
+.comment-btn:hover{
+    opacity:.9;
+    transform:translateY(-1px);
 }
 
 /* TAB */
@@ -524,4 +530,274 @@ body{
         grid-template-columns: repeat(1, 1fr);
     }
 }
+/* ==========================
+   COMMENT
+========================== */
 
+.comment-list{
+    margin-top:30px;
+}
+
+.comment-item{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.comment-avatar{
+    flex-shrink:0;
+}
+
+.comment-avatar img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.comment-content{
+    flex:1;
+}
+
+.comment-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+}
+
+.comment-user{
+    color:#fff;
+    font-size:15px;
+    font-weight:700;
+}
+
+.comment-time{
+    color:#9ca3af;
+    font-size:12px;
+}
+
+.comment-text{
+    background:#0f172a;
+    color:#e5e7eb;
+    padding:14px 18px;
+    border-radius:14px;
+    line-height:1.7;
+    border:1px solid rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.comment-text:hover{
+    border-color:#3b82f6;
+}
+
+.comment-actions{
+    margin-top:8px;
+}
+
+.reply-btn{
+    background:none;
+    border:none;
+    color:#60a5fa;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    padding:0;
+}
+
+.reply-btn:hover{
+    color:#93c5fd;
+}
+
+/* ==========================
+   COMMENT REPLY
+========================== */
+
+.reply-item{
+    display:flex;
+    gap:12px;
+    margin-left:65px;
+    margin-top:12px;
+    margin-bottom:12px;
+    padding-left:18px;
+    border-left:2px solid rgba(255,255,255,.08);
+}
+
+.reply-item .comment-avatar img{
+    width:40px;
+    height:40px;
+}
+
+.reply-item .comment-text{
+    background:#111827;
+}
+
+.empty-comment{
+    text-align:center;
+    color:#9ca3af;
+    padding:20px;
+}
+.reply-form{
+    margin-top:12px;
+}
+
+.reply-input{
+    width:100%;
+    min-height:80px;
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    color:#fff;
+    padding:12px;
+    resize:none;
+}
+
+.send-reply-btn{
+    margin-top:10px;
+    background:#3b82f6;
+    border:none;
+    color:white;
+    padding:8px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+/*thông báo thành công*/
+#toast{
+    position:fixed;
+    bottom:24px;
+    right:24px;
+
+    min-width:260px;
+
+    background:#1f2937;
+    color:#fff;
+
+    padding:14px 18px;
+
+    border-left:4px solid #22c55e;
+    border-radius:12px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+    opacity:0;
+    transform:translateX(100px);
+
+    transition:.35s;
+    z-index:99999;
+}
+
+#toast.show{
+    opacity:1;
+    transform:translateX(0);
+}
+.reply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Tạo khoảng cách vừa phải giữa icon và chữ */
+    background: none;
+    border: none;
+    color: #cca43b; /* Hoặc màu vàng/vàng cam giống giao diện của bạn */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.2s ease;
+}
+
+.reply-btn:hover {
+    color: #ffca28; /* Sáng lên một chút khi hover chuột vào */
+}
+
+/* Định dạng riêng cho icon bên trong nút nếu cần chỉnh kích thước */
+.reply-btn i {
+    font-size: 12px; 
+}
+.like-btn{
+    border:none;
+    background:none;
+    color:#9ca3af;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:14px;
+}
+
+.like-btn:hover{
+    color:#60a5fa;
+}
+
+.like-btn.liked{
+    color:#3b82f6;
+}
+.toggle-replies-btn{
+    margin-top:10px;
+    border:none;
+    background:none;
+    color:#3b82f6;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+}
+
+.toggle-replies-btn:hover{
+    text-decoration:underline;
+}
+/* Container bọc 3 nút nằm ngang */
+.comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;         /* Khoảng cách giữa các nút */
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Base style chung cho toàn bộ các nút hành động trong comment */
+.comment-actions button, 
+.comment-actions .toggle-replies-btn {
+    background: rgba(255, 255, 255, 0.05); /* Nền tối nhẹ tiệp với theme */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #b0b3b8;    /* Màu xám sáng nhẹ dễ đọc */
+    padding: 6px 12px;
+    border-radius: 20px; /* Bo góc dạng capsule xịn sò */
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;          /* Khoảng cách giữa icon và chữ */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng Hover chung */
+.comment-actions button:hover,
+.comment-actions .toggle-replies-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+/* CSS riêng tạo điểm nhấn màu Vàng cho nút Trả Lời */
+.comment-actions .reply-btn {
+    color: #cca43b;
+    border-color: rgba(204, 164, 59, 0.3);
+}
+.comment-actions .reply-btn:hover {
+    background: rgba(204, 164, 59, 0.15);
+    color: #ffca28;
+    border-color: #ffca28;
+}
+
+/* CSS cho nút Like khi trạng thái đã được Like */
+.comment-actions .like-btn.liked {
+    color: #2196f3; /* Đổi sang màu xanh dương giống Facebook/Youtube */
+    background: rgba(33, 150, 243, 0.15);
+    border-color: rgba(33, 150, 243, 0.4);
+}
+.comment-actions .like-btn.liked:hover {
+    color: #64b5f6;
+}
+
+/* Định dạng riêng nút Ẩn/Hiện phản hồi */
+.comment-actions .toggle-replies-btn {
+    color: #8e9297;
+}

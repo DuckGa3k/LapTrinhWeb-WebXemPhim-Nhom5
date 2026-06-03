@@ -90,4 +90,143 @@ class ChiTietPhimModel extends Model
        return $this->query($sql, [$maPhim], true)->fetchAll();
     
 }
+public function layDanhSachBinhLuan($maphim)
+{
+    $sql = "
+        SELECT bl.*,
+               nd.Tenhienthi,
+
+               (
+                   SELECT COUNT(*)
+                   FROM tuongtacbinhluan tt
+                   WHERE tt.Mabinhluan = bl.Mabinhluan
+                   AND tt.Loaituongtac = 1
+               ) AS TongLike
+
+        FROM binhluan bl
+
+        INNER JOIN nguoidung nd
+            ON nd.Manguoidung = bl.Manguoidung
+
+        WHERE bl.Maphim = ?
+        AND bl.Trangthai = 1
+
+        ORDER BY bl.Ngaytao ASC
+    ";
+
+    return $this->query(
+        $sql,
+        [$maphim],
+        true
+    )->fetchAll();
+}
+public function themBinhLuan(
+    $noiDung,
+    $maNguoiDung,
+    $maPhim,
+    $maCha = null
+)
+{
+    $sql = "
+        INSERT INTO binhluan
+        (
+            Noidung,
+            Manguoidung,
+            Maphim,
+            Mabinhluancha,
+            Ngaytao,
+            Trangthai
+        )
+        VALUES
+        (
+            ?, ?, ?, ?, NOW(), 1
+        )
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $noiDung,
+            $maNguoiDung,
+            $maPhim,
+            $maCha
+        ]
+    );
+}
+public function demLike($maBinhLuan)
+{
+    $sql = "
+        SELECT COUNT(*) AS Tong
+        FROM tuongtacbinhluan
+        WHERE Mabinhluan = ?
+        AND Loaituongtac = 1
+    ";
+
+    return $this->query(
+        $sql,
+        [$maBinhLuan],
+        true
+    )->fetch()['Tong'];
+}
+public function daLike(
+    $maNguoiDung,
+    $maBinhLuan
+)
+{
+    $sql = "
+        SELECT *
+        FROM tuongtacbinhluan
+        WHERE Manguoidung = ?
+        AND Mabinhluan = ?
+        AND Loaituongtac = 1
+    ";
+
+    return $this->query(
+        $sql,
+        [$maNguoiDung, $maBinhLuan],
+        true
+    )->fetch();
+}
+public function toggleLike(
+    $maNguoiDung,
+    $maBinhLuan
+)
+{
+    $check = $this->daLike(
+        $maNguoiDung,
+        $maBinhLuan
+    );
+
+    if($check)
+    {
+        $sql = "
+            DELETE FROM tuongtacbinhluan
+            WHERE Manguoidung = ?
+            AND Mabinhluan = ?
+        ";
+
+        $this->query(
+            $sql,
+            [$maNguoiDung,$maBinhLuan]
+        );
+
+        return false;
+    }
+
+    $sql = "
+        INSERT INTO tuongtacbinhluan(
+            Manguoidung,
+            Mabinhluan,
+            Loaituongtac
+        )
+        VALUES(?,?,1)
+    ";
+
+    $this->query(
+        $sql,
+        [$maNguoiDung,$maBinhLuan]
+    );
+
+    return true;
+}
 }

@@ -29,6 +29,15 @@ class ChiTietPhimController extends Controller
 
         $dsQuocGia = $this->HeaderModel->layTatCaQuocGia();
 
+        $dsBinhLuan = $this->ChiTietPhimModel
+    ->layDanhSachBinhLuan($maphim);
+
+$this->data['sub_content']['dsBinhLuan']
+    = $dsBinhLuan;
+
+$this->data['sub_content']['tongBinhLuan']
+    = count($dsBinhLuan);
+
         $this->data['title'] = $phim['Tenphim'];
 
         $this->data['content'] = "chitietphim/index";
@@ -57,4 +66,111 @@ class ChiTietPhimController extends Controller
 
         $this->render("layouts/client_layout", $this->data);
     }
+    public function themBinhLuan()
+{
+    if (!isset($_SESSION['user_login'])) {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Chưa đăng nhập'
+        ]);
+        exit;
+    }
+
+    $noiDung = trim($_POST['noidung'] ?? '');
+    $maPhim = $_POST['maphim'] ?? 0;
+
+    if ($noiDung == '') {
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Nội dung rỗng'
+        ]);
+        exit;
+    }
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $this->ChiTietPhimModel->themBinhLuan(
+        $noiDung,
+        $maNguoiDung,
+        $maPhim,
+        null
+    );
+
+    echo json_encode([
+        'success' => true
+    ]);
+
+    exit;
+}
+    public function themReply()
+{
+    if (!isset($_SESSION['user_login'])) {
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    $noiDung = trim($_POST['noidung']);
+    $maPhim = $_POST['maphim'];
+    $maCha = $_POST['mabinhluancha'];
+    $maNguoiDung = $_SESSION['user_login']['Manguoidung'];
+
+    $this->ChiTietPhimModel->themBinhLuan(
+        $noiDung,
+        $maNguoiDung,
+        $maPhim,
+        $maCha
+    );
+
+    echo json_encode([
+        'success' => true,
+        'ten' => $_SESSION['user_login']['Tenhienthi'],
+        'noiDung' => $noiDung,
+        'ngayTao' => date('Y-m-d H:i:s')
+    ]);
+
+    exit;
+}
+
+public function toggleLike()
+{
+    if(!isset($_SESSION['user_login']))
+    {
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $maBinhLuan =
+        $_POST['mabinhluan'];
+
+    $liked =
+        $this->ChiTietPhimModel
+        ->toggleLike(
+            $maNguoiDung,
+            $maBinhLuan
+        );
+
+    $tong =
+        $this->ChiTietPhimModel
+        ->demLike(
+            $maBinhLuan
+        );
+
+    echo json_encode([
+        'success' => true,
+        'liked' => $liked,
+        'tong' => $tong
+    ]);
+
+    exit;
+}
 }

@@ -201,4 +201,22 @@ public function themBaoLoi($noidung, $manguoidung, $matapphim)
         ]
     );
 }
+public function layDanhSachBinhLuan($maphim)
+{
+    $sql = "
+        SELECT bl.*,
+               nd.Hoten
+        FROM binhluan bl
+        INNER JOIN nguoidung nd
+            ON nd.Manguoidung = bl.Manguoidung
+        WHERE bl.Maphim = ?
+        AND bl.Trangthai = 1
+        ORDER BY bl.Ngaytao ASC
+    ";
+
+    return $this->query(
+        $sql,
+        [$maphim]
+    )->fetchAll();
+}
 }
