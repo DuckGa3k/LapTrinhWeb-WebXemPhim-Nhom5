@@ -293,7 +293,7 @@ $dsQuocGia = $dsQuocGia ?? [];
 
             <!-- Tìm kiếm nâng cao -->
             <div>
-                <a href="#"
+                <a href="<?php echo _WEB_ROOT; ?>/timkiemnangcao"
                     class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
 
                     <img class="nav-icon"

@@ -14,10 +14,6 @@ class TrangChu extends Controller
     {
         // Lấy danh sách 16 phim (tương ứng với dữ liệu mẫu của bạn)
         $phims = $this->trangChuModel->layDanhSachPhim(16);
-        //Hiển thị ảnh từ Cloudinary
-        foreach ($phims as &$phim) {
-            $phim['poster_url'] = CloudinaryHelper::getImageUrl($phim['poster_public_id']);
-        }
 
         // Chuyển đổi ID ảnh Cloudinary thành URL
         if (!empty($phims)) {

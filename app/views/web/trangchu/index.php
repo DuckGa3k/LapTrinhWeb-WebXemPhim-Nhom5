@@ -20,7 +20,6 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 </div>
 <?php endif; ?>
 
-<?php if(!empty($_SESSION['user_login'])): ?>
 <div class="container my-5" id="kham-pha">
     <div class="recommend-section">
         <h2 class="recommend-title">Phim Mới Cập Nhật</h2>
@@ -29,7 +28,7 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
         <?php if (!empty($ds)): ?>
             <?php foreach ($ds as $phim): ?>
                 <!-- Thẻ card phim -->
-                <a href="<?php echo _WEB_ROOT;?>/chitietphim/index/<?php echo $phim['Maphim']; ?>" class="recommend-card">
+                <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $phim['Maphim']; ?>" class="recommend-card">
                     <div class="poster-wrapper">
                         <!-- Ảnh poster nằm trên - Sử dụng poster_url từ Cloudinary -->
                         <img src="<?php echo !empty($phim['poster_url']) ? $phim['poster_url'] : ''; ?>" 
@@ -48,7 +47,7 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
         </div> <!-- recommend-grid -->
     </div>
 </div> <!-- container -->
-<?php endif; ?>
+
 
 <style>
     /* Hiệu ứng phóng to poster khi di chuột vào */

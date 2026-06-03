@@ -17,10 +17,30 @@
     $routes['dangxuat/index'] = 'DangXuatController/index';
     $routes['dangxuat'] = 'DangXuatController/index';
 
+    // Thông tin cá nhân
+    $routes['thongtincanhan'] = 'TTCaNhan/index';
+    $routes['thongtincanhan/index'] = 'TTCaNhan/index';
+
     // Trang chủ ổn định
 
     $routes['trangchu/index'] = 'trangchu/index';
     $routes['trangchu'] = 'trangchu/index';
+
+
+    // chi tiết phim
+    $routes['chitietphim/(\d+)'] = 'ChiTietPhimController/index/$1';
+    $routes['chitietphim/index/(\d+)'] = 'ChiTietPhimController/index/$1';
+    $routes['chitietphim'] = 'ChiTietPhimController/index';
+
+// Route cho trang xem phim (bao gồm cả bí danh chitietxemphim)
+$routes['xem-phim/(\d+)/(\d+)'] = 'XemPhimController/index/$1/$2';
+$routes['xem-phim/(\d+)'] = 'XemPhimController/index/$1';
+$routes['chitietxemphim/(\d+)/(\d+)'] = 'XemPhimController/index/$1/$2';
+$routes['chitietxemphim/(\d+)'] = 'XemPhimController/index/$1';
+
+// Route cho trang tìm kiếm nâng cao
+$routes['timkiemnangcao/index'] = 'TimKiemNangCao/index';
+$routes['timkiemnangcao'] = 'TimKiemNangCao/index';
 
 
 
@@ -63,4 +83,3 @@ $routes['admin/quan-ly-nguoi-dung'] = 'admin/nguoidung/index';
 $routes['admin/quan-ly-binh-luan'] = 'admin/binhluan/index';
 $routes['admin/quan-ly-bao-loi'] = 'admin/baoloi/index';
 $routes['admin/danh-gia-phim'] = 'admin/danhgia/index';
-

@@ -13,7 +13,7 @@ class TTCaNhan extends Controller {
     public function index() {
 
         // GIẢ LẬP SESSION ĐỂ TEST
-        $_SESSION['manguoidung'] = 5;
+        $_SESSION['manguoidung'] = $_SESSION['user_login']['Manguoidung'] ?? 1; // Giả lập user_id = 1 nếu chưa có
 
         $manguoidung = $_SESSION['manguoidung'];
 
