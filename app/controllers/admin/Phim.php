@@ -112,7 +112,229 @@
             $this->data['title'] = "Thêm phim";
             $this->data['custom_css'][] = "themphim";
             $this->data['custom_js'][] = 'themphim';
+            $this->data['sub_content']['dsQuocGia'] = $this->QuocGiaModel->layToanBoQuocGia();
+            $this->data['sub_content']['dsTheLoai'] = $this->TheLoaiModel->layToanBoTheLoai();
 
             $this->render("layouts/admin_layout", $this->data);
+        }
+        public function postThemPhim(){
+            $response['status'] = false;
+            $response['postData'] = $_POST;
+            $response['postFiles'] = $_FILES;
+            $validator = $this->validatePhim($_POST, $_FILES, false);
+            $response['errors'] = $validator['errors'];
+            $response['valid_data'] = $validator['valid_data'];
+            
+            if(!empty($validator['errors'])){
+                $response['message'] = "Dữ liệu không hợp lệ, vui lòng kiểm tra lại!";
+            }else{
+                $valid_data = $validator['valid_data'];
+                // thêm thông tin phim
+                $result = $this->PhimModel->themPhim($valid_data);
+                if($result['success']){
+                    $ma_phim = $result['ma_phim'];
+                    // thêm chi tiết thể loại phim
+                    foreach($valid_data['the_loai'] as $ma_the_loai){
+                        $this->ChiTietTheLoaiModel->themChiTietTheLoai($ma_phim, $ma_the_loai);
+                    }
+                    $upload_poster_result = CloudinaryHelper::uploadResource($_FILES['poster-phim']['tmp_name'], $valid_data['ten_phim'], "image");
+                    $upload_thumbnail_result = CloudinaryHelper::uploadResource($_FILES['thumbnail-phim']['tmp_name'], $valid_data['ten_phim'], "image");
+                    if($upload_poster_result['status'] == true && $upload_thumbnail_result == true){
+                        $this->PhimModel->capNhatPhim(
+                            ["thumbnail_public_id"=>$upload_thumbnail_result['public_id'],
+                            "poster_public_id"=>$upload_poster_result['public_id']],
+                         $ma_phim);
+                    }
+                    if(isset($_FILES['trailer-phim']) && $_FILES['trailer-phim']['error'] === UPLOAD_ERR_OK){
+                        $upload_trailer_result = CloudinaryHelper::uploadResource($_FILES['trailer-phim']['tmp_name'], $valid_data['ten_phim'], "video");
+                        if($upload_trailer_result == true){
+                            $this->PhimModel->capNhatPhim(["trailer_public_id"=>$upload_trailer_result['public_id']], $ma_phim);
+                        }
+                    }
+                    $response['message'] = "Tạo phim mới thành công!";
+                    $response['status'] = true;
+
+                }else{
+                    $response['message'] = "Có lỗi xảy ra khi lưu phim!";
+                }
+                
+            }
+
+            echo json_encode($response);
+        }   
+        private function validatePhim($post_data, $post_file, $is_update){
+            $errors = [];
+            $valid_data = [];
+
+            // Kiểm tra tên phim
+            if(!isset($post_data['ten-phim'])){
+                $errors['ten_phim'] = "Chưa nhận được dữ liệu về tên phim";
+            }elseif(empty(trim($post_data['ten-phim']))){
+                $errors['ten_phim'] = "Tên phim không được để trống";
+            }elseif(mb_strlen($post_data['ten-phim']) > 250){ 
+                $errors['ten_phim'] = "Tên phim quá dài (chỉ được <=250 ký tự)";
+            }elseif($this->PhimModel->kiemTraTenPhimDaTonTai($post_data['ten-phim'])){
+                $errors['ten_phim'] = "Tên phim đã tồn tại";
+            }else{
+                $valid_data['ten_phim'] = $post_data['ten-phim'];
+            }
+
+            // Kiểm tra tên khác
+            if(isset($post_data['ten-khac'])){
+                if(mb_strlen($post_data['ten-khac']) > 300){ 
+                $errors['ten_khac'] = "Tên khác của phim quá dài (chỉ được <=300 ký tự)";
+                }else{
+                    $valid_data['ten_khac'] = $post_data['ten-khac'];
+                }
+            }
+            
+            // Kiểm tra giới thiệu
+            if(isset($post_data['gioi-thieu'])){
+                if(mb_strlen($post_data['gioi-thieu']) > 2000){ 
+                    $errors['gioi_thieu'] = "Giới thiệu phim quá dài (chỉ được <=2000 ký tự)";
+                }else{
+                    $valid_data['gioi_thieu'] = $post_data['gioi-thieu'];
+                }
+            }
+           
+            // Kiểm tra quốc gia
+            if(!isset($post_data['quoc-gia'])){
+                $errors['quoc_gia'] = "Chưa nhận được dữ liệu về quốc gia";
+            }elseif($this->QuocGiaModel->layQuocGiaTheoMa($post_data['quoc-gia']) === false){
+                $errors['quoc_gia'] = "Không tìm thấy quốc gia có mã " . $post_data['quoc-gia'];
+            }else{
+                $valid_data['quoc_gia'] = $post_data['quoc-gia'];
+            }
+
+            // Kiểm tra năm sản xuất
+            if(isset($post_data['nam-san-xuat'])){
+                if(!filter_var($post_data['nam-san-xuat'], FILTER_VALIDATE_INT)){ 
+                    $errors['nam_san_xuat'] = "Năm sản xuất không hợp lệ (phải là số nguyên)";
+                }elseif(filter_var($post_data['nam-san-xuat']) < 1800 || filter_var($post_data['nam-san-xuat'] > 2100)){
+                    $errors['nam_san_xuat'] = "Năm sản xuất phải từ năm 1800 - 2100";
+                }else{
+                    $valid_data['nam_san_xuat'] = $post_data['nam-san-xuat'];
+                }
+            }
+
+            // Kiểm tra thời lượng
+            if(isset($post_data['thoi-luong'])){
+                if(!filter_var($post_data['thoi-luong'], FILTER_VALIDATE_INT)){ 
+                    $errors['thoi_luong'] = "Thời lượng phim/tập phim không hợp lệ (phải là số nguyên)";
+                }elseif(filter_var($post_data['thoi-luong']) <= 0){
+                    $errors['thoi_luong'] = "Thời lượng phim/tập phim phải lớn hơn 0";
+                }else{
+                    $valid_data['thoi_luong'] = $post_data['thoi-luong'];
+                }
+            }
+
+            // Kiểm tra thể loại phim
+            if(!isset($post_data['the-loai'])){
+                $errors['the_loai'] = "Chưa nhận được dữ liệu về thể loại phim";
+            }elseif(empty($post_data['the-loai'])){
+                $errors['the_loai'] = "Cần chọn ít nhất một thể loại cho phim";
+            }elseif(!is_array($post_data['the-loai'])){
+                $errors['the_loai'] = "Dữ liệu thể loại không hợp lệ (phải là dạng mảng)";   
+            }else{
+                $ko_thay_the_loai = false;
+                foreach($post_data['the-loai'] as $ma_the_loai){
+                    if($this->TheLoaiModel->layTheLoaiTheoMa($ma_the_loai) === false){
+                        $errors['the_loai'] = "Không tìm thấy thể loại có mã " . $ma_the_loai;
+                        $ko_thay_the_loai = true;
+                        break;
+                    }
+                }
+                if($ko_thay_the_loai == false){
+                    $valid_data['the_loai'] = $post_data['the-loai'];
+                }
+            }
+
+            // Kiểm tra dạng phim
+            $dang_phim_hop_le = [0,1];
+            if(!isset($post_data['dang-phim'])){
+                $errors['dang_phim'] = "Chưa nhận được dữ liệu về dạng phim";
+            }elseif(in_array($post_data['dang-phim'], $dang_phim_hop_le) == false){
+                $errors['dang_phim'] = "Dạng phim có giá trị không hợp lệ";
+            }else{
+                $valid_data['dang_phim'] = $post_data['dang-phim'];
+            }
+
+            // Kiểm tra số tập dự kiến
+            if(isset($post_data['so-tap-du-kien'])){
+                if(!filter_var($post_data['so-tap-du-kien'], FILTER_VALIDATE_INT)){ 
+                    $errors['so_tap_du_kien'] = "Số tập dự kiến không hợp lệ (phải là số nguyên)";
+                }elseif(filter_var($post_data['so-tap-du-kien']) <= 0){
+                    $errors['so_tap_du_kien'] = "Số tập dự kiến phải lớn hơn 0";
+                }else{
+                    $valid_data['so_tap_du_kien'] = $post_data['so-tap-du-kien'];
+                }
+            }
+
+            // Kiểm tra trạng thái
+            $trang_thai_hop_le = [0,1];
+            if(!isset($post_data['trang-thai'])){
+                $errors['trang_thai'] = "Chưa nhận được dữ liệu về trạng thái phim";
+            }elseif(in_array($post_data['trang-thai'], $trang_thai_hop_le) == false){
+                $errors['trang_thai'] = "Dạng phim có giá trị không hợp lệ";
+            }else{
+                $valid_data['trang_thai'] = $post_data['trang-thai'];
+            }
+
+            // Kiểm tra chế độ hiển thị
+            $hien_thi_hop_le = [0,1];
+            if(!isset($post_data['che-do-hien-thi'])){
+                $errors['che_do_hien_thi'] = "Chưa nhận được dữ liệu về chế độ hiển thị phim";
+            }elseif(in_array($post_data['che-do-hien-thi'], $hien_thi_hop_le) == false){
+                $errors['che_do_hien_thi'] = "Chế độ hiển thị phim có giá trị không hợp lệ";
+            }else{
+                $valid_data['che_do_hien_thi'] = $post_data['che-do-hien-thi'];
+            }
+
+            // Kiểm tra điểm IMDb
+            if(isset($post_data['diem-imdb'])){
+                if(!filter_var($post_data['diem-imdb'], FILTER_VALIDATE_FLOAT)){ 
+                    $errors['diem_imdb'] = "Điểm IMDb không hợp lệ (phải là số)";
+                }elseif(filter_var($post_data['diem-imdb']) < 1 || filter_var($post_data['diem-imdb'] > 10)){
+                    $errors['diem_imdb'] = "Điểm IMDb phải có giá trị từ 1 đến 10";
+                }else{
+                    $valid_data['diem_imdb'] = $post_data['diem-imdb'];
+                }
+            }
+
+            // Kiểm tra poster
+            $allowed_image_type = ['image/jpeg', 'image/png'];
+            if(!isset($post_file['poster-phim']) || $post_file['poster-phim']['error'] !== UPLOAD_ERR_OK){
+                $errors['poster_phim'] = "Chưa nhận được dữ liệu về Poster phim";
+            }elseif(!in_array($post_file['poster-phim']['type'], $allowed_image_type)){
+                $errors['poster_phim'] = "Định dạng Poster không hợp lệ (yêu cầu .png hoặc .jpeg)";
+            }elseif($post_file['poster-phim']['size'] > 5 * 1024 * 1024){
+                $errors['poster_phim'] = "Kích thước Poster tải lên quá lớn (tối đa 5MB)";
+            }else{
+                $validData['poster_phim'] = true;
+            }
+
+            // Kiểm tra thumbnail
+            if(!isset($post_file['thumbnail-phim']) || $post_file['thumbnail-phim']['error'] !== UPLOAD_ERR_OK){
+                $errors['thumbnail_phim'] = "Chưa nhận được dữ liệu về Thumbnail phim";
+            }elseif(!in_array($post_file['thumbnail-phim']['type'], $allowed_image_type)){
+                $errors['thumbnail_phim'] = "Định dạng Thumbnail không hợp lệ (yêu cầu .png hoặc .jpeg)";
+            }elseif($post_file['thumbnail-phim']['size'] > 5 * 1024 * 1024){
+                $errors['thumbnail_phim'] = "Kích thước Thumbnail tải lên quá lớn (tối đa 5MB)";
+            }else{
+                $validData['thumbnail_phim'] = true;
+            }
+
+            // Kiểm tra trailer (có thể tải lên hoặc ko)
+            $allowed_video_type = ['video/mp4', 'video/webm', 'video/quicktime'];
+            if(isset($post_file['trailer-phim']) && $post_file['trailer-phim']['error'] === UPLOAD_ERR_OK){
+                if(!in_array($post_file['trailer-phim']['type'], $allowed_video_type)){
+                    $errors['trailer_phim'] = "Định dạng Trailer không hợp lệ (yêu cầu .mp4, .webm hoặc .mov)";
+                }elseif($post_file['trailer-phim']['size'] > 50 * 1024 * 1024){
+                    $errors['trailer_phim'] = "Kích thước Trailer tải lên quá lớn (tối đa 50MB)";
+                }else{
+                    $validData['trailer_phim'] = true;
+                }
+            }
+            return ["errors"=>$errors, "valid_data"=>$valid_data];
         }
     }
