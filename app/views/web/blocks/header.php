@@ -33,17 +33,21 @@ $dsQuocGia =
             </a>
 
             <!-- SEARCH -->
-            <div class="search-area">
+           <form
+    class="search-area"
+    action="<?= _WEB_ROOT ?>/Timkiemnangcao/index"
+    method="GET">
 
-                <input
-                    type="search"
-                    placeholder="Tìm kiếm phim...">
+    <input
+        type="search"
+        name="q"
+        placeholder="Tìm kiếm phim...">
 
-                <button>
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
+    <button type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
 
-            </div>
+</form>
 
             <!-- USER -->
             <div class="user-area">
