@@ -137,10 +137,7 @@ $dsQuocGia =
                     <span>Trang chủ</span>
                 </a>
 
-                <a href="<?= _WEB_ROOT ?>/ChuDeController" class="nav-item">
-                    <i class="fa-solid fa-tags"></i>
-                    <span>Chủ đề</span>
-                </a>
+                
 
                 <!-- THỂ LOẠI -->
 
