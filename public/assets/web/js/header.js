@@ -1,4 +1,4 @@
- /* Bắt đầu Script cho Header */
+ /* Bắt đầu Script cho Header 
     /* Tạo hiệu hiện và ẩn thanh điều hướng bên trái */
     const sideNav = document.getElementById("side-nav");
     const beBlur = document.getElementsByClassName("beBlur");

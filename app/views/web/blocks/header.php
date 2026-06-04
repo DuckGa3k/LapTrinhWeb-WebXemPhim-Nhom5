@@ -1,347 +1,242 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Header</title>
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
 <?php
 $dsTheLoai = $dsTheLoai ?? [];
 $dsQuocGia = $dsQuocGia ?? [];
 ?>
-<body style="background-color: #2B2B2B;">
+<?php
 
-    <!-- HEADER -->
-    <header id="header" class="container-fluid sticky-top">
-        <div class="row justify-content-between py-1 pt-md-2 m-auto">
+$headerModel =
+    $this->model("web","HeaderModel");
 
-            <!-- Logo -->
-            <div class="beBlur col-4 col-sm-3 col-lg-2 order-1">
-                <a href="<?php echo _WEB_ROOT; ?>"
-                    class="d-flex justify-content-center align-items-center p-0 text-decoration-none">
+$dsTheLoai =
+    $headerModel->layTatCaTheLoai();
 
-                    <img src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/logo.png"
-                        alt="logo"
-                        width="50">
+$dsQuocGia =
+    $headerModel->layTatCaQuocGia();
 
-                    <p id="logo-text" class="mb-0 ps-2 fs-2 text-white">
-                        MovieHub
-                    </p>
-                </a>
-            </div>
-
-            <!-- Hamburger -->
-            <div class="beBlur d-flex d-xl-none col-2 col-md-1 order-5 align-items-center justify-content-center p-0">
-                <button id="btn-burger" type="button" class="bg-transparent border-0 rounded-pill">
-
-                    <img src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/hamburger-icon.png"
-                        alt="burger-icon"
-                        width="55"
-                        height="28">
-
-                </button>
-            </div>
-
-            <!-- Đăng nhập đăng ký / Dropdown thông tin cá nhân -->
-            <div class="beBlur col-3 d-none d-lg-flex order-4 gap-2 align-items-center">
-                <?php if(isset($_SESSION['user_login']) && !empty($_SESSION['user_login'])): ?>
-                    <?php
-                        $userLogin = $_SESSION['user_login'];
-                        $tenHienThi = $userLogin['Tenhienthi'] ?? ($userLogin['tenhienthi'] ?? ($userLogin['Email'] ?? 'Tài khoản'));
-                    ?>
-                    <div class="dropdown">
-                        <button class="btn btn-outline-light dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span class="text-truncate" style="display:inline-block;max-width:140px;vertical-align:middle;"> <?php echo htmlspecialchars($tenHienThi); ?></span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <a class="dropdown-item" href="<?php echo _WEB_ROOT; ?>/thongtincanhan">
-                                    Thông tin cá nhân
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="<?php echo _WEB_ROOT; ?>/dangxuat">
-                                    Đăng xuất
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                <?php else: ?>
-                    <div class="w-50">
-                        <a href="<?php echo _WEB_ROOT; ?>/dangnhap">
-                            <button type="button" class="w-100 btn btn-outline-primary rounded-pill">Đăng nhập</button>
-                        </a>
-                    </div>
-
-                    <div class="w-50">
-                        <a href="<?php echo _WEB_ROOT; ?>/dangky">
-                            <button type="button" class="w-100 btn btn-primary rounded-pill">Đăng ký</button>
-                        </a>
-                    </div>
-                <?php endif; ?>
-            </div>
+?>
+<header class="site-header">
 
 
-            <!-- Search -->
-            <div class="beBlur d-flex col-12 col-md-7 col-lg-5 col-xl-6 order-last order-md-3 position-relative align-items-center justify-content-center pt-1 m-auto">
+    <div class="container-fluid">
 
-                <input id="search-bar"
-                    class="w-100 ps-2 bg-transparent text-white"
+        <div class="header-top">
+
+            <!-- LOGO -->
+            <a href="<?= _WEB_ROOT ?>" class="logo-area">
+
+                <img
+                    src="<?= _WEB_ROOT ?>/public/assets/web/images/logo.png"
+                    alt="logo">
+
+                <span>MovieHub</span>
+
+            </a>
+
+            <!-- SEARCH -->
+            <div class="search-area">
+
+                <input
                     type="search"
-                    placeholder="Tìm kiếm phim..."
-                    autocomplete="off">
+                    placeholder="Tìm kiếm phim...">
 
-                <img id="search-icon"
-                    src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/search-icon.png"
-                    alt="search-icon"
-                    class="position-absolute end-0 p-0">
+                <button>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
 
             </div>
+
+            <!-- USER -->
+            <div class="user-area">
+
+                <?php if (isset($_SESSION['user_login'])): ?>
+
+                    <?php
+                    $user = $_SESSION['user_login'];
+
+                    $tenHienThi =
+                        $user['Tenhienthi']
+                        ?? $user['Email'];
+                    ?>
+
+                    <div class="dropdown">
+
+                        <button
+                            class="btn btn-outline-light dropdown-toggle"
+                            data-bs-toggle="dropdown">
+
+                            <?= htmlspecialchars($tenHienThi) ?>
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= _WEB_ROOT ?>/thongtincanhan">
+
+                                    Thông tin cá nhân
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= _WEB_ROOT ?>/dangxuat">
+
+                                    Đăng xuất
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <a
+                        href="<?= _WEB_ROOT ?>/dangnhap"
+                        class="btn btn-outline-primary">
+
+                        Đăng nhập
+
+                    </a>
+
+                    <a
+                        href="<?= _WEB_ROOT ?>/dangky"
+                        class="btn btn-primary">
+
+                        Đăng ký
+
+                    </a>
+
+                <?php endif; ?>
+
+            </div>
+
         </div>
 
-        <!-- NAV DESKTOP -->
-        <div id="nav-bar"
-            class="d-none d-xl-flex m-auto mt-2 justify-content-around align-items-center">
+        <!-- NAVIGATION -->
 
-            <!-- Trang chủ -->
-            <div>
-                <a href="<?php echo _WEB_ROOT; ?>"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
+        <nav class="main-nav">
 
-                    <img class="nav-icon"
-                        src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/home-icon.png"
-                        alt="home-icon">
+            <nav class="main-nav">
 
-                    Trang Chủ
-                </a>
-            </div>
-
-
-            <!-- Chủ đề -->
-            <div>
-                <a href="#"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
-
-                    <img class="nav-icon"
-                        src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/category-icon.png"
-                        alt="category-icon">
-
-                    Chủ Đề
-                </a>
-            </div>
-
-            <!-- Thể loại -->
-            <div id="tag" class="position-relative">
-
-                <a href="#"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
-
-                    <i class="fa-solid fa-layer-group nav-icon"></i>
-
-                    Thể Loại
+                <a href="<?= _WEB_ROOT ?>" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Trang chủ</span>
                 </a>
 
-                <img class="arrow"
-                    src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/arrow-down.png"
-                    alt="arrow-down">
-
+                <a href="<?= _WEB_ROOT ?>/ChuDeController" class="nav-item">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Chủ đề</span>
                 </a>
 
-                <div id="sub-tag" class="container position-absolute px-4">
+                <!-- THỂ LOẠI -->
 
-                    <div class="row mt-2 mb-2">
+                <div class="nav-dropdown">
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Hành động</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                    <button class="nav-link-btn">
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Phiêu lưu</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                        <i class="fa-solid fa-layer-group"></i>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Giả tưởng</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                        <span>Thể loại</span>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Siêu nhiên</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                        <i class="fa-solid fa-chevron-down small-arrow"></i>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Lãng mạn</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                    </button>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Drama</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                    <div class="dropdown-panel">
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Hài hước</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                        <?php foreach ($dsTheLoai as $theLoai): ?>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Gia đình</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                            <a
+                                href="<?= _WEB_ROOT ?>/TheLoaiController/index/<?= $theLoai['Matheloai'] ?>">
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Học đường</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                                <?= htmlspecialchars($theLoai['Tentheloai']) ?>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Tâm lý</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                            </a>
 
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Slice Of Life</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
-
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Anime</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
-
-                        <a href="#" class="sub-tag-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Phép thuật</span>
-                            <div class="sub-tag-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                        <?php endforeach; ?>
 
                     </div>
 
                 </div>
-            </div>
-            <!-- Phim lẻ -->
-            <div>
-                <a href="#"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
 
-                    <i class="fa-solid fa-film nav-icon"></i>
+                <a
+                    href="<?= _WEB_ROOT ?>/DanhSachPhimController/phimle"
+                    class="nav-item">
 
-                    Phim Lẻ
-                </a>
-            </div>
+                    <i class="fa-solid fa-film"></i>
 
-            <!-- Phim bộ -->
-            <div>
-                <a href="#"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
-
-                    <i class="fa-solid fa-tv nav-icon"></i>
-
-                    Phim Bộ
-                </a>
-            </div>
-
-            <!-- Quốc gia -->
-            <div id="rank" class="position-relative">
-
-                <a href="#"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
-
-                    <img class="nav-icon"
-                        src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/group-icon.png"
-                        alt="world-icon">
-
-                    Quốc Gia
-
-                    <img class="arrow"
-                        src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/arrow-down.png"
-                        alt="arrow-down">
+                    <span>Phim lẻ</span>
 
                 </a>
 
-                <div id="sub-rank" class="container position-absolute px-4">
+                <a
+                    href="<?= _WEB_ROOT ?>/DanhSachPhimController/phimbo"
+                    class="nav-item">
 
-                    <div class="row mt-2 mb-2">
+                    <i class="fa-solid fa-tv"></i>
 
-                        <a href="#" class="sub-rank-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Việt Nam</span>
-                            <div class="sub-rank-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                    <span>Phim bộ</span>
 
-                        <a href="#" class="sub-rank-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Hàn Quốc</span>
-                            <div class="sub-rank-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                </a>
 
-                        <a href="#" class="sub-rank-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Trung Quốc</span>
-                            <div class="sub-rank-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                <!-- QUỐC GIA -->
 
-                        <a href="#" class="sub-rank-item-container position-relative col-3 px-3 py-2 text-white fw-bold text-decoration-none">
-                            <span>Mỹ</span>
-                            <div class="sub-rank-item-overlay position-absolute top-0 start-0 h-100"></div>
-                        </a>
+                <div class="nav-dropdown">
+
+                    <button class="nav-link-btn">
+
+                        <i class="fa-solid fa-earth-asia"></i>
+
+                        <span>Quốc gia</span>
+
+                        <i class="fa-solid fa-chevron-down small-arrow"></i>
+
+                    </button>
+
+                    <div class="dropdown-panel">
+
+                        <?php foreach ($dsQuocGia as $quocGia): ?>
+
+                            <a
+                                href="<?= _WEB_ROOT ?>/QuocGiaController/index/<?= $quocGia['Maquocgia'] ?>">
+
+                                <?= htmlspecialchars($quocGia['Tenquocgia']) ?>
+
+                            </a>
+
+                        <?php endforeach; ?>
 
                     </div>
 
                 </div>
-            </div>
 
-            <!-- Tìm kiếm nâng cao -->
-            <div>
-                <a href="<?php echo _WEB_ROOT; ?>/timkiemnangcao"
-                    class="navigation-link px-3 py-2 text-white fw-bold text-decoration-none">
+                <a
+                    href="<?= _WEB_ROOT ?>/timkiemnangcao"
+                    class="nav-item">
 
-                    <img class="nav-icon"
-                        src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/advanced_search.png"
-                        alt="advanced_search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-                    Tìm Kiếm Nâng Cao
+                    <span>Tìm kiếm nâng cao</span>
+
                 </a>
-            </div>
 
-        </div>
-    </header>
-<!-- SIDE NAV MOBILE -->
-<div id="side-nav">
 
-    <!-- Thể loại -->
-    <div id="side-nav-tag">
+            </nav>
 
-        <div class="d-flex justify-content-between align-items-center">
 
-            <span>Thể loại</span>
-
-            <img
-                class="arrow"
-                src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/arrow-down.png"
-                width="15">
-
-        </div>
+        </nav>
 
     </div>
 
-    <!-- Quốc gia -->
-    <div id="side-nav-rank">
 
-        <div class="d-flex justify-content-between align-items-center">
-
-            <span>Quốc gia</span>
-
-            <img
-                class="arrow"
-                src="<?php echo _WEB_ROOT; ?>/public/assets/web/images/arrow-down.png"
-                width="15">
-
-        </div>
-
-    </div>
-
-</div>
-</body>
-
-</html>
+</header>
