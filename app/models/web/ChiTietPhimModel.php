@@ -331,4 +331,89 @@ public function xoaYeuThich($maNguoiDung, $maPhim)
         ]
     );
 }
+ public function xoaBinhLuan(
+    $maBinhLuan,
+    $maNguoiDung
+)
+{
+    $sql1 = "
+        DELETE FROM binhluan
+        WHERE Mabinhluancha = ?
+    ";
+
+    $this->query(
+        $sql1,
+        [$maBinhLuan]
+    );
+
+    $sql2 = "
+        DELETE FROM binhluan
+        WHERE Mabinhluan = ?
+        AND Manguoidung = ?
+    ";
+
+    return $this->query(
+        $sql2,
+        [
+            $maBinhLuan,
+            $maNguoiDung
+        ]
+    );
+}
+public function suaBinhLuan(
+    $maBinhLuan,
+    $noiDung,
+    $maNguoiDung
+)
+{
+    $sql = "
+        UPDATE binhluan
+        SET Noidung = ?
+        WHERE Mabinhluan = ?
+        AND Manguoidung = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $noiDung,
+            $maBinhLuan,
+            $maNguoiDung
+        ]
+    );
+}
+public function baoCaoBinhLuan(
+    $maNguoiDung,
+    $maBinhLuan,
+    $noiDung
+)
+{
+    $sql = "
+        INSERT INTO baocaobinhluan
+        (
+            Manguoidung,
+            Mabinhluan,
+            Noidung,
+            Thoigianbaocao,
+            Trangthai
+        )
+        VALUES
+        (
+            ?,
+            ?,
+            ?,
+            NOW(),
+            0
+        )
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $maNguoiDung,
+            $maBinhLuan,
+            $noiDung
+        ]
+    );
+}
 }

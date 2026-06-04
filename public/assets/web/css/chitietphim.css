@@ -985,3 +985,240 @@ body {
 .movie-description h3 i{
     color:#f4d06f;
 }
+.comment-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.comment-user-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.comment-menu{
+    position:relative;
+}
+
+.comment-menu-btn{
+    border:none;
+    background:none;
+    color:#9ca3af;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.comment-menu-btn:hover{
+    color:#fff;
+}
+
+.comment-dropdown{
+    position:absolute;
+    top:100%;
+    right:0;
+
+    min-width:180px;
+
+    background:#1f2937;
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:10px;
+
+    display:none;
+
+    overflow:hidden;
+
+    z-index:999;
+}
+
+.comment-dropdown.show{
+    display:block;
+}
+
+.comment-dropdown button{
+    width:100%;
+    border:none;
+    background:none;
+
+    color:#fff;
+
+    padding:12px 14px;
+
+    text-align:left;
+
+    cursor:pointer;
+}
+
+.comment-dropdown button:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.comment-dropdown i{
+    width:18px;
+}
+.comment-menu{
+    margin-left:auto;
+    position:relative;
+}
+
+.comment-menu-btn{
+    border:none;
+    background:none;
+    color:#9ca3af;
+    cursor:pointer;
+    padding:6px;
+}
+
+.comment-menu-btn:hover{
+    color:#fff;
+}
+/* ===== EDIT COMMENT ===== */
+
+.edit-comment-input {
+    width: 100%;
+    min-height: 90px;
+
+    padding: 12px 14px;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+
+    background: #1f2937;
+    color: #fff;
+
+    resize: vertical;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    outline: none;
+    transition: .2s;
+}
+
+.edit-comment-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.2);
+}
+
+.edit-actions {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+.save-comment-btn,
+.cancel-edit-btn {
+    border: none;
+    cursor: pointer;
+
+    padding: 8px 16px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.save-comment-btn {
+    background: #6366f1;
+    color: #fff;
+}
+
+.save-comment-btn:hover {
+    background: #4f46e5;
+}
+
+.cancel-edit-btn {
+    background: #374151;
+    color: #fff;
+}
+
+.cancel-edit-btn:hover {
+    background: #4b5563;
+}
+.report-modal{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(0,0,0,.7);
+
+    z-index:9999;
+}
+
+.report-modal.active{
+    display:flex;
+}
+
+.report-modal-content{
+    width:500px;
+    max-width:90%;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:#0f172a;
+
+    position:relative;
+}
+
+.report-modal-content h2{
+    text-align:center;
+    color:#fff;
+
+    margin-bottom:20px;
+}
+
+.report-modal-content textarea{
+    width:100%;
+    height:140px;
+
+    border:none;
+    border-radius:12px;
+
+    padding:15px;
+
+    background:#020617;
+    color:#fff;
+
+    resize:none;
+}
+
+#submitReportComment{
+    display:block;
+
+    margin:25px auto 0;
+
+    padding:12px 30px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#facc15;
+
+    font-weight:600;
+    cursor:pointer;
+}
+
+.close-report-modal{
+    position:absolute;
+
+    top:10px;
+    right:15px;
+
+    border:none;
+    background:none;
+
+    color:#fff;
+
+    font-size:26px;
+    cursor:pointer;
+}

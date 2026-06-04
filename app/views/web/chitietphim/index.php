@@ -290,13 +290,14 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                     <div class="comment-box">
 
-                        <h3 class="comment-title">
-
-                            <i class="fas fa-comments"></i>
-
-                            Bình luận (<?php echo $tongBinhLuan ?? 0; ?>)
-
-                        </h3>
+                       <h3 class="comment-title">
+    <i class="fas fa-comments"></i>
+    Bình luận (
+    <span id="comment-count">
+        <?php echo $tongBinhLuan ?? 0; ?>
+    </span>
+    )
+</h3>
 
                         <?php if (!isset($_SESSION['user_login'])): ?>
 
@@ -390,22 +391,88 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                                             ?>
 
                                             <div class="comment-actions">
-                                                <button class="reply-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
-                                                    <i class="fas fa-reply"></i> Trả lời
-                                                </button>
 
-                                                <button class="like-btn <?php echo !empty($bl['DaLike']) ? 'liked' : ''; ?>" data-id="<?php echo $bl['Mabinhluan']; ?>">
-                                                    <i class="fas fa-thumbs-up"></i>
-                                                    <span class="like-count"><?php echo $bl['TongLike'] ?? 0; ?></span>
-                                                </button>
+    <button class="reply-btn"
+        data-id="<?php echo $bl['Mabinhluan']; ?>">
+        <i class="fas fa-reply"></i>
+        Trả lời
+    </button>
 
-                                                <?php if ($soReply > 0): ?>
-                                                    <button class="toggle-replies-btn" data-id="<?php echo $bl['Mabinhluan']; ?>">
-                                                        <i class="fas fa-chevron-down"></i>
-                                                        <span class="toggle-text">Xem <?php echo $soReply; ?> phản hồi</span>
-                                                    </button>
-                                                <?php endif; ?>
-                                            </div>
+    <button
+        class="like-btn <?php echo !empty($bl['DaLike']) ? 'liked' : ''; ?>"
+        data-id="<?php echo $bl['Mabinhluan']; ?>">
+
+        <i class="fas fa-thumbs-up"></i>
+
+        <span class="like-count">
+            <?php echo $bl['TongLike'] ?? 0; ?>
+        </span>
+
+    </button>
+
+    <?php if ($soReply > 0): ?>
+        <button
+            class="toggle-replies-btn"
+            data-id="<?php echo $bl['Mabinhluan']; ?>">
+
+            <i class="fas fa-chevron-down"></i>
+
+            <span class="toggle-text">
+                Xem <?php echo $soReply; ?> phản hồi
+            </span>
+
+        </button>
+    <?php endif; ?>
+
+    <div class="comment-menu">
+
+        <button
+            class="comment-menu-btn"
+            type="button">
+
+            <i class="fas fa-ellipsis"></i>
+
+        </button>
+
+        <div class="comment-dropdown">
+
+            <?php if(
+                isset($_SESSION['user_login']) &&
+                $_SESSION['user_login']['Manguoidung']
+                == $bl['Manguoidung']
+            ): ?>
+
+                <button
+                    class="edit-comment-btn"
+                    data-id="<?php echo $bl['Mabinhluan']; ?>">
+                    <i class="fas fa-pen"></i>
+                    Sửa
+                </button>
+
+                <button
+                    class="delete-comment-btn"
+                    data-id="<?php echo $bl['Mabinhluan']; ?>">
+                      <i class="fas fa-trash"></i>
+                    Xóa
+                </button>
+
+            <?php else: ?>
+
+                <button
+                    class="report-comment-btn"
+                    data-id="<?php echo $bl['Mabinhluan']; ?>">
+                     <i class="fas fa-flag"></i>
+                    Báo cáo bình luận
+                    
+                </button>
+
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
+</div>
                                             <!-- REPLY LIST -->
 
                                             <div
@@ -456,19 +523,66 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                                                                 </div>
                                                                 <div class="comment-actions">
 
-                                                                    <button
-                                                                        class="like-btn <?php echo !empty($reply['DaLike']) ? 'liked' : ''; ?>"
-                                                                        data-id="<?php echo $reply['Mabinhluan']; ?>">
+    <button
+        class="like-btn <?php echo !empty($reply['DaLike']) ? 'liked' : ''; ?>"
+        data-id="<?php echo $reply['Mabinhluan']; ?>">
 
-                                                                        <i class="fas fa-thumbs-up"></i>
+        <i class="fas fa-thumbs-up"></i>
 
-                                                                        <span class="like-count">
-                                                                            <?php echo $reply['TongLike'] ?? 0; ?>
-                                                                        </span>
+        <span class="like-count">
+            <?php echo $reply['TongLike'] ?? 0; ?>
+        </span>
 
-                                                                    </button>
+    </button>
 
-                                                                </div>
+    <div class="comment-menu">
+
+        <button
+            class="comment-menu-btn"
+            type="button">
+
+            <i class="fas fa-ellipsis"></i>
+
+        </button>
+
+        <div class="comment-dropdown">
+
+            <?php if(
+                isset($_SESSION['user_login']) &&
+                $_SESSION['user_login']['Manguoidung']
+                == $reply['Manguoidung']
+            ): ?>
+
+                <button
+                    class="edit-comment-btn"
+                    data-id="<?php echo $reply['Mabinhluan']; ?>">
+                    <i class="fas fa-pen"></i>
+                    Sửa
+                </button>
+
+                <button
+                    class="delete-comment-btn"
+                    data-id="<?php echo $reply['Mabinhluan']; ?>">
+                    <i class="fas fa-trash"></i>
+                    Xóa    
+                </button>
+
+            <?php else: ?>
+
+                <button
+                    class="report-comment-btn"
+                    data-id="<?php echo $reply['Mabinhluan']; ?>">
+                    <i class="fas fa-flag"></i>
+                    Báo cáo bình luận
+                </button>
+
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
+</div>
 
                                                             </div>
 
@@ -565,6 +679,35 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
 </section>
 <div id="toast"></div>
+<div class="report-modal" id="reportCommentModal">
+
+    <div class="report-modal-content">
+
+        <button
+            class="close-report-modal">
+
+            ×
+
+        </button>
+
+        <h2>
+            Báo cáo bình luận
+        </h2>
+
+        <textarea
+            id="reportCommentContent"
+            placeholder="Nhập lý do báo cáo..."></textarea>
+
+        <button
+            id="submitReportComment">
+
+            Gửi báo cáo
+
+        </button>
+
+    </div>
+
+</div>
 <script>
     const WEB_ROOT = "<?= _WEB_ROOT ?>";
     const MA_PHIM = "<?= $phim['Maphim']; ?>";

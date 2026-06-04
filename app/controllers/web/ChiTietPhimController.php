@@ -264,4 +264,97 @@ public function toggleYeuThich()
         ]);
     }
 }
+public function xoaBinhLuan()
+{
+    header('Content-Type: application/json');
+
+    if (!isset($_SESSION['user_login'])) {
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $maBinhLuan =
+        $_POST['mabinhluan'] ?? 0;
+
+    $result =
+        $this->ChiTietPhimModel->xoaBinhLuan(
+            $maBinhLuan,
+            $maNguoiDung
+        );
+
+    echo json_encode([
+        'success' => $result ? true : false
+    ]);
+}
+public function suaBinhLuan()
+{
+    $maBinhLuan =
+        $_POST['mabinhluan'];
+
+    $noiDung =
+        $_POST['noidung'];
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $result =
+        $this->ChiTietPhimModel
+            ->suaBinhLuan(
+                $maBinhLuan,
+                $noiDung,
+                $maNguoiDung
+            );
+
+    echo json_encode([
+        'success' => $result
+    ]);
+}
+public function baoCaoBinhLuan()
+{
+    header('Content-Type: application/json');
+
+    if (!isset($_SESSION['user_login']))
+    {
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    $maNguoiDung =
+        $_SESSION['user_login']['Manguoidung'];
+
+    $maBinhLuan =
+        $_POST['mabinhluan'] ?? 0;
+
+    $noiDung =
+        trim(
+            $_POST['noidung'] ?? ''
+        );
+
+    if(empty($noiDung))
+    {
+        echo json_encode([
+            'success' => false
+        ]);
+        exit;
+    }
+
+    $result =
+        $this->ChiTietPhimModel
+            ->baoCaoBinhLuan(
+                $maNguoiDung,
+                $maBinhLuan,
+                $noiDung
+            );
+
+    echo json_encode([
+        'success' => $result
+    ]);
+}
 }
