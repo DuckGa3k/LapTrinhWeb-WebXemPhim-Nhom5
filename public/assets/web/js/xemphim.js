@@ -5,16 +5,6 @@ const player = new Plyr('#player', {
   autoplay: false,
   quality: { default: 576, options: [4320, 2880, 2160, 1440, 1080, 720, 576, 480, 360, 240] }
 });
-//Nút share
-    const shareBtn = document.querySelector(".share-btn");
-
-    shareBtn.addEventListener("click", () => {
-
-        navigator.clipboard.writeText(window.location.href);
-
-        alert("Đã sao chép link!");
-
-    });
 //Số lượt xem
 const video = document.querySelector(".movie-player");
 

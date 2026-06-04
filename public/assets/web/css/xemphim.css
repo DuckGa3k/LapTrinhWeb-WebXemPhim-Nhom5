@@ -1,21 +1,21 @@
-/* =========================
-   XEM PHIM
-========================= */
+/* ==========================================================================
+   1. THAY ĐỔI TOÀN CỤC & KHUNG CHỨA VIDEO (GLOBAL & VIDEO PLAYER)
+   ========================================================================== */
 
-body{
+body {
     background: #1f1f1f;
     color: white;
 }
-.watch-container{
+
+.watch-container {
     background: #111;
     min-height: 100vh;
     padding-top: 30px;
     padding-bottom: 40px;
 }
 
-/* KHUNG VIDEO */
-
-.video-wrapper{
+/* Khung bọc video player */
+.video-wrapper {
     width: 95%;
     max-width: 1400px;
     margin: auto;
@@ -25,9 +25,8 @@ body{
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
 }
 
-/* VIDEO */
-
-.movie-player{
+/* Trình phát video */
+.movie-player {
     width: 100%;
     height: 80vh;
     display: block;
@@ -35,531 +34,281 @@ body{
     object-fit: contain;
 }
 
-/* RESPONSIVE */
+/* ==========================================================================
+   2. THANH HÀNH ĐỘNG DƯỚI PLAYER (PLAYER ACTION BAR)
+   ========================================================================== */
 
-@media screen and (max-width: 992px){
-
-    .movie-player{
-        height: 60vh;
-    }
-
+.player-actions {
+    width: 95% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 14px 20px !important;
+    background: #0b0b0b !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    border-radius: 0 0 16px 16px !important;
 }
 
-@media screen and (max-width: 768px){
-
-    .watch-container{
-        padding-top: 15px;
-    }
-
-    .video-wrapper{
-        width: 100%;
-        border-radius: 0;
-    }
-
-    .movie-player{
-        height: 40vh;
-    }
-
-}
-/* =========================
-   ACTION BAR
-========================= */
-
-.player-actions{
-    width: 95%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 14px 20px;
-
-    background: #0b0b0b;
-
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    border-radius: 0 0 16px 16px;
+.action-btn {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+    border-radius: 10px !important;
+    transition: 0.25s !important;
 }
 
-.action-btn{
-    border: none;
-    outline: none;
-
-    background: transparent;
-
-    color: #fff;
-
-    font-size: 15px;
-    font-weight: 500;
-
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 10px 16px;
-
-    border-radius: 10px;
-
-    transition: 0.25s;
+.action-btn:hover {
+    background: rgba(255,255,255,0.08) !important;
 }
 
-.action-btn:hover{
-    background: rgba(255,255,255,0.08);
+.action-btn i {
+    font-size: 14px !important;
 }
 
-.action-btn i{
-    font-size: 14px;
+.report-btn {
+    margin-left: auto !important;
 }
 
-.report-btn{
-    margin-left: auto;
-}
+/* ==========================================================================
+   3. KHU VỰC THÔNG TIN PHIM (MOVIE INFO BOX) - QUAN TRỌNG: TRÁNH TRÙNG LẶP
+   ========================================================================== */
 
-/* MOBILE */
-
-@media screen and (max-width:768px){
-
-    .player-actions{
-        gap: 8px;
-        overflow-x: auto;
-        border-radius: 0;
-    }
-
-    .action-btn{
-        white-space: nowrap;
-        font-size: 14px;
-        padding: 8px 12px;
-    }
-
-}
-/* =========================
-   CONTENT
-========================= */
-
-.watch-content{
+.watch-content {
     width: 95%;
     max-width: 1400px;
     margin: 30px auto;
 }
 
-/* INFO */
-
-.movie-info-box{
+.movie-info-box {
     background: #171717;
     border-radius: 18px;
     padding: 25px;
     margin-bottom: 25px;
 }
 
-.watch-poster{
-    width: 180px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 14px;
+/* Poster phim trong trang xem */
+.watch-poster {
+    width: 180px !important;
+    height: 250px !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
 }
 
-.watch-title{
-    color: white;
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 10px;
+/* Tiêu đề phim trang xem */
+.watch-title {
+    color: white !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
 }
 
-.watch-subtitle{
-    color: #ffd369;
-    font-size: 18px;
-    margin-bottom: 20px;
+/* Tiêu đề phụ/Tên tiếng anh trang xem */
+.watch-subtitle {
+    color: #ffd369 !important;
+    font-size: 18px !important;
+    margin-bottom: 20px !important;
 }
 
-.movie-description{
-    color: rgba(255,255,255,0.7);
-    line-height: 1.8;
-    font-size: 15px;
+/* Tóm tắt nội dung phim */
+.movie-description {
+    color: rgba(255,255,255,0.7) !important;
+    line-height: 1.8 !important;
+    font-size: 15px !important;
 }
 
-/* EPISODE */
+/* Thẻ Meta thông tin (Năm, Thời lượng, IMDb...) */
+.movie-meta {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin-top: 16px !important;
+}
 
-.episode-box{
+.meta-item {
+    padding: 6px 10px !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    font-size: 14px !important;
+}
+
+/* Điểm IMDb */
+.imdb {
+    border-color: #f5c518 !important;
+    color: #f5c518 !important;
+    font-weight: 700 !important;
+}
+
+/* Thẻ Full HD đơn lẻ */
+.movie-full {
+    background: #f4d06f !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+
+/* Thể loại phim (Genres) */
+.movie-genres {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin-top: 14px !important;
+}
+
+.movie-category {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+}
+
+.movie-category .genre-item,
+.genre-item {
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: all 0.25s ease !important;
+}
+
+.movie-category .genre-item:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.4) !important;
+}
+
+/* Trạng thái phim (Số tập/Hoàn thành) */
+.movie-status {
+    margin-top: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(0,255,120,0.1) !important;
+    color: #1ed760 !important;
+    padding: 10px 16px !important;
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+}
+
+/* Khu vực nút tương tác bên phải (Yêu thích, Chia sẻ...) */
+.movie-actions-right {
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    align-items: center !important;
+    border-left: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+.info-action-btn {
+    background: transparent !important;
+    border: none !important;
+    color: white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    transition: 0.3s !important;
+}
+
+.info-action-btn i {
+    font-size: 22px !important;
+}
+
+.info-action-btn:hover {
+    color: #ffd875 !important;
+}
+
+/* ==========================================================================
+   4. DANH SÁCH TẬP PHIM (EPISODES BOX)
+   ========================================================================== */
+
+.episode-box {
     background: #171717;
     border-radius: 18px;
     padding: 25px;
 }
 
-.episode-list{
+.episode-list {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
 }
 
-.episode-btn{
+.episode-btn {
     background: #23263a;
     color: white;
     text-decoration: none;
-
     padding: 14px 24px;
     border-radius: 12px;
-
     transition: 0.25s;
-
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.episode-btn:hover{
+.episode-btn:hover {
     background: #2d3250;
     color: white;
 }
 
-.episode-btn.active{
+.episode-btn.active {
     background: #ffd369;
     color: black;
     font-weight: 700;
 }
 
-/* RECOMMEND */
+/* ==========================================================================
+   5. DANH SÁCH PHIM ĐỀ XUẤT BÊN CẠNH (RECOMMEND SIDEBAR)
+   ========================================================================== */
 
-.recommend-box{
-    background: #171717;
-    border-radius: 18px;
-    padding: 20px;
-}
-
-.recommend-title{
-    color: white;
-    font-size: 24px;
-    margin-bottom: 20px;
-}
-
-.recommend-item{
-    display: flex;
-    gap: 14px;
-    margin-bottom: 18px;
-    text-decoration: none;
-}
-
-.recommend-item img{
-    width: 90px;
-    height: 130px;
-    object-fit: cover;
-    border-radius: 10px;
-    flex-shrink: 0;
-}
-
-.recommend-name{
-    color: white;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-/* MOBILE */
-
-@media screen and (max-width:768px){
-
-    .movie-info-box .d-flex{
-        flex-direction: column;
-    }
-
-    .watch-poster{
-        width: 100%;
-        height: auto;
-    }
-
-}
-.movie-meta{
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-}
-
-.meta-item{
-    padding: 6px 10px;
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 8px;
-    color: white;
-    font-size: 14px;
-}
-
-.imdb{
-    border-color: #f5c518;
-    color: #f5c518;
-    font-weight: 700;
-}
-
-.movie-genres{
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 14px;
-}
-
-.genre-item{
-    background: rgba(255,255,255,0.08);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.movie-status{
-    margin-top: 18px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0,255,120,0.1);
-    color: #1ed760;
-    padding: 10px 16px;
-    border-radius: 30px;
-    font-weight: 600;
-}
-
-.movie-actions-right{
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    align-items: center;
-    border-left: 1px solid rgba(255,255,255,0.08);
-}
-
-.info-action-btn{
-    background: transparent;
-    border: none;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.info-action-btn i{
-    font-size: 22px;
-}
-
-.info-action-btn:hover{
-    color: #ffd875;
-}
-.comment-box{
-    margin-top: 50px;
-    background: #1f2233;
-    border-radius: 20px;
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,0.06);
-}
-
-.comment-title{
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.comment-login{
-    color: #aaa;
-    margin-bottom: 20px;
-}
-
-.comment-login a{
-    color: #f4d06f;
-    text-decoration: none;
-}
-
-.comment-input{
-    width: 100%;
-    height: 140px;
-    background: #111522;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 15px;
-    padding: 18px;
-    color: white;
-    resize: none;
-    outline: none;
-    margin-bottom: 20px;
-}
-
-.comment-input:focus{
-    border-color: #f4d06f;
-}
-
-.comment-btn{
-    background: #f4d06f;
-    color: black;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-weight: bold;
-}
-.movie-full{
-    background: #f4d06f;
-    color: black;
-    font-weight: bold;
-}
-.movie-category{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.movie-category .genre-item{
-    padding: 8px 16px;
-    border-radius: 999px;
-
-    background: linear-gradient(135deg, #2563eb, #1e40af);
-
-    color: #fff;
-    font-size: 14px;
-    font-weight: 500;
-
-    text-decoration: none;
-
-    transition: all 0.25s ease;
-}
-
-.movie-category .genre-item:hover{
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 4px 12px rgba(37,99,235,0.4);
-}
-.rating-modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.75);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    z-index:9999;
-}
-
-.rating-modal.show{
-    display:flex;
-}
-
-.rating-box{
-    width:520px;
-    max-width:90%;
-    background:#151a2f;
-    border-radius:20px;
-    padding:30px;
-    position:relative;
-    border:1px solid rgba(255,255,255,.08);
-}
-
-.rating-close{
-    position:absolute;
-    top:15px;
-    right:15px;
-    border:none;
-    background:none;
-    color:#fff;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.rating-title{
-    text-align:center;
-    margin-bottom:10px;
-}
-
-.rating-summary{
-    text-align:center;
-    color:#ccc;
-    margin-bottom:25px;
-}
-
-.rating-average{
-    color:#ffd54f;
-    font-size:28px;
-    font-weight:700;
-}
-
-.rating-stars{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    margin-bottom:15px;
-}
-
-.rating-stars .star{
-    font-size:42px;
-    cursor:pointer;
-    color:#666;
-    transition:.25s;
-}
-
-.rating-stars .star.active{
-    color:#ffd54f;
-}
-
-.rating-text{
-    text-align:center;
-    color:#aaa;
-    margin-bottom:20px;
-}
-
-.rating-content{
-    width:100%;
-    height:120px;
-    background:#0f1428;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:12px;
-    padding:15px;
-    color:#fff;
-    resize:none;
-}
-
-.rating-footer{
-    text-align:center;
-    margin-top:20px;
-}
-
-.rating-submit{
-    border:none;
-    background:#ffd54f;
-    color:#000;
-    font-weight:700;
-    padding:12px 35px;
-    border-radius:10px;
-}
-.recommend-box{
+.recommend-box {
     background: #081321;
     border-radius: 14px;
     padding: 18px;
 }
 
-.recommend-header{
+.recommend-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
 }
 
-.recommend-title{
-    margin: 0;
-    font-size: 18px;
-    color: #fff;
-    font-weight: 700;
+.recommend-title {
+    margin: 0 !important;
+    font-size: 18px !important;
+    color: #fff !important;
+    font-weight: 700 !important;
 }
 
-.recommend-title i{
+.recommend-title i {
     color: #ff9f1a;
     margin-right: 6px;
 }
 
-.recommend-all{
+.recommend-all {
     color: #59a8ff;
     font-size: 14px;
     text-decoration: none;
 }
 
-.recommend-all:hover{
+.recommend-all:hover {
     color: #7dbbff;
 }
 
-.recommend-item{
+.recommend-item {
     display: flex;
     gap: 12px;
     margin-bottom: 16px;
@@ -567,23 +316,23 @@ body{
     transition: .3s;
 }
 
-.recommend-item:hover{
+.recommend-item:hover {
     transform: translateX(4px);
 }
 
-.recommend-thumb{
+.recommend-thumb {
     position: relative;
     flex-shrink: 0;
 }
 
-.recommend-thumb img{
+.recommend-thumb img {
     width: 70px;
     height: 95px;
     border-radius: 8px;
     object-fit: cover;
 }
 
-.recommend-quality{
+.recommend-quality {
     position: absolute;
     bottom: 4px;
     right: 4px;
@@ -595,35 +344,244 @@ body{
     border-radius: 4px;
 }
 
-.recommend-content{
+.recommend-content {
     flex: 1;
 }
 
-.recommend-name{
+.recommend-name {
     color: #fff;
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
     margin-bottom: 8px;
-
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.recommend-rating{
+.recommend-rating {
     color: #ffc107;
     font-size: 14px;
     font-weight: 600;
 }
 
-.recommend-rating i{
+.recommend-rating i {
     margin-right: 4px;
 }
-.rating-modal.show{
-    display:flex !important;
-    position:fixed !important;
-    inset:0 !important;
-    z-index:999999 !important;
+
+/* ==========================================================================
+   6. KHUNG BÌNH LUẬN TRANG XEM PHIM (COMMENT BOX)
+   ========================================================================== */
+
+.comment-box {
+    margin-top: 30px;
+    background: #1f2233;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.06);
+}
+
+.comment-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.comment-login {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.comment-login a {
+    color: #f4d06f;
+    text-decoration: none;
+}
+
+.comment-input {
+    width: 100%;
+    min-height: 90px;
+    background: #111522;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    padding: 14px;
+    color: #fff;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.comment-input:focus {
+    border-color: #f4d06f;
+}
+
+.comment-btn {
+    background: #f4d06f;
+    color: #000;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.comment-btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   7. POPUP ĐÁNH GIÁ PHIM (RATING MODAL)
+   ========================================================================== */
+
+.rating-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0,0,0,.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999 !important; 
+}
+
+.rating-modal.show {
+    display: flex !important;
+}
+
+.rating-box {
+    width: 520px;
+    max-width: 90%;
+    background: #151a2f;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.rating-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.rating-title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.rating-summary {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.rating-average {
+    color: #ffd54f;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.rating-stars .star {
+    font-size: 42px;
+    cursor: pointer;
+    color: #666;
+    transition: .25s;
+}
+
+.rating-stars .star.active {
+    color: #ffd54f;
+}
+
+.rating-text {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.rating-content {
+    width: 100%;
+    height: 120px;
+    background: #0f1428;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    padding: 15px;
+    color: #fff;
+    resize: none;
+}
+
+.rating-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.rating-submit {
+    border: none;
+    background: #ffd54f;
+    color: #000;
+    font-weight: 700;
+    padding: 12px 35px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   8. THIẾT KẾ ĐÁP ỨNG (RESPONSIVE)
+   ========================================================================== */
+
+@media screen and (max-width: 992px) {
+    .movie-player {
+        height: 60vh;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .watch-container {
+        padding-top: 15px;
+    }
+
+    .video-wrapper {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .movie-player {
+        height: 40vh;
+    }
+
+    .player-actions {
+        gap: 8px;
+        overflow-x: auto;
+        border-radius: 0;
+    }
+
+    .action-btn {
+        white-space: nowrap;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .movie-info-box .d-flex {
+        flex-direction: column;
+    }
+
+    .watch-poster {
+        width: 100% !important;
+        height: auto !important;
+    }
 }

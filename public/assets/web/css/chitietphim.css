@@ -1,26 +1,19 @@
-
-/* =========================
-   CHI TIẾT PHIM
-========================= */
-
-/* =========================
-   THAY ĐỔI TOÀN CỤC (BODY & BANNER)
-========================= */
+/* ==========================================================================
+   1.BANNER (GLOBAL & BANNER)
+   ========================================================================== */
 
 body {
-    /* Đổi từ #1f1f1f sang màu Đen sâu sang xịn mịn hơn */
     background: #0a0c10; 
     color: white;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Font hiện đại nếu chưa có */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* ===== BANNER ===== */
 .movie-banner {
     position: relative;
     width: 100%;
     height: 580px; 
     overflow: hidden;
-    background: #0a0c10; /* Khớp tuyệt đối với nền body mới */
+    background: #0a0c10; 
 }
 
 .banner-img {
@@ -33,18 +26,21 @@ body {
 .banner-overlay {
     position: absolute;
     inset: 0;
-    /* Phủ gradient mịn đi từ trong suốt hoàn toàn về màu Đen sâu #0a0c10 */
+    /* Phủ gradient mịn đi từ trong suốt về màu Đen sâu */
     background: linear-gradient(
         to bottom,
-        rgba(10, 12, 16, 0) 0%,         /* Đỉnh trong suốt hiện rõ mặt nhân vật */
+        rgba(10, 12, 16, 0) 0%,
         rgba(10, 12, 16, 0.15) 40%, 
-        rgba(10, 12, 16, 0.5) 70%,      /* Mờ dịu phần thân dưới */
+        rgba(10, 12, 16, 0.5) 70%,
         rgba(10, 12, 16, 0.85) 90%, 
-        rgba(10, 12, 16, 1) 100%        /* Đáy tiệp hoàn toàn vào body, giữ được ảnh mờ mờ ở dưới */
+        rgba(10, 12, 16, 1) 100%
     );
 }
 
-/* ===== WRAPPER KÉO THÔNG TIN ===== */
+/* ==========================================================================
+   2. KHUNG CHỨA THÔNG TIN CHÍNH (MOVIE WRAPPER & BOX)
+   ========================================================================== */
+
 .movie-wrapper {
     position: relative;
     margin-top: -130px; /* Giữ khoảng cách vừa phải để lộ chân ảnh mờ */
@@ -52,54 +48,33 @@ body {
     padding-bottom: 50px;
 }
 
-.movie-box{
+.movie-box {
     display: flex;
     gap: 40px;
     align-items: flex-start;
 }
 
-/* ===== LEFT ===== */
-
-.movie-left{
+/* ===== CỘT TRÁI (POSTER & TIÊU ĐỀ & THÔNG TIN) ===== */
+.movie-left {
     width: 300px;
 }
 
-/* poster */
-
-.poster-box{
+.poster-box {
     width: 100%;
 }
 
-.poster-box img{
+.poster-box img {
     width: 100%;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* title */
-
-.movie-title{
-    font-size: 48px;
-    font-weight: 700;
-    margin-top: 25px;
-    line-height: 1.1;
-}
-
-.movie-sub-title{
-    color: #b5b5b5;
-    font-size: 18px;
-    margin-top: 10px;
-}
-
-/* meta */
-
-/* ===== 1. TIÊU ĐỀ PHIM (Nếu chưa sửa) ===== */
 .movie-title {
-    font-size: 42px; /* Giảm nhẹ xuống một chút nhìn sẽ tinh tế và vừa vặn hơn */
+    font-size: 42px; 
     font-weight: 700;
     margin-top: 15px;
     line-height: 1.2;
-    letter-spacing: -0.5px; /* Giúp tiêu đề liền mạch, hiện đại */
+    letter-spacing: -0.5px;
 }
 
 .movie-sub-title {
@@ -108,39 +83,36 @@ body {
     margin-top: 8px;
 }
 
-/* ===== 2. THẺ META (IMDb, T16, NĂM...) ===== */
+/* Thẻ Meta (IMDb, Độ tuổi, Năm...) */
 .movie-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px; /* Giảm gap để các thẻ đứng gần nhau hơn */
+    gap: 8px;
     margin-top: 24px;
 }
 
 .movie-meta span {
-    /* Đổi sang màu nền tối mịn xuyên thấu nhẹ thay vì màu xám thô cứng #2d2d2d */
-    background: rgba(255, 255, 255, 0.08); 
+    background: rgba(255, 255, 255, 0.08); /* Nền tối mờ xuyên thấu nhẹ */
     color: #e5e7eb;
     padding: 6px 14px;
-    border-radius: 8px; /* Bo góc nhẹ kiểu công nghệ, không quá tròn */
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 500;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Thẻ IMDb màu vàng thương hiệu nổi bật */
-.imdb {
-    background: #f4d06f !important; /* Dùng chung màu vàng cam với nút Xem Ngay */
+.movie-meta .imdb {
+    background: #f4d06f !important; /* Màu vàng thương hiệu IMDb nổi bật */
     color: #000 !important;
     font-weight: 700 !important;
     border: none !important;
 }
 
-/* Thẻ Full HD đơn lẻ phía dưới */
 .movie-meta + .movie-meta {
     margin-top: 10px;
 }
 
-/* ===== 3. THỂ LOẠI (GENRES) ===== */
+/* Thể loại phim (Genres) */
 .movie-category {
     display: flex;
     flex-wrap: wrap;
@@ -149,11 +121,10 @@ body {
 }
 
 .movie-category .genre-item {
-    /* Thay thế màu xanh lam đậm lỗi thời bằng màu xanh gradient phủ mờ dịu mắt */
-    background: rgba(59, 130, 246, 0.15); 
+    background: rgba(59, 130, 246, 0.15); /* Xanh gradient phủ mờ */
     color: #60a5fa;
     padding: 8px 18px;
-    border-radius: 20px; /* Thể loại thì bo tròn hẳn để phân biệt với thẻ Meta */
+    border-radius: 20px; /* Bo tròn hẳn để phân biệt với thẻ meta */
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
@@ -168,7 +139,7 @@ body {
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
-/* ===== 4. TRẠNG THÁI PHIM ===== */
+/* Trạng thái phim */
 .movie-status {
     margin-top: 20px;
     color: #4ade80; /* Màu xanh lá mint hiện đại */
@@ -179,82 +150,116 @@ body {
     gap: 6px;
 }
 
-/* ===== 5. PHẦN GIỚI THIỆU PHIM ===== */
+/* Giới thiệu phim */
 .movie-description {
-    margin-top: 35px;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 18px;
 }
 
 .movie-description h3 {
-    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 28px;
     font-weight: 700;
-    margin-bottom: 14px;
     color: #fff;
-    position: relative;
-    display: inline-block;
 }
 
-/* Gạch chân mờ dưới chữ Giới thiệu */
-.movie-description h3::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.2);
+.movie-description h3 i {
+    color: #f4d06f;
 }
 
 .movie-description p {
-    color: #9ca3af; /* Màu xám dịu mắt chống mỏi khi đọc text dài */
+    color: #9ca3af;
     line-height: 1.7;
     font-size: 15px;
     text-align: justify;
 }
 
-/* ===== 6. BOX THÔNG TIN CHI TIẾT (MỚI THÊM THEO MOCKUP) ===== */
+/* Box thông tin chi tiết (Mới dạng thẻ card icon) */
 .movie-extra {
     margin-top: 30px;
-    background: rgba(255, 255, 255, 0.03); /* Tạo một khung kính mờ bọc chân trang */
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Chia làm 2 cột gọn gàng */
-    gap: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .extra-item {
-    color: #9ca3af;
-    font-size: 14px;
     display: flex;
     align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .06);
+    transition: .3s;
 }
 
-.extra-item span {
+.extra-item:hover {
+    border-color: rgba(255, 255, 255, .15);
+    transform: translateY(-2px);
+}
+
+.extra-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+.extra-icon.blue {
+    background: rgba(59, 130, 246, .15);
+    color: #3b82f6;
+}
+
+.extra-icon.green {
+    background: rgba(34, 197, 94, .15);
+    color: #22c55e;
+}
+
+.extra-icon.purple {
+    background: rgba(139, 92, 246, .15);
+    color: #8b5cf6;
+}
+
+.extra-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.extra-content span {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.extra-content strong {
     color: #fff;
-    font-weight: 600;
-    margin-right: 6px;
-    min-width: 80px; /* Giữ các chữ tiêu đề thẳng hàng */
-    display: inline-block;
+    font-size: 18px;
+    margin-top: 2px;
 }
 
-/* ===== RIGHT ===== */
-
-.movie-right{
+/* ===== CỘT PHẢI (NÚT BẤM, TAB, DANH SÁCH TẬP PHIM) ===== */
+.movie-right {
     flex: 1;
     padding-top: 40px;
 }
 
-/* ===== ACTION ===== */
-
-.movie-action{
+/* Nút Xem Ngay & Yêu thích */
+.movie-action {
     display: flex;
     align-items: center;
     gap: 35px;
     margin-bottom: 40px;
 }
 
-.btn-watch{
+.btn-watch {
     background: #f4d06f;
     color: black;
     padding: 18px 40px;
@@ -265,11 +270,11 @@ body {
     transition: 0.3s;
 }
 
-.btn-watch:hover{
+.btn-watch:hover {
     transform: scale(1.05);
 }
 
-.action-btn{
+.action-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -279,13 +284,17 @@ body {
     font-size: 14px;
 }
 
-.action-btn i{
+.action-btn i {
     font-size: 20px;
 }
 
-/* ===== TAB ===== */
+.favorite-btn.active, 
+.favorite-btn.active i {
+    color: red;
+}
 
-.movie-tab{
+/* Hệ thống Tab nội dung */
+.movie-tab {
     display: flex;
     gap: 30px;
     margin-bottom: 35px;
@@ -293,211 +302,22 @@ body {
     padding-bottom: 15px;
 }
 
-.movie-tab a{
+.movie-tab a {
     color: #aaa;
     text-decoration: none;
     font-weight: 600;
     transition: 0.3s;
 }
 
-.movie-tab a.active{
+.movie-tab a.active {
     color: #f4d06f;
 }
 
-.movie-tab a:hover{
+.movie-tab a:hover {
     color: white;
 }
 
-/* ===== NOTICE ===== */
-
-.movie-notice{
-    background: linear-gradient(
-        to right,
-        #6b46c1,
-        #d53f8c
-    );
-
-    padding: 16px 20px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-    font-weight: 500;
-}
-
-/* ===== SERVER ===== */
-
-.server-box{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 25px;
-}
-
-.server-left{
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.server-right{
-    background: #2d2d2d;
-    padding: 10px 20px;
-    border-radius: 10px;
-}
-
-/* ===== EPISODE ===== */
-
-.episode-list{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.episode-item{
-    background: #2a2a3d;
-    color: white;
-    text-decoration: none;
-    padding: 16px 24px;
-    border-radius: 12px;
-    transition: 0.3s;
-    min-width: 130px;
-}
-
-.episode-item:hover{
-    background: #3b3b5a;
-    transform: translateY(-3px);
-}
-
-/* ===== RESPONSIVE ===== */
-
-@media screen and (max-width: 992px){
-
-    .movie-box{
-        flex-direction: column;
-    }
-
-    .movie-left{
-        width: 100%;
-    }
-
-    .poster-box{
-        max-width: 300px;
-    }
-
-    .movie-right{
-        width: 100%;
-    }
-
-    .movie-action{
-        flex-wrap: wrap;
-    }
-}
-
-@media screen and (max-width: 768px){
-
-    .movie-banner{
-        height: 300px;
-    }
-
-    .movie-wrapper{
-        margin-top: -80px;
-    }
-
-    .movie-title{
-        font-size: 36px;
-    }
-
-    .btn-watch{
-        width: 100%;
-        text-align: center;
-    }
-
-    .movie-action{
-        gap: 20px;
-    }
-
-    .episode-item{
-        width: 100%;
-    }
-}
-.movie-extra{
-    margin-top: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.extra-item{
-    color: #d1d1d1;
-    font-size: 16px;
-}
-
-.extra-item span{
-    color: white;
-    font-weight: 700;
-    margin-right: 8px;
-}
-/*Bình luận*/
-.comment-box{
-    margin-top:30px;
-    background:#1f2233;
-    border-radius:18px;
-    padding:20px;
-    border:1px solid rgba(255,255,255,.06);
-}
-
-.comment-title{
-    font-size:20px;
-    font-weight:700;
-    margin-bottom:15px;
-    color:#fff;
-}
-
-.comment-login{
-    color:#aaa;
-    margin-bottom:15px;
-}
-
-.comment-login a{
-    color:#f4d06f;
-    text-decoration:none;
-}
-
-.comment-input{
-    width:100%;
-    min-height:90px;
-    background:#111522;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:12px;
-    padding:14px;
-    color:#fff;
-    resize:vertical;
-    outline:none;
-    margin-bottom:15px;
-    font-size:14px;
-    line-height:1.6;
-}
-
-.comment-input:focus{
-    border-color:#f4d06f;
-}
-
-.comment-btn{
-    background:#f4d06f;
-    color:#000;
-    border:none;
-    padding:10px 22px;
-    border-radius:10px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.comment-btn:hover{
-    opacity:.9;
-    transform:translateY(-1px);
-}
-
-/* TAB */
-.tab-btn{
+.tab-btn {
     background: none;
     border: none;
     color: #999;
@@ -507,32 +327,80 @@ body {
     transition: 0.3s;
 }
 
-.tab-btn.active{
+.tab-btn.active {
     color: #f4d06f;
 }
 
-.tab-btn:hover{
+.tab-btn:hover {
     color: white;
 }
 
-/* CONTENT */
-
-.tab-content{
+.tab-content {
     display: none;
 }
 
-.tab-content.active{
+.tab-content.active {
     display: block;
 }
-/* =========================
-   RECOMMEND
-========================= */
-/* Container chính cho grid đề xuất */
+
+/* Box thông báo của phim (Notice) */
+.movie-notice {
+    background: linear-gradient(to right, #6b46c1, #d53f8c);
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* Danh sách Server & Tập phim */
+.server-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.server-left {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.server-right {
+    background: #2d2d2d;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.episode-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.episode-item {
+    background: #2a2a3d;
+    color: white;
+    text-decoration: none;
+    padding: 16px 24px;
+    border-radius: 12px;
+    transition: 0.3s;
+    min-width: 130px;
+    text-align: center;
+}
+
+.episode-item:hover {
+    background: #3b3b5a;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   3. PHẦN PHIM ĐỀ XUẤT (RECOMMEND SECTION)
+   ========================================================================== */
+
 .recommend-section {
     margin-top: 30px;
 }
 
-/* Tiêu đề grid */
 .recommend-title {
     font-size: 32px;
     font-weight: 700;
@@ -540,16 +408,12 @@ body {
     color: #fff;
 }
 
-/* Grid container chính */
 .recommend-grid {
     display: grid;
-    /* CHÍNH SỬA: Cố định 4 cột có chiều rộng bằng nhau */
-    grid-template-columns: repeat(4, 1fr);
-    /* CHÍNH SỬA: Tăng khoảng cách grid lên một chút cho thoáng */
+    grid-template-columns: repeat(4, 1fr); /* Cố định 4 cột bằng nhau */
     gap: 20px;
 }
 
-/* Thẻ card cho từng bộ phim */
 .recommend-card {
     display: flex;
     flex-direction: column; 
@@ -563,536 +427,340 @@ body {
     transform: translateY(-5px);
 }
 
-/* CHÍNH SỬA LỚN: Ép ảnh vào khung */
 .recommend-card img {
-    width: 100%; /* Lấp đầy chiều rộng của grid cell */
-    
-    /* CHÍNH SỬA: Cố định tỉ lệ 2:3 cho tất cả các poster */
-    aspect-ratio: 2 / 3; 
-    
-    /* CHÍNH SỬA: Loại bỏ chiều cao cố định cũ (height: 260px) */
+    width: 100%; 
+    aspect-ratio: 2 / 3; /* Ép tỉ lệ chuẩn poster 2:3 không bị méo */
     height: auto; 
-    
-    /* CHÍNH SỬA: Đảm bảo ảnh lấp đầy khung mà không bị méo */
     object-fit: cover; 
-    
     border-radius: 14px;
     display: block;
-    background-color: #333; /* Màu nền chờ nếu ảnh không tải được */
+    background-color: #333;
 }
 
-/* Tên phim dưới poster */
 .recommend-name {
     margin-top: 12px;
     font-size: 15px;
     font-weight: 600;
-    color: #ccc; /* Màu chữ tên phim nhẹ hơn */
-    
-    /* CHÍNH SỬA: Xử lý tên quá dài và cố định chiều cao tên */
+    color: #ccc;
     display: -webkit-box;
-    -webkit-line-clamp: 2; /* Hiển thị tối đa 2 dòng */
+    -webkit-line-clamp: 2; /* Giới hạn tối đa 2 dòng chữ */
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: normal;
-    height: 40px; /* Cố định chiều cao vùng tên để hàng poster không bị lệch */
+    height: 40px; /* Cố định chiều cao tránh lệch hàng */
     line-height: 1.3;
 }
 
-/* Responsive - Giữ nguyên logic */
-@media(max-width: 992px) {
-    .recommend-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* ==========================================================================
+   4. HỆ THỐNG BÌNH LUẬN (COMMENTS & REPLIES)
+   ========================================================================== */
+
+/* Khung nhập bình luận chính */
+.comment-box {
+    margin-top: 30px;
+    background: #1f2233;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.06);
 }
 
-@media(max-width: 768px) {
-    .recommend-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.comment-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff;
 }
 
-@media(max-width: 500px) {
-    .recommend-grid {
-        grid-template-columns: repeat(1, 1fr);
-    }
-}
-/* ==========================
-   COMMENT
-========================== */
-
-.comment-list{
-    margin-top:30px;
+.comment-login {
+    color: #aaa;
+    margin-bottom: 15px;
 }
 
-.comment-item{
-    display:flex;
-    gap:15px;
-    margin-bottom:20px;
+.comment-login a {
+    color: #f4d06f;
+    text-decoration: none;
 }
 
-.comment-avatar{
-    flex-shrink:0;
-}
-
-.comment-avatar img{
-    width:48px;
-    height:48px;
-    border-radius:50%;
-    object-fit:cover;
-}
-
-.comment-content{
-    flex:1;
-}
-
-.comment-header{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:8px;
-}
-
-.comment-user{
-    color:#fff;
-    font-size:15px;
-    font-weight:700;
-}
-
-.comment-time{
-    color:#9ca3af;
-    font-size:12px;
-}
-
-.comment-text{
-    background:#0f172a;
-    color:#e5e7eb;
-    padding:14px 18px;
-    border-radius:14px;
-    line-height:1.7;
-    border:1px solid rgba(255,255,255,.05);
-    transition:.3s;
-}
-
-.comment-text:hover{
-    border-color:#3b82f6;
-}
-
-.comment-actions{
-    margin-top:8px;
-}
-
-.reply-btn{
-    background:none;
-    border:none;
-    color:#60a5fa;
-    cursor:pointer;
-    font-size:13px;
-    font-weight:600;
-    padding:0;
-}
-
-.reply-btn:hover{
-    color:#93c5fd;
-}
-
-/* ==========================
-   COMMENT REPLY
-========================== */
-
-.reply-item{
-    display:flex;
-    gap:12px;
-    margin-left:65px;
-    margin-top:12px;
-    margin-bottom:12px;
-    padding-left:18px;
-    border-left:2px solid rgba(255,255,255,.08);
-}
-
-.reply-item .comment-avatar img{
-    width:40px;
-    height:40px;
-}
-
-.reply-item .comment-text{
-    background:#111827;
-}
-
-.empty-comment{
-    text-align:center;
-    color:#9ca3af;
-    padding:20px;
-}
-.reply-form{
-    margin-top:12px;
-}
-
-.reply-input{
-    width:100%;
-    min-height:80px;
-    background:#0f172a;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:10px;
-    color:#fff;
-    padding:12px;
-    resize:none;
-}
-
-.send-reply-btn{
-    margin-top:10px;
-    background:#3b82f6;
-    border:none;
-    color:white;
-    padding:8px 18px;
-    border-radius:8px;
-    cursor:pointer;
-}
-/*thông báo thành công*/
-#toast{
-    position:fixed;
-    bottom:24px;
-    right:24px;
-
-    min-width:260px;
-
-    background:#1f2937;
-    color:#fff;
-
-    padding:14px 18px;
-
-    border-left:4px solid #22c55e;
-    border-radius:12px;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-
-    opacity:0;
-    transform:translateX(100px);
-
-    transition:.35s;
-    z-index:99999;
-}
-
-#toast.show{
-    opacity:1;
-    transform:translateX(0);
-}
-.reply-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px; /* Tạo khoảng cách vừa phải giữa icon và chữ */
-    background: none;
-    border: none;
-    color: #cca43b; /* Hoặc màu vàng/vàng cam giống giao diện của bạn */
-    cursor: pointer;
+.comment-input {
+    width: 100%;
+    min-height: 90px;
+    background: #111522;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    padding: 14px;
+    color: #fff;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 15px;
     font-size: 14px;
-    font-weight: 500;
-    padding: 5px 0;
-    transition: color 0.2s ease;
+    line-height: 1.6;
 }
 
-.reply-btn:hover {
-    color: #ffca28; /* Sáng lên một chút khi hover chuột vào */
+.comment-input:focus {
+    border-color: #f4d06f;
 }
 
-/* Định dạng riêng cho icon bên trong nút nếu cần chỉnh kích thước */
-.reply-btn i {
-    font-size: 12px; 
-}
-.like-btn{
-    border:none;
-    background:none;
-    color:#9ca3af;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:14px;
+.comment-btn {
+    background: #f4d06f;
+    color: #000;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.like-btn:hover{
-    color:#60a5fa;
+.comment-btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
 }
 
-.like-btn.liked{
-    color:#3b82f6;
-}
-.toggle-replies-btn{
-    margin-top:10px;
-    border:none;
-    background:none;
-    color:#3b82f6;
-    cursor:pointer;
-    font-size:14px;
-    font-weight:600;
+/* Danh sách bình luận hiển thị */
+.comment-list {
+    margin-top: 30px;
 }
 
-.toggle-replies-btn:hover{
-    text-decoration:underline;
+.comment-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
 }
-/* Container bọc 3 nút nằm ngang */
+
+.comment-avatar {
+    flex-shrink: 0;
+}
+
+.comment-avatar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.comment-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comment-user {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.comment-time {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.comment-text {
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 14px 18px;
+    border-radius: 14px;
+    line-height: 1.7;
+    border: 1px solid rgba(255,255,255,.05);
+    transition: .3s;
+}
+
+.comment-text:hover {
+    border-color: #3b82f6;
+}
+
+.empty-comment {
+    text-align: center;
+    color: #9ca3af;
+    padding: 20px;
+}
+
+/* Thanh hành động (Like, Reply, Xem phản hồi) */
 .comment-actions {
     display: flex;
-    align-items: center;      /* QUAN TRỌNG: Căn giữa tất cả các nút theo chiều dọc */
-    justify-content: flex-start; /* Sắp xếp các nút bắt đầu từ bên trái */
-    gap: 8px;                /* Khoảng cách giữa các nút (bạn có thể chỉnh từ 8px - 12px) */
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
     margin-top: 10px;
     margin-bottom: 10px;
 }
 
-/* Base style áp dụng đồng bộ cho cả 3 nút */
+/* Đồng bộ style cho cả 3 nút trong comment-actions */
 .comment-actions .reply-btn,
 .comment-actions .like-btn,
 .comment-actions .toggle-replies-btn {
-    display: inline-flex;     /* Thay vì block hay inline */
-    align-items: center;      /* Căn giữa icon và chữ bên trong nút */
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #b0b3b8;
-    
-    /* Đồng bộ kích thước bằng cách dùng padding cố định, không set width/height cứng */
     padding: 6px 14px;        
     border-radius: 20px;
-    
-    /* Đồng bộ font chữ tránh bị lệch do font hệ thống */
     font-family: inherit;     
     font-size: 13px;
     font-weight: 500;
-    line-height: 1;           /* QUAN TRỌNG: Đưa line-height về 1 để không bị đẩy text */
+    line-height: 1;
     cursor: pointer;
-    gap: 6px;                 /* Khoảng cách giữa icon và text trong nút */
+    gap: 6px;
     transition: all 0.2s ease-in-out;
-    box-sizing: border-box;   /* Đảm bảo padding không làm nở nút */
+    box-sizing: border-box;
 }
 
-/* Hiệu ứng Hover chung cho các nút */
 .comment-actions button:hover,
 .comment-actions .toggle-replies-btn:hover {
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
 }
 
-/* Nút Trả lời màu vàng */
+/* Chi tiết riêng nút Trả lời */
 .comment-actions .reply-btn {
     color: #cca43b;
     border-color: rgba(204, 164, 59, 0.3);
 }
+
 .comment-actions .reply-btn:hover {
     background: rgba(204, 164, 59, 0.15);
     color: #ffca28;
     border-color: #ffca28;
 }
 
-/* Nút Like khi đã được thích */
+/* Chi tiết riêng nút Thích (Like) */
 .comment-actions .like-btn.liked {
     color: #2196f3;
     background: rgba(33, 150, 243, 0.15);
     border-color: rgba(33, 150, 243, 0.4);
 }
-.favorite-btn.active{
-    color:red ;
+
+/* Chi tiết riêng nút xem Thêm phản hồi */
+.comment-actions .toggle-replies-btn:hover {
+    text-decoration: underline;
 }
 
-.favorite-btn.active i{
-    color:red ;
-}
-.movie-extra{
-    margin-top:30px;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
+/* Menu Dropdown góc phải (Sửa, Xóa, Báo cáo) */
+.comment-menu {
+    margin-left: auto;
+    position: relative;
 }
 
-.extra-item{
-    display:flex;
-    align-items:center;
-    gap:16px;
-
-    padding:16px;
-    border-radius:16px;
-
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.06);
-
-    transition:.3s;
+.comment-menu-btn {
+    border: none;
+    background: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 6px;
+    font-size: 16px;
 }
 
-.extra-item:hover{
-    border-color:rgba(255,255,255,.15);
-    transform:translateY(-2px);
+.comment-menu-btn:hover {
+    color: #fff;
 }
 
-.extra-icon{
-    width:50px;
-    height:50px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:14px;
-    font-size:20px;
+.comment-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 180px;
+    background: #1f2937;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    display: none;
+    overflow: hidden;
+    z-index: 999;
 }
 
-.extra-icon.blue{
-    background:rgba(59,130,246,.15);
-    color:#3b82f6;
+.comment-dropdown.show {
+    display: block;
 }
 
-.extra-icon.green{
-    background:rgba(34,197,94,.15);
-    color:#22c55e;
+.comment-dropdown button {
+    width: 100%;
+    border: none;
+    background: none;
+    color: #fff;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
 }
 
-.extra-icon.purple{
-    background:rgba(139,92,246,.15);
-    color:#8b5cf6;
+.comment-dropdown button:hover {
+    background: rgba(255, 255, 255, .08);
 }
 
-.extra-content{
-    display:flex;
-    flex-direction:column;
+.comment-dropdown i {
+    width: 18px;
 }
 
-.extra-content span{
-    color:#9ca3af;
-    font-size:14px;
+/* Giao diện phản hồi cấp 2 (Replies) */
+.reply-item {
+    display: flex;
+    gap: 12px;
+    margin-left: 65px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding-left: 18px;
+    border-left: 2px solid rgba(255,255,255,.08);
 }
 
-.extra-content strong{
-    color:#fff;
-    font-size:18px;
-    margin-top:2px;
-}
-.movie-description{
-    margin-top:30px;
-    padding:20px;
-
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.06);
-    border-radius:18px;
+.reply-item .comment-avatar img {
+    width: 40px;
+    height: 40px;
 }
 
-.movie-description h3{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-    font-size:28px;
+.reply-item .comment-text {
+    background: #111827;
 }
 
-.movie-description h3 i{
-    color:#f4d06f;
-}
-.comment-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:8px;
+/* Form nhập nội dung phản hồi nhanh */
+.reply-form {
+    margin-top: 12px;
 }
 
-.comment-user-info{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.reply-input {
+    width: 100%;
+    min-height: 80px;
+    background: #0f172a;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    color: #fff;
+    padding: 12px;
+    resize: none;
 }
 
-.comment-menu{
-    position:relative;
+.send-reply-btn {
+    margin-top: 10px;
+    background: #3b82f6;
+    border: none;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
-.comment-menu-btn{
-    border:none;
-    background:none;
-    color:#9ca3af;
-    cursor:pointer;
-    font-size:16px;
-}
-
-.comment-menu-btn:hover{
-    color:#fff;
-}
-
-.comment-dropdown{
-    position:absolute;
-    top:100%;
-    right:0;
-
-    min-width:180px;
-
-    background:#1f2937;
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:10px;
-
-    display:none;
-
-    overflow:hidden;
-
-    z-index:999;
-}
-
-.comment-dropdown.show{
-    display:block;
-}
-
-.comment-dropdown button{
-    width:100%;
-    border:none;
-    background:none;
-
-    color:#fff;
-
-    padding:12px 14px;
-
-    text-align:left;
-
-    cursor:pointer;
-}
-
-.comment-dropdown button:hover{
-    background:rgba(255,255,255,.08);
-}
-
-.comment-dropdown i{
-    width:18px;
-}
-.comment-menu{
-    margin-left:auto;
-    position:relative;
-}
-
-.comment-menu-btn{
-    border:none;
-    background:none;
-    color:#9ca3af;
-    cursor:pointer;
-    padding:6px;
-}
-
-.comment-menu-btn:hover{
-    color:#fff;
-}
-/* ===== EDIT COMMENT ===== */
-
+/* Khu vực Chỉnh sửa trực tiếp bình luận (Edit Comment) */
 .edit-comment-input {
     width: 100%;
     min-height: 90px;
-
     padding: 12px 14px;
-
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 10px;
-
     background: #1f2937;
     color: #fff;
-
     resize: vertical;
-
     font-size: 14px;
     line-height: 1.6;
-
     outline: none;
     transition: .2s;
 }
@@ -1105,7 +773,6 @@ body {
 .edit-actions {
     display: flex;
     gap: 10px;
-
     margin-top: 12px;
 }
 
@@ -1113,13 +780,10 @@ body {
 .cancel-edit-btn {
     border: none;
     cursor: pointer;
-
     padding: 8px 16px;
     border-radius: 8px;
-
     font-size: 13px;
     font-weight: 600;
-
     transition: .2s;
 }
 
@@ -1140,85 +804,156 @@ body {
 .cancel-edit-btn:hover {
     background: #4b5563;
 }
-.report-modal{
-    position:fixed;
-    inset:0;
 
-    display:none;
-    align-items:center;
-    justify-content:center;
+/* ==========================================================================
+   5. CÁC THÀNH PHẦN PHỤ TRỢ (MODAL BÁO CÁO & TOAST THÔNG BÁO)
+   ========================================================================== */
 
-    background:rgba(0,0,0,.7);
-
-    z-index:9999;
+/* Hộp thoại báo cáo vi phạm bình luận (Report Modal) */
+.report-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.7);
+    z-index: 9999;
 }
 
-.report-modal.active{
-    display:flex;
+.report-modal.active {
+    display: flex;
 }
 
-.report-modal-content{
-    width:500px;
-    max-width:90%;
-
-    padding:30px;
-
-    border-radius:20px;
-
-    background:#0f172a;
-
-    position:relative;
+.report-modal-content {
+    width: 500px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+    background: #0f172a;
+    position: relative;
 }
 
-.report-modal-content h2{
-    text-align:center;
-    color:#fff;
-
-    margin-bottom:20px;
+.report-modal-content h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
 }
 
-.report-modal-content textarea{
-    width:100%;
-    height:140px;
-
-    border:none;
-    border-radius:12px;
-
-    padding:15px;
-
-    background:#020617;
-    color:#fff;
-
-    resize:none;
+.report-modal-content textarea {
+    width: 100%;
+    height: 140px;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    background: #020617;
+    color: #fff;
+    resize: none;
 }
 
-#submitReportComment{
-    display:block;
-
-    margin:25px auto 0;
-
-    padding:12px 30px;
-
-    border:none;
-    border-radius:12px;
-
-    background:#facc15;
-
-    font-weight:600;
-    cursor:pointer;
+#submitReportComment {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    background: #facc15;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.close-report-modal{
-    position:absolute;
+.close-report-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+}
 
-    top:10px;
-    right:15px;
+/* Thông báo đẩy thành công (Toast Message) */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    min-width: 260px;
+    background: #1f2937;
+    color: #fff;
+    padding: 14px 18px;
+    border-left: 4px solid #22c55e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    opacity: 0;
+    transform: translateX(100px);
+    transition: .35s;
+    z-index: 99999;
+}
 
-    border:none;
-    background:none;
+#toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
 
-    color:#fff;
+/* ==========================================================================
+   6. THIẾT KẾ ĐÁP ỨNG (RESPONSIVE)
+   ========================================================================== */
 
-    font-size:26px;
-    cursor:pointer;
+@media screen and (max-width: 992px) {
+    .movie-box {
+        flex-direction: column;
+    }
+
+    .movie-left, .movie-right {
+        width: 100%;
+    }
+
+    .poster-box {
+        max-width: 300px;
+    }
+
+    .movie-action {
+        flex-wrap: wrap;
+    }
+
+    .recommend-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .movie-banner {
+        height: 300px;
+    }
+
+    .movie-wrapper {
+        margin-top: -80px;
+    }
+
+    .movie-title {
+        font-size: 36px;
+    }
+
+    .btn-watch {
+        width: 100%;
+        text-align: center;
+    }
+
+    .movie-action {
+        gap: 20px;
+    }
+
+    .episode-item {
+        width: 100%;
+    }
+
+    .recommend-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .recommend-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
 }

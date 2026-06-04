@@ -15,6 +15,23 @@ class XemPhimController extends Controller
     public function index($maphim = 0, $matap = 0)
     {
         $phim = $this->XemPhimModel->layThongTinPhim($maphim);
+        $chiTietPhimModel =
+    $this->model(
+        "web",
+        "ChiTietPhimModel"
+    );
+
+$dsBinhLuan =
+    $chiTietPhimModel
+        ->layDanhSachBinhLuan(
+            $maphim
+        );
+
+$this->data['sub_content']['dsBinhLuan']
+    = $dsBinhLuan;
+
+$this->data['sub_content']['tongBinhLuan']
+    = count($dsBinhLuan);
 
         if (!$phim) {
             die("Phim không tồn tại");
@@ -48,6 +65,10 @@ $soDanhGia = $this->XemPhimModel->demDanhGia($maphim);
         $this->data['custom_css'][] = "footer";
 
         $this->data['custom_js'][1] = "xemphim";
+
+        $this->data['custom_css'][] = "chitietphim";
+
+        $this->data['custom_js'][] ="chitietphim";
 
         $this->data['js_cdn'][0] = "https://cdn.plyr.io/3.8.4/plyr.js";
 
