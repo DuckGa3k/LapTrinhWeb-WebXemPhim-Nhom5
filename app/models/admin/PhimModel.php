@@ -131,4 +131,9 @@
             $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetch();
             return $this->data;
         }
+        public function layTenPhimTheoMa($ma_phim){
+            $sql = "SELECT Tenphim FROM {$this->table} WHERE Maphim = :ma_phim";
+            $this->data = $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetch();
+            return $this->data['Tenphim'];
+        }
     }

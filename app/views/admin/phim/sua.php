@@ -1,8 +1,4 @@
 <?php
-
-use Cloudinary\Tag\FormInputTag;
-use Monolog\Handler\FallbackGroupHandler;
-
 if (!isset($thong_tin_phim)) {
     echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>";
     exit;
