@@ -229,7 +229,7 @@
                                  <li><a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $phim['Maphim']; ?>" class="dropdown-item btn-check-tai-nguyen" ?>Danh sách tập phim</a></li>
                                  <li><a href="<?php echo _WEB_ROOT . "/admin/sua-phim/" . $phim['Maphim']; ?>" class="dropdown-item">Cập nhật</a></li>
                                  <li><button class="dropdown-item btn-delete" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Xóa</button></li>
-                                 <li><button class="dropdown-item btn-check-tai-nguyen" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Kiểm tra tài nguyên</button></li>
+                                 <li><button class="dropdown-item btn-check-tai-nguyen" onclick="kiemTraTinhKhaDungTaiNguyen(this)" data-ma-phim="<?php echo htmlspecialchars($phim['Maphim']); ?>" ?>Kiểm tra tài nguyên</button></li>
                              </ul>
                          </div>
                      </td>
@@ -288,3 +288,35 @@
          </div>
      </div>
  </div>
+
+ <div class="modal fade" id="kiemTraTaiNguyenModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-heart-pulse text-danger me-2"></i>Kiểm Tra Tính Khả Dụng Tài Nguyên</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="loadingScanner" class="text-center py-4">
+                    <div class="spinner-border text-primary mb-2" role="status"></div>
+                    <p class="text-muted small">Hệ thống đang tương tác với Cloudinary để quét tài nguyên...</p>
+                </div>
+
+                <div id="ketQuaKiemTraTaiNguyenTable" class="table-responsive d-none">
+                    <table class="table align-middle table-hover small">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 40%;">Tài nguyên</th>
+                                <th style="width: 30%;" class="text-center">Trạng thái</th>
+                                <th style="width: 30%;" class="text-center">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="danhSachTainguyen">
+                            <!-- Kết quả kiểm tra tại đây -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

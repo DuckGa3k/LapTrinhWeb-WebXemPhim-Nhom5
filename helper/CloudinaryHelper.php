@@ -60,4 +60,20 @@ class CloudinaryHelper {
             return ['status'  => false,'message' => $e->getMessage()];
         }
     }
+    public static function checkUrlAvailability($url) { //chỉ kiểm tra URL có tồn tại ko, sử dụng cơ chế gửi request HEAD bằng cURL trong PHP
+        if (empty($url)) return false;
+
+        $ch = curl_init($url);
+        // Cấu hình cURL chỉ lấy Header, không tải nội dung file
+        curl_setopt($ch, CURLOPT_NOBODY, true);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 5); // Timeout sau 5 giây nếu mất mạng
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); // Bỏ qua check SSL trên localhost XAMPP
+
+        curl_exec($ch);
+        $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+        // Tài nguyên hoàn toàn khả dụng
+        return $statusCode >= 200 && $statusCode < 400;
+    }
 }

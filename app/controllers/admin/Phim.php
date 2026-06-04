@@ -464,4 +464,66 @@
             }
             echo json_encode($response);
         }
+        public function kiemTraTaiNguyenPhim($ma_phim){
+            // kiểm tra phim có tồn tại
+            // lấy public id 
+            $response['true'] = false;
+            $public_id_phim = $this->PhimModel->layPublicIDCacTaiNguyenTheoPhim($ma_phim);
+            if($public_id_phim === false){
+                $response['message'] = "Không tìm thấy phim có mã " . $ma_phim;
+                echo json_encode($response);
+                exit;
+            }
+            // lấy public id các tập phim
+            $cac_tap_phim = $this->TapPhimModel->layDSTapPhimTheoMaPhim($ma_phim);
+            $public_id_tap_phim = [];
+            foreach($cac_tap_phim as $tap_phim){
+                if(!empty($tap_phim['Tentapphim'])){
+                    $public_id_tap_phim[$tap_phim['Tentapphim']] = $tap_phim['video_public_id'];
+                }else{
+                    $public_id_tap_phim[$tap_phim['Sotapphim']] = $tap_phim['video_public_id'];
+                }
+        
+            }
+            // $response['public_id_phim'] = $public_id_phim;
+            // $response['public_id_tap_phim'] = $public_id_tap_phim;
+            // tạo url từ public id đó và kiểm tra
+            // kiểm tra poster
+            $response['check_result'] = [];
+            $poster_url = CloudinaryHelper::getImageUrl($public_id_phim['poster_public_id']);
+            $is_poster_ok = CloudinaryHelper::checkUrlAvailability($poster_url);
+            $response['check_result'][] = [
+                "name"=>"Poster",
+                "status"=>$is_poster_ok?"Link OK":"Link lỗi",
+                "action"=>$is_poster_ok?"":(_WEB_ROOT . "/admin/sua-phim/{$ma_phim}") 
+            ];
+            $thumbnail_url = CloudinaryHelper::getImageUrl($public_id_phim['thumbnail_public_id']);
+            $is_thumbnail_ok = CloudinaryHelper::checkUrlAvailability($thumbnail_url);
+            $response['check_result'][] = [
+                "name"=>"Thumbnail",
+                "status"=>$is_thumbnail_ok?"Link OK":"Link lỗi",
+                "action"=>$is_thumbnail_ok?"":"admin/sua-phim/{$ma_phim}" 
+            ];
+            if(!empty($public_id_phim['trailer_public_id'])){
+                $trailer_url = CloudinaryHelper::getVideoUrl($public_id_phim['trailer_public_id']);
+                $is_trailer_ok = CloudinaryHelper::checkUrlAvailability($trailer_url);
+                $response['check_result'][] = [
+                    "name"=>"Trailer",
+                    "status"=>$is_trailer_ok?"Link OK":"Link lỗi",
+                    "action"=>$is_trailer_ok?"":"admin/sua-phim/{$ma_phim}" 
+                ];
+            }
+            foreach($public_id_tap_phim as $ten_tap=>$public_id){
+                $url = CloudinaryHelper::getVideoUrl($public_id);
+                $is_url_ok = CloudinaryHelper::checkUrlAvailability($url);
+                $response['check_result'][] = [
+                    "name"=>"Tên tập/Số tập: " . $ten_tap,
+                    "status"=>$is_url_ok?"Link OK":"Link lỗi",
+                    "action"=>$is_url_ok?"":"admin/quan-ly-tap-phim/{$ma_phim}" 
+                ];
+            }
+            // gọi phương thức kiểm tra
+            echo json_encode($response);
+
+        }
     }

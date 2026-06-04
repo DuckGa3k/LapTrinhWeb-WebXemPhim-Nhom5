@@ -42,7 +42,7 @@
                         <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">Sự Cố Cần Xử Lý</span>
                         <div class="d-flex align-items-center">
                             <h3 class="fw-bold text-danger mb-0"><?php echo $bao_loi_can_xu_ly ?? 0; ?></h3>
-                            <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-bao-loi?trang-thai=0 "; ?>" target="_blank" class="ms-2 text-decoration-none small text-danger">Kiểm tra ngay →</a>
+                            <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-bao-loi?trang-thai=0 "; ?>" class="ms-2 text-decoration-none text-danger">Kiểm tra ngay →</a>
                         </div>
 
                     </div>
@@ -58,7 +58,10 @@
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <span class="text-muted text-uppercase fs-7 fw-semibold tracking-wide d-block mb-1">Bình luận cần xem xét</span>
-                        <h3 class="fw-bold text-warning mb-0"><?php echo $binh_luan_can_xu_ly ?? 0; ?></h3>
+                        <div class="d-flex align-items-center">
+                            <h3 class="fw-bold text-warning mb-0"><?php echo $binh_luan_can_xu_ly ?? 0; ?></h3>
+                            <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-binh-luan?trang-thai=0 "; ?>" class="ms-2 text-decoration-none text-warning">Kiểm tra ngay →</a>
+                        </div>
                     </div>
                     <div class="icon-shape bg-warning-subtle text-warning">
                         <i class="fa fa-question-circle fs-5" aria-hidden="true"></i>
@@ -95,7 +98,7 @@
             </div>
         </div>
         <!-- Biểu đồ cột ngang top 5 phim xem nhiều nhất -->
-        <div class="col-md-6">
+        <div class="col-lg-6" style="height:300px;">
             <div class="card dashboard-card h-100">
                 <div class="card-header py-3 d-flex align-items-center justify-content-between">
                     <span class="fw-semibold"><i class="fa-solid fa-chart-simple text-info me-2"></i>Top 5 phim xem nhiều nhất</span>
@@ -119,41 +122,8 @@
                 </div>
             </div>
         </div>
-        <!-- Thông số sử dụng tài nguyên của Cloudinary -->
-        <div class="col-md-6">
-            <div class="card dashboard-card h-100">
-                <div class="card-header py-3">
-                    <i class="fa-solid fa-cloud-sun text-secondary me-2"></i>Giám sát Cloudinary Credits
-                </div>
-                <div class="card-body">
-                    <div class="row align-items-center h-100">
-                        <div class="col-sm-6">
-                            <div class="chart-wrapper">
-                                <canvas id="cloudinaryCreditChart"></canvas>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="ps-sm-2 py-2">
-                                <div class="mb-3">
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-network-wired text-muted me-1"></i> Băng thông thực tế</small>
-                                    <span class="fw-bold text-dark fs-5">112.61 MB</span>
-                                </div>
-                                <div class="mb-3">
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-photo-film text-muted me-1"></i> Số lượng tệp tải lên</small>
-                                    <span class="fw-bold text-dark fs-5">56 tệp tin</span>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-wand-magic-sparkles text-muted me-1"></i> Biến đổi sinh ra</small>
-                                    <span class="fw-bold text-dark fs-5">2.98 K <span class="fs-7 text-muted fw-normal">units</span></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         <!-- Biểu đồ cột ngang top 5 phim còn nhiều báo lỗi chưa xử lý nhất -->
-        <div class="col-md-6">
+        <div class="col-lg-6" style="height:300px;">
             <div class="card dashboard-card h-100">
                 <div class="card-header py-3 d-flex align-items-center justify-content-between">
                     <span class="fw-semibold"><i class="fa-solid fa-chart-simple text-info me-2"></i>Top 5 phim theo số báo lỗi chưa xử lý</span>
@@ -167,37 +137,5 @@
 
         </div>
 
-        <div class="col-md-6">
-            <div class="card dashboard-card h-100">
-                <div class="card-header py-3">
-                    <i class="fa-solid fa-cloud-sun text-secondary me-2"></i>Giám sát Cloudinary Credits
-                </div>
-                <div class="card-body">
-                    <div class="row align-items-center h-100">
-                        <div class="col-sm-6">
-                            <div class="chart-wrapper">
-                                <canvas id="cloudinaryCreditChart"></canvas>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="ps-sm-2 py-2">
-                                <div class="mb-3">
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-network-wired text-muted me-1"></i> Băng thông thực tế</small>
-                                    <span class="fw-bold text-dark fs-5">112.61 MB</span>
-                                </div>
-                                <div class="mb-3">
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-photo-film text-muted me-1"></i> Số lượng tệp tải lên</small>
-                                    <span class="fw-bold text-dark fs-5">56 tệp tin</span>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block mb-1"><i class="fa-solid fa-wand-magic-sparkles text-muted me-1"></i> Biến đổi sinh ra</small>
-                                    <span class="fw-bold text-dark fs-5">2.98 K <span class="fs-7 text-muted fw-normal">units</span></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
