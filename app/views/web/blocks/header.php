@@ -22,15 +22,13 @@ $dsQuocGia =
         <div class="header-top">
 
             <!-- LOGO -->
-            <a href="<?= _WEB_ROOT ?>" class="logo-area">
-
-                <img
-                    src="<?= _WEB_ROOT ?>/public/assets/web/images/logo.png"
-                    alt="logo">
-
-                <span>MovieHub</span>
-
-            </a>
+            <a href="#" class="logo-area">
+    <div class="logo-icon-box" style="background: rgba(255,255,255,0.03); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ffc107; box-shadow: inset 0 0 8px rgba(255,193,7,0.2);">
+        <!-- Icon Play màu vàng hổ phách -->
+        <i class="fas fa-play" style="color: #ffc107; font-size: 16px; margin-left: 3px;"></i>
+    </div>
+    <span>Movie<span style="color: #ffc107; -webkit-text-fill-color: #ffc107;">Hub</span></span>
+</a>
 
             <!-- SEARCH -->
            <form

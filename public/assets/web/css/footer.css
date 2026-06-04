@@ -3,101 +3,148 @@
 footer {
     position: relative;
     overflow: hidden;
+    /* CẢI TIẾN: Thêm background rõ ràng để tách biệt với body, thêm padding rộng rãi */
+    background-color: #0b0f19 !important; 
+    padding: 60px 0 30px 0;
+    /* CẢI TIẾN: Đường ranh giới mỏng, sang trọng phân tách với trang chính */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
 }
 
 /* nền logo mờ giữa footer */
-footer::before{
+footer::before {
     content: "";
     position: absolute;
-    width: 500px;
-    height: 500px;
+    width: 450px;
+    height: 450px;
     background-image: url("../images/logo.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    opacity: 0.03;
+    opacity: 0.02; /* Giảm nhẹ xuống 0.02 để ẩn hiện tinh tế hơn, không đè lên chữ */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
 
-/* logo */
-footer h2{
-    letter-spacing: 1px;
+/* logo định dạng chung */
+footer h2 {
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: linear-gradient(45deg, #ffffff, #ffc107); /* Hiệu ứng chữ logo pha chút sắc vàng */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* social button */
-footer .rounded-circle{
-    transition: all 0.3s ease;
-}
-
-footer .rounded-circle:hover{
-    transform: translateY(-3px);
-    background-color: #ffc107 !important;
-    color: #000 !important;
-}
-
-/* menu link */
-footer .fw-semibold{
+/* Menu link (Các liên kết Điều khoản, Giới thiệu...) */
+footer .fw-semibold {
     position: relative;
-    transition: 0.3s;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.65) !important; /* Mặc định để màu trắng mờ để đẩy text chính nổi lên */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-size: 15px;
 }
 
-footer .fw-semibold::after{
+footer .fw-semibold::after {
     content: "";
     position: absolute;
     width: 0%;
     height: 2px;
-    left: 0;
-    bottom: -4px;
+    left: 50%; /* Chạy từ giữa ra hai bên nhìn sẽ cao cấp hơn chạy từ trái sang */
+    transform: translateX(-50%);
+    bottom: -6px;
     background-color: #ffc107;
-    transition: 0.3s;
-}
-
-footer .fw-semibold:hover{
-    color: #ffc107 !important;
-}
-
-footer .fw-semibold:hover::after{
-    width: 100%;
-}
-
-/* app button */
-footer .border{
-    background-color: rgba(255,255,255,0.03);
     transition: all 0.3s ease;
 }
 
-footer .border:hover{
+footer .fw-semibold:hover {
+    color: #ffc107 !important;
+}
+
+footer .fw-semibold:hover::after {
+    width: 100%;
+}
+
+/* Social buttons (Các nút Facebook, Instagram...) */
+footer .rounded-circle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* CẢI TIẾN: Đổi sang nền tối nhẹ để không bị chìm lu mờ trên nền đen */
+    background-color: rgba(255, 255, 255, 0.05) !important; 
+    color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+footer .rounded-circle:hover {
+    transform: translateY(-5px) scale(1.05); /* Nảy lên và phóng to nhẹ */
+    background-color: #ffc107 !important;
+    color: #0b0f19 !important; /* Đổi text/icon sang màu tối để tương phản với nền vàng */
+    border-color: #ffc107 !important;
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3); /* Đổ bóng phát sáng màu vàng */
+}
+
+/* App download buttons (Nút App Store / Google Play) */
+footer .border {
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 8px !important; /* Bo góc mượt hơn */
+    padding: 8px 16px !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+footer .border:hover {
     transform: translateY(-4px);
     border-color: #ffc107 !important;
-    background-color: rgba(255,193,7,0.08);
+    background-color: rgba(255, 193, 7, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* text */
-footer p{
-    font-size: 15px;
+/* Text giới thiệu và Bản quyền */
+footer p {
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.5); /* Giảm độ sáng của text mô tả xuống một chút để phân cấp thông tin */
+    line-height: 1.6;
 }
 
-/* mobile */
-@media screen and (max-width: 768px){
+/* Copyright text dưới cùng */
+footer .text-white-50 {
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 20px;
+    margin-top: 40px;
+}
 
-    footer h2{
+/* Responsive tối ưu cho Mobile */
+@media screen and (max-width: 768px) {
+    footer {
+        padding: 40px 0 20px 0;
+        text-align: center; /* Căn giữa toàn bộ text trên mobile nhìn sẽ gọn hơn */
+    }
+
+    footer h2 {
         font-size: 24px;
     }
 
-    footer .d-flex.flex-wrap.gap-4{
+    /* Đưa các hàng nút d-flex về dạng center trên mobile */
+    footer .d-flex {
+        justify-content: center !important; 
+    }
+
+    footer .d-flex.flex-wrap.gap-4 {
         gap: 15px !important;
     }
 
-    footer .rounded-circle{
-        width: 40px !important;
-        height: 40px !important;
+    footer .rounded-circle {
+        width: 38px !important;
+        height: 38px !important;
     }
 
-    footer::before{
-        width: 300px;
-        height: 300px;
+    footer::before {
+        width: 250px;
+        height: 250px;
     }
 }
