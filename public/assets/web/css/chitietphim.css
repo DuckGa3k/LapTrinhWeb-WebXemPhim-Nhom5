@@ -3,7 +3,7 @@
    ========================================================================== */
 
 body {
-    background: #0a0c10; 
+    background: #0a0c10 !important; 
     color: white;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -92,7 +92,7 @@ body {
 }
 
 .movie-meta span {
-    background: rgba(255, 255, 255, 0.08); /* Nền tối mờ xuyên thấu nhẹ */
+    background: rgba(255, 255, 255, 0.08); 
     color: #e5e7eb;
     padding: 6px 14px;
     border-radius: 8px;

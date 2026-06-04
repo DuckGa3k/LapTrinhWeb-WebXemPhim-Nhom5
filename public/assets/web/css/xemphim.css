@@ -3,12 +3,12 @@
    ========================================================================== */
 
 body {
-    background: #1f1f1f;
+    background: #0a0c10 !important; /* Đen sâu sang xịn mịn, đồng bộ trang chi tiết */
     color: white;
 }
 
 .watch-container {
-    background: #111;
+    background: #0a0c10 !important; /* Đồng bộ tuyệt đối nền container */
     min-height: 100vh;
     padding-top: 30px;
     padding-bottom: 40px;
@@ -583,5 +583,163 @@ body {
     .watch-poster {
         width: 100% !important;
         height: auto !important;
+    }
+}
+.movie-info-box {
+    position: relative !important;
+    background: #151a2f !important; /* Màu nền dự phòng nếu phim không có banner */
+    border-radius: 18px !important;
+    padding: 25px !important;
+    margin-bottom: 25px !important;
+    overflow: hidden !important; /* Ẩn các phần ảnh thừa bị tràn ra ngoài */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* LỚP NỀN BANNER MỜ ẢO */
+.movie-info-box::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important; /* Phủ kín toàn bộ khung */
+    
+    /* Lấy ảnh từ biến truyền ở HTML, căn giữa và tự zoom vừa khung */
+    background-image: var(--backdrop-url) !important;
+    background-position: center 30% !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    
+    /* Làm mờ ảnh nền (Tăng giảm độ mờ bằng cách chỉnh px) */
+    filter: blur(20px) !important;
+    
+    /* Phóng to ảnh nền một chút để mất các vệt đen lỗi ở rìa khi bị blur */
+    transform: scale(1.1) !important; 
+    
+    /* Tạo lớp phủ chuyển màu tối dần để text bên trên dễ đọc */
+    opacity: 0.35 !important; /* Tăng nếu muốn nhìn rõ banner, giảm nếu thấy nền sáng quá */
+    
+    z-index: 1 !important;
+}
+
+/* Đảm bảo toàn bộ chữ và nội dung bên trong nổi hẳn lên trên lớp nền */
+.movie-info-box > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+/* ==========================================================================
+   KHUNG CHỨA SIDEBAR PHẢI (CỘT col-lg-3)
+   ========================================================================== */
+.movie-actions-right {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important; /* Xếp dọc 2 khung nút */
+    justify-content: center !important;
+    align-items: center !important; /* Căn giữa 2 khung nút theo trục dọc */
+    gap: 16px !important; /* Khoảng cách giữa khung Đánh giá và Bình luận */
+    padding-left: 25px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ==========================================================================
+   THIẾT KẾ CARD NÚT ĐỐI XỨNG (INFO ACTION BTN)
+   ========================================================================== */
+.info-action-btn {
+    display: flex !important;
+    flex-direction: column !important; /* Xếp icon -> span -> small từ trên xuống */
+    align-items: center !important; /* Căn giữa toàn bộ chữ và icon bên trong card */
+    justify-content: center !important;
+    
+    /* Thiết lập kích thước hộp vuông bằng chằn chặn nhau */
+    width: 135px !important;
+    height: 135px !important;
+    
+    /* Hiệu ứng kính mờ (Glassmorphism) cao cấp sang xịn mịn */
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important; /* Bo góc mềm mại */
+    
+    padding: 14px !important;
+    outline: none !important;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hiệu ứng nhấc khung và sáng nhẹ khi di chuột vào (Hover) */
+.info-action-btn:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-4px) !important; /* Nhấc nhẹ khung lên */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ==========================================================================
+   ĐỊNH DẠNG CÁC THÀNH PHẦN BÊN TRONG CARD NÚT
+   ========================================================================== */
+
+/* 1. Xử lý phần Icon (i) */
+.info-action-btn i {
+    font-size: 26px !important; /* Tăng kích thước icon to rõ ràng */
+    margin-bottom: 10px !important; /* Tạo khoảng cách an toàn xuống dòng chữ */
+    transition: all 0.25s ease !important;
+}
+
+/* Hiệu ứng màu và đổ bóng neon riêng cho từng loại Icon */
+.info-action-btn .fa-star {
+    color: #ffc107 !important; /* Icon Sao màu vàng */
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.35)) !important;
+}
+
+.info-action-btn .fa-comment {
+    color: #59a8ff !important; /* Icon Bình luận màu xanh dịu */
+    filter: drop-shadow(0 0 6px rgba(89, 168, 255, 0.35)) !important;
+}
+
+/* Thay đổi nhẹ khi hover icon */
+.info-action-btn:hover i {
+    transform: scale(1.1) !important;
+}
+
+/* 2. Xử lý dòng văn bản chính (span) */
+.info-action-btn span {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    line-height: 1.2 !important;
+    margin-bottom: 2px !important;
+    text-align: center !important;
+}
+
+/* 3. Xử lý dòng phụ ở dưới (small) */
+.info-action-btn small {
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.45) !important; /* Màu chữ mờ tinh tế */
+    font-weight: 400 !important;
+    text-align: center !important;
+    display: block !important;
+}
+
+/* Nút bình luận không có thẻ <small>, căn chỉnh lại span cho cân hộp */
+.info-action-btn:not(:has(small)) span {
+    margin-top: 2px !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE (ĐẸP TRÊN CẢ ĐIỆN THOẠI & TABLET)
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+    .movie-actions-right {
+        border-left: none !important;
+        padding-left: 0 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding-top: 20px !important;
+        margin-top: 20px !important;
+        flex-direction: row !important; /* Chuyển sang hàng ngang khi ở mobile */
+        justify-content: center !important;
+        gap: 20px !important;
+    }
+    
+    .info-action-btn {
+        width: 125px !important;
+        height: 125px !important;
     }
 }

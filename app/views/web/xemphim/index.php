@@ -71,8 +71,9 @@ if (!empty($tapHienTai['video_public_id'])) {
     <div class="watch-content container-fluid">
         <div class="row">
             <div class="col-lg-9">
-                <div class="movie-info-box">
-                    <div class="row">
+                <div class="movie-info-box" style="--backdrop-url: url('<?php echo CloudinaryHelper::getImageUrl($phim['poster_public_id'] ?? ''); ?>');">
+                    <div class="row align-items-stretch position-relative" style="z-index: 2;">
+                    
                         <div class="col-lg-9">
                             <div class="d-flex gap-4">
                                 <img class="watch-poster" src="<?php echo CloudinaryHelper::getImageUrl($phim['poster_public_id'] ?? ''); ?>" alt="poster">
@@ -262,7 +263,7 @@ if (!empty($tapHienTai['video_public_id'])) {
                         <h3 class="recommend-title">
                             <i class="fa-solid fa-fire"></i> Phim đề xuất
                         </h3>
-                        <a href="<?php echo _WEB_ROOT; ?>/DanhSachPhimController" class="recommend-all">Xem tất cả</a>
+                        <a href="<?php echo _WEB_ROOT; ?>/trangchu" class="recommend-all">Xem tất cả</a>
                     </div>
 
                     <?php if(!empty($phimDeXuat)): foreach ($phimDeXuat as $item): ?>
