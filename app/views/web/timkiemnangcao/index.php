@@ -5,7 +5,7 @@
 <div class="container">
     <h2 class="mb-4 text-warning">🔎 Tìm kiếm nâng cao</h2>
 
-    <form method="GET" action="" class="filter-section" shadow-ig>
+    <form method="GET" action="" class="filter-container shadow-lg">
         <div class="row g-3">
             <div class="col-md-4">
                 <label class="filter-label">Tên phim / Tên khác</label>

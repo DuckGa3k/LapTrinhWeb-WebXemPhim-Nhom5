@@ -56,7 +56,7 @@ body {
 
 /* Tùy chỉnh các ô Select */
 .custom-select-search {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-color: #111522 !important; /* Màu nền tối đồng bộ */
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     color: #fff !important;
     border-radius: 12px !important;
@@ -64,6 +64,12 @@ body {
     font-weight: 500;
     transition: all 0.3s ease;
     cursor: pointer;
+}
+
+/* Đảm bảo danh sách lựa chọn bên trong không bị nền trắng */
+.custom-select-search option {
+    background-color: #111522;
+    color: #fff;
 }
 
 .custom-select-search:focus {
