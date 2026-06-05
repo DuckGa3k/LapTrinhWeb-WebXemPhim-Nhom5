@@ -41,31 +41,48 @@
                      <i class="fas fa-plus-circle text-success me-1"></i> Thêm tập phim mới
                  </div>
                  <div class="card-body">
-                     <form action="" method="POST">
+                     <form id="form-them-tap-phim" action="" method="POST">
+                        <input type="hidden" name="ma-phim" value="<?php echo $ma_phim ?>">
                          <div class="mb-3">
-                             <label class="form-label small fw-semibold">Số tập (hoặc tên bản)</label>
-                             <input type="text" class="form-control form-control-sm" placeholder="VD: 1, 2, Full, HOÀN..." required>
+                             <label class="form-label small fw-semibold">Số tập phim</label>
+                             <input type="text" name="so-tap-phim" class="form-control form-control-sm" placeholder="VD: 1, 2,..."  required>
+                             <small id="error-so-tap-phim" class="text-danger d-block mt-1"></small>
                          </div>
                          <div class="mb-3">
                              <label class="form-label small fw-semibold">Tên tập phim (Không bắt buộc)</label>
-                             <input type="text" class="form-control form-control-sm" placeholder="VD: Tập mở đầu, Hậu chiến...">
+                             <input type="text" name="ten-tap-phim" class="form-control form-control-sm" placeholder="VD: Movie#1, Bản Lồng tiếng ...">
+                             <small id="error-ten-tap-phim" class="text-danger d-block mt-1"></small>
                          </div>
-                         <div class="mb-3">
-                             <label class="form-label small fw-semibold">Cloudinary Video Public ID</label>
-                             <div class="input-group input-group-sm">
-                                 <span class="input-group-text bg-light"><i class="fas fa-video"></i></span>
-                                 <input type="text" class="form-control" placeholder="VD: movies/lat_mat_7_tap_1" required>
-                             </div>
-                             <div class="form-text" style="font-size: 0.75rem;">Nhập chính xác ID file đã upload lên Cloudinary.</div>
-                         </div>
+                         <div>
+                            <label class="form-label fw-semibold">Video phim</label>
+                            <div class="position-relative">
+                                <div id="zone-tap-phim" class="upload-zone-wrapper ratio-landscape">
+                                    <div class="upload-zone" onclick="document.getElementById('input-tap-phim').click()">
+                                        <i class="fas fa-video fa-2x text-secondary mb-2"></i>
+                                        <p class="mb-1 small fw-bold">Tải lên Video cho tập phim</p>
+                                        <p class="text-muted mb-0 small" style="font-size: 11px;">Định dạng hỗ trợ: .mp4, .mov</p>
+                                    </div>
+                                </div>
+
+                                <div id="preview-tap-phim-box" class="media-preview-container ratio-landscape d-none">
+                                    <button type="button" class="btn-remove-media" onclick="clearMedia('input-tap-phim', 'preview-tap-phim-box', 'zone-tap-phim')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <div id="preview-tap-phim-target" class="w-100 h-100"></div>
+                                </div>
+                            </div>
+                            <input type="file" id="input-tap-phim" name="video-tap-phim" accept="video/*" class="d-none">
+                            <small id="error-video-tap-phim" class="text-danger d-block mt-1"></small>
+                        </div>
                          <div class="mb-3">
                              <label class="form-label small fw-semibold">Chế độ hiển thị</label>
-                             <select class="form-select form-select-sm">
+                             <select name="che-do-hien-thi" class="form-select form-select-sm">
                                  <option value="1">Hiển thị ngay</option>
-                                 <option value="0">Tạm ẩn (Bảo trì/Hẹn giờ)</option>
+                                 <option value="0">Tạm ẩn</option>
                              </select>
+                             <small id="error-che-do-hien-thi" class="text-danger d-block mt-1"></small>
                          </div>
-                         <button type="submit" class="btn btn-sm btn-success w-100"><i class="fas fa-save me-1"></i> Lưu tập phim</button>
+                         <button type="submit" id="btn-them-tap-phim" class="btn btn-sm btn-success w-100"><i class="fas fa-save me-1"></i> Lưu tập phim</button>
                      </form>
                  </div>
              </div>

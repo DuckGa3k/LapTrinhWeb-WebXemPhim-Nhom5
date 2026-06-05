@@ -70,4 +70,48 @@
             }
             return ["where_clauses"=>$where_clauses, "params"=>$params];
         }
+        public function kiemTraSoTapPhimDaTonTai($ma_phim, $so_tap_phim){ //kiểm tra xem phim đó có đã có tập có số tập phim đó chưa
+            $sql = "SELECT Matapphim FROM {$this->table} WHERE Maphim = :ma_phim AND Sotapphim = :so_tap_phim";
+            return $this->query($sql, [":ma_phim"=>$ma_phim, ":so_tap_phim"=>$so_tap_phim], true)->fetch();
+        }
+        public function kiemTraSoTapPhimDaTonTaiVaKhacMaTapPhim($ma_phim, $ma_tap_phim, $so_tap_phim){ //kiểm tra xem phim đó có đã có tập có số tập phim đó chưa
+            $sql = "SELECT Matapphim FROM {$this->table} WHERE Maphim = :ma_phim AND Matapphim != :ma_tap_phim AND Sotapphim = :so_tap_phim";
+            return $this->query($sql, [":ma_phim"=>$ma_phim, ":ma_tap_phim"=>$ma_tap_phim, ":so_tap_phim"=>$so_tap_phim], true)->fetch();
+        }
+        public function kiemTraTenTapPhimDaTonTai($ma_phim, $ten_tap_phim){ //kiểm tra xem phim đó có đã có tập có tên tập phim đó chưa
+            $sql = "SELECT Matapphim FROM {$this->table} WHERE Maphim = :ma_phim AND Tentapphim = :ten_tap_phim";
+            return $this->query($sql, [":ma_phim"=>$ma_phim, ":ten_tap_phim"=>$ten_tap_phim], true)->fetch();
+        }
+        public function kiemTraTenTapPhimDaTonTaiVaKhacMaTapPhim($ma_phim, $ma_tap_phim, $ten_tap_phim){ //kiểm tra xem phim đó có đã có tập có số tập phim đó chưa
+            $sql = "SELECT Matapphim FROM {$this->table} WHERE Maphim = :ma_phim AND Matapphim != :ma_tap_phim AND Tentapphim = :ten_tap_phim";
+            return $this->query($sql, [":ma_phim"=>$ma_phim, ":ma_tap_phim"=>$ma_tap_phim, ":ten_tap_phim"=>$ten_tap_phim], true)->fetch();
+        }
+        public function themTapPhim($data){
+            $sql = "INSERT INTO {$this->table}(Tentapphim, Sotapphim, Chedohienthi, Maphim) 
+            VALUES(:ten_tap_phim, :so_tap_phim, :che_do_hien_thi, :ma_phim);";
+            $this->data = $this->query($sql, 
+            [":ten_tap_phim"=>$data['ten_tap_phim'],
+            ":so_tap_phim"=>$data['so_tap_phim'],
+            ":che_do_hien_thi"=>$data['che_do_hien_thi'],
+            ":ma_phim"=>$data['ma_phim']],
+            false);
+            return ["success"=>$this->data, "ma_tap_phim"=>$this->lastInsertId()];
+        }
+        public function capNhatTapPhim($data, $ma_tap_phim){
+            //$data có dạng ['column'=>value]
+            $allowed_column = ["Tentapphim", "Sotapphim", "Chedohienthi", "video_public_id"]; 
+            $fields = [];
+            $params[':ma_tap_phim'] = $ma_tap_phim;
+            foreach($data as $column=>$value){
+                if(in_array($column, $allowed_column)){
+                    $placeholder = ":" . $column;
+                    $fields[] =  $column . "=" . $placeholder; //Tạo mảng có dạng ["Tentapphim=:Tentapphim", "Sotapphim=:Sotapphim"]
+                    $params[$placeholder] = $value;
+                }
+            }
+            $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
+            $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Matapphim = :ma_tap_phim";
+            $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }
     }

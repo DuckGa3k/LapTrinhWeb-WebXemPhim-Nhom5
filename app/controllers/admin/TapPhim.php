@@ -19,6 +19,7 @@
             $this->data['css_cdn'][] = "https://cdn.plyr.io/3.8.4/plyr.css";
             $this->data['js_cdn'][] = "https://cdn.plyr.io/3.8.4/plyr.js";
             $this->data['custom_css'][] = 'tapphim';
+            $this->data['custom_css'][] = 'themphim';
             $this->data['custom_js'][] = 'tapphim';
             $this->data['custom_css'][] = 'pagination';
             $this->data['custom_js'][] = 'pagination';
@@ -41,7 +42,7 @@
                     array_push($search_conditions, ['Chedohienthi',"=",($_GET['che-do-hien-thi'])]);
             }
             $thong_tin_phim = $this->PhimModel->layPhimTheoMa($ma_phim);
-            $so_ban_ghi_moi_trang = 2;
+            $so_ban_ghi_moi_trang = 5;
             $so_tap_phim = $this->TapPhimModel->laySoBanGhi($thong_tin_phim['Maphim'], $search_conditions);
             $so_trang = ceil($so_tap_phim/$so_ban_ghi_moi_trang);
             $this->data['sub_content']['pagination_info']['so_ban_ghi_moi_trang'] = $so_ban_ghi_moi_trang;
@@ -69,5 +70,132 @@
             $this->data['sub_content']['ma_phim'] = $ma_phim;
             
             $this->render("layouts/admin_layout", $this->data);
+        }
+        public function themtapphim(){
+            $response['status'] = false;
+            $response['postData'] = $_POST;
+            $response['postFile'] = $_FILES;
+            $validator = $this->validateTapPhim($_POST, $_FILES, false);
+            $response['errors'] = $validator['errors'];
+            $response['valid_data'] = $validator['valid_data'];
+             if(!empty($validator['errors'])){
+                $response['message'] = "Dữ liệu không hợp lệ, vui lòng kiểm tra lại!";
+            }else{
+                $valid_data = $validator['valid_data'];
+                $result = $this->TapPhimModel->themTapPhim($valid_data);
+                if($result['success']){
+                    $ma_tap_phim = $result['ma_tap_phim'];
+                    // tải video lên cloudinary
+                    $upload_video_tap_phim_result = CloudinaryHelper::uploadResource($_FILES['video-tap-phim']['tmp_name'], "video");
+                    if($upload_video_tap_phim_result['status'] == true){
+                        $this->TapPhimModel->capNhatTapPhim(['video_public_id'=>$upload_video_tap_phim_result['public_id']], $ma_tap_phim);
+                    }
+                    $response['status'] = true;
+                    $response['message'] = "Thêm tập phim mới thành công!";
+                }else{
+                    $response['message'] = "Có lỗi xảy ra khi lưu tập phim!";
+                } 
+            }
+
+            echo json_encode($response);
+        }
+        private function validateTapPhim($post_data, $post_file, $is_update){
+            $errors = [];
+            $valid_data = [];
+
+            // Kiểm tra mã phim
+            if(!isset($post_data['ma-phim'])){
+                $errors['ma_phim'] = "Chưa nhận được dữ liệu về mã phim";
+                return ["errors"=>$errors, "valid_data"=>$valid_data];
+            }elseif($this->PhimModel->layPhimTheoMa($post_data['ma-phim']) === false){
+                $errors['ma_phim'] = "Không tìm thấy phim có mã " . $post_data['ma-phim'] . ", có thể nó đã bị xóa hoặc dữ liệu gửi lên không chính xác!";
+                return ["errors"=>$errors, "valid_data"=>$valid_data];
+            }else{
+                $valid_data['ma_phim'] = $post_data['ma-phim'];
+            }
+
+            // Kiểm tra số tập phim
+            if(!isset($post_data['so-tap-phim'])){
+                $errors['so_tap_phim'] = "Chưa nhận được dữ liệu về số tập phim";
+            }elseif(!filter_var($post_data['so-tap-phim'], FILTER_VALIDATE_INT)){
+                $errors['so_tap_phim'] = "Số tập phim không hợp lệ (phải là số nguyên)";
+            }elseif($post_data['so-tap-phim'] < 1 || $post_data['so-tap-phim'] > 100000){ 
+                $errors['so_tap_phim'] = "Số tập phim phải nằm trong khoảng từ 1 đến 100000";
+            }else{
+                $co_trung_so_tap = false;
+                if($is_update){
+                    if($this->TapPhimModel->kiemTraSoTapPhimDaTonTaiVaKhacMaTapPhim($valid_data['ma_phim'], $post_data['ma-tap-phim'], $post_data['so-tap-phim'])){
+                        $errors['so_tap_phim'] = "Số tập phim mới trùng với số tập phim đã có";
+                        $co_trung_so_tap = true;
+                    }
+                }else{
+                    if($this->TapPhimModel->kiemTraSoTapPhimDaTonTai($valid_data['ma_phim'], $post_data['so-tap-phim'])){
+                        $errors['so_tap_phim'] = "Số tập phim đã tồn tại";
+                        $co_trung_so_tap = true;
+                    }
+                }
+                if(!$co_trung_so_tap){
+                    $valid_data['so_tap_phim'] = $post_data['so-tap-phim'];
+                } 
+            }
+
+            // Kiểm tra tên tập phim
+            $valid_data['ten_tap_phim'] = "";
+            if(isset($post_data['ten-tap-phim'])){
+                if(mb_strlen($post_data['ten-tap-phim']) > 100){ 
+                    $errors['ten_tap_phim'] = "Tên tập phim quá dài (chỉ được <=100 ký tự)";
+                }else{
+                    $co_trung_ten_tap = false;
+                    if($is_update){
+                        if($this->TapPhimModel->kiemTraTenTapPhimDaTonTaiVaKhacMaTapPhim($valid_data['ma_phim'], $post_data['ma-tap-phim'], $post_data['ten-tap-phim'])){
+                            $errors['ten_tap_phim'] = "Tên tập phim mới trùng với số tập phim đã có";
+                            $co_trung_ten_tap = true;
+                        }
+                    }else{
+                        if($this->TapPhimModel->kiemTraTenTapPhimDaTonTai($valid_data['ma_phim'], $post_data['ten-tap-phim'])){
+                            $errors['ten_tap_phim'] = "Tên tập phim đã tồn tại";
+                            $co_trung_ten_tap = true;
+                        }
+                    }
+                    if(!$co_trung_ten_tap){
+                        $valid_data['ten_tap_phim'] = $post_data['ten-tap-phim'];
+                    } 
+                }
+            }
+
+            // Kiểm tra video 
+            $allowed_video_type = ['video/mp4', 'video/webm', 'video/quicktime'];
+            if($is_update){
+                if(isset($post_file['video-tap-phim']) && $post_file['video-tap-phim']['error'] === UPLOAD_ERR_OK){
+                    if(!in_array($post_file['video-tap-phim']['type'], $allowed_video_type)){
+                        $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                    }elseif($post_file['video-tap-phim']['size'] > 50 * 1024 * 1024){
+                        $errors['video_tap_phim'] = "Kích thước Video tập phim tải lên quá lớn (tối đa 50MB)";
+                    }else{
+                        $validData['video_tap_phim'] = true;
+                    }
+                }
+            }else{
+                if(!isset($post_file['video-tap-phim']) || $post_file['video-tap-phim']['error'] !== UPLOAD_ERR_OK){
+                    $errors['video_tap_phim'] = "Chưa nhận được dữ liệu về Video tập phim phim";
+                }elseif(!in_array($post_file['video-tap-phim']['type'], $allowed_video_type)){
+                    $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                }elseif($post_file['video-tap-phim']['size'] > 50 * 1024 * 1024){
+                    $errors['video_tap_phim'] = "Kích thước Video tập phim tải lên quá lớn (tối đa 50MB)";
+                }else{
+                    $validData['video_tap_phim'] = true;
+                }
+            }
+
+            // Kiểm tra chế độ hiển thị
+            $hien_thi_hop_le = [0,1];
+            if(!isset($post_data['che-do-hien-thi'])){
+                $errors['che_do_hien_thi'] = "Chưa nhận được dữ liệu về chế độ hiển thị phim";
+            }elseif(in_array($post_data['che-do-hien-thi'], $hien_thi_hop_le) == false){
+                $errors['che_do_hien_thi'] = "Chế độ hiển thị phim có giá trị không hợp lệ";
+            }else{
+                $valid_data['che_do_hien_thi'] = $post_data['che-do-hien-thi'];
+            }
+            return ["errors"=>$errors, "valid_data"=>$valid_data];
         }
     }
