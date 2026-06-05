@@ -633,6 +633,71 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                     </div>
                 </div>
+<!-- =========================
+     TAB GALLERY
+========================== -->
+
+<div class="tab-content" id="gallery">
+<div class="gallery-section">
+
+    <h3 class="recommend-title">
+        Videos
+    </h3>
+
+    <?php if (!empty($phim['trailer_public_id'])): ?>
+
+        <div style="margin-bottom:30px;">
+
+            <video
+                controls
+                width="260"
+                poster="<?php echo CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']); ?>">
+
+                <source
+                    src="<?php echo CloudinaryHelper::getVideoUrl($phim['trailer_public_id']); ?>"
+                    type="video/mp4">
+
+            </video>
+
+            <div style="margin-top:10px;color:#fff;">
+                Trailer
+            </div>
+
+        </div>
+
+    <?php endif; ?>
+
+    <h3 class="recommend-title">
+        Ảnh
+    </h3>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+    ">
+
+        <?php for($i = 0; $i < 5; $i++): ?>
+
+            <img
+                src="<?php echo CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']); ?>"
+                alt="<?php echo $phim['Tenphim']; ?>"
+                style="
+                    width:100%;
+                    height:220px;
+                    object-fit:cover;
+                    border-radius:10px;
+                ">
+
+        <?php endfor; ?>
+
+    </div>
+
+</div>
+
+
+</div>
+
                 <!-- =========================
                      TAB ĐỀ XUẤT
                 ========================== -->
