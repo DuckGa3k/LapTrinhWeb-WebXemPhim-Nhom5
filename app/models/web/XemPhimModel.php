@@ -201,47 +201,4 @@ public function themBaoLoi($noidung, $manguoidung, $matapphim)
         ]
     );
 }
-public function themWatchlist($maNguoiDung, $maPhim)
-{
-    $sql = "
-        INSERT INTO chitietwatchlist
-        (
-            Manguoidung,
-            Maphim,
-            Thoigianluu
-        )
-        VALUES
-        (
-            ?,
-            ?,
-            NOW()
-        )
-    ";
-
-    return $this->query(
-        $sql,
-        [
-            $maNguoiDung,
-            $maPhim
-        ]
-    );
-}
-public function daCoTrongWatchlist($maNguoiDung, $maPhim)
-{
-    $sql = "
-        SELECT *
-        FROM chitietwatchlist
-        WHERE Manguoidung = ?
-        AND Maphim = ?
-    ";
-
-    return $this->query(
-        $sql,
-        [
-            $maNguoiDung,
-            $maPhim
-        ],
-        true
-    )->fetch();
-}
 }

@@ -90,7 +90,7 @@ if(isset($_SESSION['user_login']))
     $this->LichSuXemModel
          ->luuLichSu(
              $_SESSION['user_login']['Manguoidung'],
-             $maphim
+             $matap
          );
 }
         
