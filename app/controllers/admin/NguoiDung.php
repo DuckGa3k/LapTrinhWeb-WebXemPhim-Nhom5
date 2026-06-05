@@ -16,6 +16,7 @@
             $this->data['content'] = "nguoidung/index";
             $this->data['title'] = "Quản lý người dùng";
             $this->data['custom_css'][] = "nguoidung";
+            $this->data['custom_js'][] = "nguoidung";
             $this->data['custom_css'][] = 'pagination';
             $this->data['custom_js'][] = 'pagination';
             $search_conditions = [];
@@ -53,5 +54,27 @@
             }
             $this->data['sub_content']['so_nguoi_dung'] = $so_nguoi_dung;
             $this->render("layouts/admin_layout", $this->data);
+        }
+        public function capnhattrangthai($ma_nguoi_dung){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
+            $response['status'] = false;
+            $user_info = $this->NguoiDungModel->layTrangThaiTaiKhoanHienTai($ma_nguoi_dung);
+            if($user_info === false){
+                $response['message'] = "Không tìm thấy người dùng có mã " . $ma_nguoi_dung;
+            }elseif($user_info['Vaitro'] == "Admin"){
+                $response['message'] = "Bạn không có quyền thay đổi trạng thái tài khoản của Admin khác";
+            }else{
+                if($user_info['Trangthai'] == 0){
+                    $this->NguoiDungModel->capNhatTrangThai($ma_nguoi_dung, 1);
+                }else{
+                    $this->NguoiDungModel->capNhatTrangThai($ma_nguoi_dung, 0);
+                }
+                $response['status'] = true;
+                $response['message'] = "Cập nhật trạng thái thành công";
+            }
+            echo json_encode($response);
         }
     }

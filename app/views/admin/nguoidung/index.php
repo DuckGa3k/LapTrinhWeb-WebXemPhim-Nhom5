@@ -107,7 +107,9 @@
             $trangthai_text = "Đã khóa";
         }
         ?>
-        <td scope="row" class="text-center"><span class="badge bg-opacity-10 text-white" style="background-color: <?php echo $bg; ?>">
+        <td scope="row" class="text-center btn-update-status" role="button" 
+        data-ma-nguoi-dung="<?php echo $nguoidung['Manguoidung']; ?>">
+            <span class="badge bg-opacity-10 text-white" style="background-color: <?php echo $bg; ?>">
                 <?php echo $trangthai_text; ?></span>
         </td>
         <td scope="row"><?php echo isset($nguoidung['Ngaytao'])?htmlspecialchars($nguoidung['Ngaytao']):""; ?></td>

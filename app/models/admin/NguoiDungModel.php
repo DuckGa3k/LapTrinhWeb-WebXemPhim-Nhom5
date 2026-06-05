@@ -62,4 +62,14 @@
             }
             return ["where_clauses"=>$where_clauses, "params"=>$params];
         }
+        public function layTrangThaiTaiKhoanHienTai($ma_nguoi_dung){
+            $sql = "SELECT Trangthai, Vaitro FROM {$this->table} WHERE Manguoidung = :ma_nguoi_dung";
+            $this->data = $this->query($sql, [":ma_nguoi_dung"=>$ma_nguoi_dung], true)->fetch();
+            return $this->data;
+        }
+        public function capNhatTrangThai($ma_nguoi_dung, $trang_thai){
+            $sql = "UPDATE {$this->table} SET Trangthai = :trang_thai WHERE Manguoidung = :ma_nguoi_dung";
+            $this->data = $this->query($sql, [":trang_thai"=>$trang_thai, ":ma_nguoi_dung"=>$ma_nguoi_dung], false);
+            return $this->data;
+        }
     }
