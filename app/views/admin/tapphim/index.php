@@ -42,10 +42,10 @@
                  </div>
                  <div class="card-body">
                      <form id="form-them-tap-phim" action="" method="POST">
-                        <input type="hidden" name="ma-phim" value="<?php echo $ma_phim ?>">
+                         <input type="hidden" name="ma-phim" value="<?php echo $ma_phim ?>">
                          <div class="mb-3">
                              <label class="form-label small fw-semibold">Số tập phim</label>
-                             <input type="text" name="so-tap-phim" class="form-control form-control-sm" placeholder="VD: 1, 2,..."  required>
+                             <input type="text" name="so-tap-phim" class="form-control form-control-sm" placeholder="VD: 1, 2,..." required>
                              <small id="error-so-tap-phim" class="text-danger d-block mt-1"></small>
                          </div>
                          <div class="mb-3">
@@ -53,27 +53,27 @@
                              <input type="text" name="ten-tap-phim" class="form-control form-control-sm" placeholder="VD: Movie#1, Bản Lồng tiếng ...">
                              <small id="error-ten-tap-phim" class="text-danger d-block mt-1"></small>
                          </div>
-                         <div>
-                            <label class="form-label fw-semibold">Video phim</label>
-                            <div class="position-relative">
-                                <div id="zone-tap-phim" class="upload-zone-wrapper ratio-landscape">
-                                    <div class="upload-zone" onclick="document.getElementById('input-tap-phim').click()">
-                                        <i class="fas fa-video fa-2x text-secondary mb-2"></i>
-                                        <p class="mb-1 small fw-bold">Tải lên Video cho tập phim</p>
-                                        <p class="text-muted mb-0 small" style="font-size: 11px;">Định dạng hỗ trợ: .mp4, .mov</p>
-                                    </div>
-                                </div>
+                         <div class="mb-3">
+                             <label class="form-label small fw-semibold">Video phim</label>
+                             <div class="position-relative">
+                                 <div id="zone-tap-phim" class="upload-zone-wrapper ratio-landscape">
+                                     <div class="upload-zone" onclick="document.getElementById('input-tap-phim').click()">
+                                         <i class="fas fa-video fa-2x text-secondary mb-2"></i>
+                                         <p class="mb-1 small fw-bold">Tải lên Video cho tập phim</p>
+                                         <p class="text-muted mb-0 small" style="font-size: 11px;">Định dạng hỗ trợ: .mp4, .mov</p>
+                                     </div>
+                                 </div>
 
-                                <div id="preview-tap-phim-box" class="media-preview-container ratio-landscape d-none">
-                                    <button type="button" class="btn-remove-media" onclick="clearMedia('input-tap-phim', 'preview-tap-phim-box', 'zone-tap-phim')">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                    <div id="preview-tap-phim-target" class="w-100 h-100"></div>
-                                </div>
-                            </div>
-                            <input type="file" id="input-tap-phim" name="video-tap-phim" accept="video/*" class="d-none">
-                            <small id="error-video-tap-phim" class="text-danger d-block mt-1"></small>
-                        </div>
+                                 <div id="preview-tap-phim-box" class="media-preview-container ratio-landscape d-none">
+                                     <button type="button" class="btn-remove-media" onclick="clearMedia('input-tap-phim', 'preview-tap-phim-box', 'preview-tap-phim-target', 'zone-tap-phim')">
+                                         <i class="fas fa-times"></i>
+                                     </button>
+                                     <div id="preview-tap-phim-target" class="w-100 h-100"></div>
+                                 </div>
+                             </div>
+                             <input type="file" id="input-tap-phim" name="video-tap-phim" accept="video/*" class="d-none">
+                             <small id="error-video-tap-phim" class="text-danger d-block mt-1"></small>
+                         </div>
                          <div class="mb-3">
                              <label class="form-label small fw-semibold">Chế độ hiển thị</label>
                              <select name="che-do-hien-thi" class="form-select form-select-sm">
@@ -191,7 +191,12 @@
                                                  <div class="d-flex justify-content-center gap-1">
                                                      <button class="btn btn-xs btn-sm btn-outline-info btn-preview" onclick="hienThiXemTruocTapPhim(this)"
                                                          data-video-link="<?php echo $tap_phim['VideoLink']; ?>" title="Xem thử"><i class="fas fa-play"></i></button>
-                                                     <button class="btn btn-xs btn-sm btn-outline-primary btn-edit" title="Sửa"><i class="fas fa-edit"></i></button>
+                                                     <button data-ma-tap-phim="<?php echo $tap_phim['Matapphim']?>" 
+                                                     data-so-tap-phim="<?php echo $tap_phim['Sotapphim']?>" 
+                                                     data-ten-tap-phim="<?php echo $tap_phim['Tentapphim']?>" 
+                                                     data-video-tap-phim="<?php echo $tap_phim['VideoLink']?>" 
+                                                     data-che-do-hien-thi="<?php echo $tap_phim['Chedohienthi']?>"
+                                                     class="btn btn-xs btn-sm btn-outline-primary btn-edit" title="Sửa"><i class="fas fa-edit"></i></button>
                                                      <button class="btn btn-xs btn-sm btn-outline-danger btn-delete" title="Xóa"><i class="fas fa-trash"></i></button>
                                                  </div>
                                              </td>
@@ -243,7 +248,7 @@
          </div>
      </div>
  </div>
- <!-- Modal giới thiệu phim -->
+ <!-- Modal xem trước tập phim -->
  <div class="modal fade" id="preview-tap-modal" tabindex="-1">
      <div class="modal-dialog modal-lg">
          <div class="modal-content">
@@ -255,6 +260,78 @@
              </div>
              <div class="modal-footer">
                  <button id="btn-delete-confirm" type="button" class="btn btn-outline-success" data-bs-dismiss="modal">Đóng</button>
+             </div>
+         </div>
+     </div>
+ </div>
+ <!-- Modal sửa tập phim -->
+ <div class="modal fade" id="sua-tap-modal" tabindex="-1">
+     <div class="modal-dialog modal-lg">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h5 class="modal-title fw-bold">Sửa tập phim</h5>
+                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+             </div>
+             <div class="modal-body" id="suaTapModalContent" style="text-align: justify;">
+                 <div>
+                     <div class="card shadow-sm border-0">
+                         <div class="card-body">
+                             <form id="form-sua-tap-phim" action="" method="POST">
+                                 <input type="hidden" name="ma-phim" value="<?php echo $ma_phim ?>">
+                                 <div class="mb-3">
+                                     <label class="form-label small fw-semibold">Mã tập phim</label>
+                                     <input id="input-ma-tap-phim-edit" type="text" name="ma-tap-phim" class="form-control form-control-sm" readonly>
+                                     <small id="error-ma-tap-phim-edit" class="text-danger d-block mt-1"></small>
+                                 </div>
+                                 <div class="mb-3">
+                                     <label class="form-label small fw-semibold">Số tập phim</label>
+                                     <input id="input-so-tap-phim-edit" type="text" name="so-tap-phim" class="form-control form-control-sm" placeholder="VD: 1, 2,..." required>
+                                     <small id="error-so-tap-phim-edit" class="text-danger d-block mt-1"></small>
+                                 </div>
+                                 <div class="mb-3">
+                                     <label class="form-label small fw-semibold">Tên tập phim (Không bắt buộc)</label>
+                                     <input id="input-ten-tap-phim-edit" type="text" name="ten-tap-phim" class="form-control form-control-sm" placeholder="VD: Movie#1, Bản Lồng tiếng ...">
+                                     <small id="error-ten-tap-phim-edit" class="text-danger d-block mt-1"></small>
+                                 </div>
+                                 <div class="mb-3">
+                                     <label class="form-label small fw-semibold">Video phim</label>
+                                     <div class="position-relative">
+                                         <div id="zone-tap-phim-edit" class="upload-zone-wrapper ratio-landscape d-none">
+                                             <div class="upload-zone" onclick="document.getElementById('input-tap-phim-edit').click()">
+                                                 <i class="fas fa-video fa-2x text-secondary mb-2"></i>
+                                                 <p class="mb-1 small fw-bold">Tải lên Video cho tập phim</p>
+                                                 <p class="text-muted mb-0 small" style="font-size: 11px;">Định dạng hỗ trợ: .mp4, .mov</p>
+                                             </div>
+                                         </div>
+
+                                         <div id="preview-tap-phim-box-edit" class="media-preview-container ratio-landscape">
+                                             <button type="button" class="btn-remove-media" onclick="clearMedia('input-tap-phim-edit', 'preview-tap-phim-box-edit', 'preview-tap-phim-target-edit', 'zone-tap-phim-edit')">
+                                                 <i class="fas fa-times"></i>
+                                             </button>
+                                             <div id="preview-tap-phim-target-edit" class="w-100 h-100">
+
+                                             </div>
+                                         </div>
+                                     </div>
+                                     <input type="file" id="input-tap-phim-edit" name="video-tap-phim" accept="video/*" class="d-none">
+                                     <small id="error-video-tap-phim-edit" class="text-danger d-block mt-1"></small>
+                                 </div>
+                                 <div class="mb-3">
+                                     <label class="form-label small fw-semibold">Chế độ hiển thị</label>
+                                     <select id="select-che-do-hien-thi-edit" name="che-do-hien-thi" class="form-select form-select-sm">
+                                         <option value="1">Hiện</option>
+                                         <option value="0">Ẩn</option>
+                                     </select>
+                                     <small id="error-che-do-hien-thi-edit" class="text-danger d-block mt-1"></small>
+                                 </div>
+                                 <button type="submit" id="btn-sua-tap-phim" class="btn btn-sm btn-success w-100"><i class="fas fa-save me-1"></i> Lưu tập phim</button>
+                             </form>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="modal-footer">
+                     <button id="btn-delete-confirm" type="button" class="btn btn-outline-success" data-bs-dismiss="modal">Đóng</button>
+                 </div>
              </div>
          </div>
      </div>

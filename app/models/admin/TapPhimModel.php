@@ -114,4 +114,14 @@
             $this->data = $this->query($sql, $params, false);
             return $this->data;
         }
+        public function layTapPhimTheoMa($ma_tap_phim){
+            $sql = "SELECT * FROM {$this->table} WHERE Matapphim = :ma_tap_phim";
+            $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], true)->fetch();
+            return $this->data;
+        }
+        public function layVideoPublicID($ma_tap_phim){
+            $sql = "SELECT video_public_id FROM {$this->table} WHERE Matapphim = :ma_tap_phim";
+            $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], true)->fetch();
+            return $this->data['video_public_id'];
+        }
     }

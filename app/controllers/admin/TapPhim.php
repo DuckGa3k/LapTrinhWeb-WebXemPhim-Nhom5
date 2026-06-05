@@ -114,6 +114,17 @@
                 $valid_data['ma_phim'] = $post_data['ma-phim'];
             }
 
+            // Kiểm tra mã tập phim
+            if($is_update){
+                if(!isset($post_data['ma-tap-phim'])){
+                    $errors['ma_tap_phim'] = "Chưa nhận được dữ liệu về mã tập phim";
+                }elseif($this->TapPhimModel->layTapPhimTheoMa($post_data['ma-tap-phim']) === false){
+                    $errors['ma_tap_phim'] = "Không tìm thấy tập phim có mã " . $post_data['ma-tap-phim'] . ", có thể nó đã bị xóa hoặc dữ liệu gửi lên không chính xác!";
+                }else{
+                    $valid_data['ma_tap_phim'] = $post_data['ma-tap-phim'];
+                }
+            }
+            
             // Kiểm tra số tập phim
             if(!isset($post_data['so-tap-phim'])){
                 $errors['so_tap_phim'] = "Chưa nhận được dữ liệu về số tập phim";
@@ -141,7 +152,7 @@
 
             // Kiểm tra tên tập phim
             $valid_data['ten_tap_phim'] = "";
-            if(isset($post_data['ten-tap-phim'])){
+            if(isset($post_data['ten-tap-phim']) && !empty($post_data['ten-tap-phim'])){
                 if(mb_strlen($post_data['ten-tap-phim']) > 100){ 
                     $errors['ten_tap_phim'] = "Tên tập phim quá dài (chỉ được <=100 ký tự)";
                 }else{
@@ -168,7 +179,7 @@
             if($is_update){
                 if(isset($post_file['video-tap-phim']) && $post_file['video-tap-phim']['error'] === UPLOAD_ERR_OK){
                     if(!in_array($post_file['video-tap-phim']['type'], $allowed_video_type)){
-                        $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                        $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .mp4, .webm hoặc .mov)";
                     }elseif($post_file['video-tap-phim']['size'] > 50 * 1024 * 1024){
                         $errors['video_tap_phim'] = "Kích thước Video tập phim tải lên quá lớn (tối đa 50MB)";
                     }else{
@@ -177,9 +188,9 @@
                 }
             }else{
                 if(!isset($post_file['video-tap-phim']) || $post_file['video-tap-phim']['error'] !== UPLOAD_ERR_OK){
-                    $errors['video_tap_phim'] = "Chưa nhận được dữ liệu về Video tập phim phim";
+                    $errors['video_tap_phim'] = "Chưa nhận được dữ liệu về Video tập phim";
                 }elseif(!in_array($post_file['video-tap-phim']['type'], $allowed_video_type)){
-                    $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .png hoặc .jpeg)";
+                    $errors['video_tap_phim'] = "Định dạng Video tập phim không hợp lệ (yêu cầu .mp4, .webm hoặc .mov)";
                 }elseif($post_file['video-tap-phim']['size'] > 50 * 1024 * 1024){
                     $errors['video_tap_phim'] = "Kích thước Video tập phim tải lên quá lớn (tối đa 50MB)";
                 }else{
@@ -197,5 +208,36 @@
                 $valid_data['che_do_hien_thi'] = $post_data['che-do-hien-thi'];
             }
             return ["errors"=>$errors, "valid_data"=>$valid_data];
+        }
+        public function suatapphim(){
+            $response['status'] = false;
+            $response['postData'] = $_POST;
+            $response['postFile'] = $_FILES;
+            $validator = $this->validateTapPhim($_POST, $_FILES, true);
+            $response['errors'] = $validator['errors'];
+            $response['valid_data'] = $validator['valid_data'];
+             if(!empty($validator['errors'])){
+                $response['message'] = "Dữ liệu không hợp lệ, vui lòng kiểm tra lại!";
+            }else{
+                $valid_data = $validator['valid_data'];
+                $dataToUpdate['Sotapphim'] = $valid_data['so_tap_phim'];
+                $dataToUpdate['Tentapphim'] = $valid_data['ten_tap_phim'];
+                $dataToUpdate['Chedohienthi'] = $valid_data['che_do_hien_thi'];
+                if(isset($_FILES['video-tap-phim']) && $_FILES['video-tap-phim']['error'] === UPLOAD_ERR_OK){ // nếu upload video khác
+                    $upload_video_result = CloudinaryHelper::uploadResource($_FILES['video-tap-phim']['tmp_name'], "video");
+                    if($upload_video_result['status'] == true){
+                        $dataToUpdate["video_public_id"] = $upload_video_result['public_id']; //public_id mới
+                    }
+                    $old_public_id = $this->TapPhimModel->layVideoPublicID($valid_data['ma_tap_phim']);
+                    if(!empty($old_public_id)){
+                        CloudinaryHelper::deleteResource($old_public_id, "video"); //xóa tài nguyên cũ (nếu có) theo public_id cũ
+                    }
+                }
+                if($this->TapPhimModel->capNhatTapPhim($dataToUpdate, $valid_data['ma_tap_phim'])){
+                    $response['status'] = true;
+                    $response['message'] = "Cập nhật tập phim thành công!";
+                }
+            }
+            echo json_encode($response);
         }
     }

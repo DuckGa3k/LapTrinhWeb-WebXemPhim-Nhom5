@@ -4,3 +4,6 @@ ReWriteCond %{REQUEST_FILENAME} !-d
 ReWriteCond %{REQUEST_FILENAME} !-f
 
 ReWriteRule ^(.+)$ index.php/$1 [L,QSA]
+
+php_value post_max_size 50M
+php_value upload_max_filesize 50M
