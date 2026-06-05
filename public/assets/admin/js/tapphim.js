@@ -282,3 +282,51 @@ function baoLoiNhapLieuSuaTapPhim(data) {
     }
 }
 
+// Xử lý xóa tập phim
+const btnXoaTapPhim = document.querySelectorAll('.btn-delete');
+if (btnXoaTapPhim) {
+    btnXoaTapPhim.forEach(btnDelete => {
+        btnDelete.addEventListener('click', function () {
+            const maTapPhim = btnDelete.dataset.maTapPhim;
+            Swal.fire({
+                title: `Bạn có chắc chắn muốn xóa tập phim có mã ${maTapPhim}?`,
+                text: "Dữ liệu về báo lỗi tập phim và lịch sử xem cũng sẽ bị xóa mất!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Xác nhận",
+                cancelButtonText: "Hủy"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // console.log(maTapPhim);
+                    Swal.fire({
+                        title: 'Đang xử lý...',
+                        text: 'Vui lòng chờ trong giây lát',
+                        allowOutsideClick: false, // Ngăn người dùng tắt tắt bảng thông báo bằng cách bấm ra ngoài
+                        allowEscapeKey: false,    // Ngăn nhấn nút Esc để tắt
+                        didOpen: () => {
+                            Swal.showLoading();   // Kích hoạt hiệu ứng xoay tròn mặc định của SweetAlert2
+                        }
+                    });
+                    fetch(WEB_ROOT + "/admin/tapphim/xoatapphim/" + maTapPhim)
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log(data);
+                            if (data.status) {
+                                Swal.fire({
+                                    title: data.message,
+                                    icon: "info"
+                                }).then(function () {
+                                    window.location.reload();
+                                })
+                            } else {
+                                Swal.fire({
+                                    title: data.message,
+                                    icon: "error"
+                                });
+                            }
+                        });
+                }
+            })
+        })
+    })
+}

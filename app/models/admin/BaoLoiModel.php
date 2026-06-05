@@ -78,4 +78,9 @@
             $this->data = $this->query($sql, [":ma_bao_loi"=>$ma_bao_loi], false);
             return $this->data;
         }
+        public function xoaBaoLoiTheoMaTapPhim($ma_tap_phim){
+            $sql = "DELETE FROM {$this->table} WHERE Matapphim = :ma_tap_phim";
+            $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], false);
+            return $this->data;
+        }
     }
