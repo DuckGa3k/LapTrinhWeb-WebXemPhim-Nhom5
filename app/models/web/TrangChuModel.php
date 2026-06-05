@@ -2,12 +2,20 @@
 class TrangChuModel extends Model{
     private $table = "phim";
     private $data;
-    public function layDanhSachPhim($limit){
+    public function layDanhSachPhim($limit, $offset = 0){
         $limit = (int)$limit;
-        $sql = "SELECT * FROM {$this->table} ORDER BY Maphim DESC LIMIT $limit";
+        $offset = (int)$offset;
+        $sql = "SELECT * FROM {$this->table} ORDER BY Maphim DESC LIMIT $limit OFFSET $offset";
         $this->data = $this->query($sql, [], true)->fetchAll();
         return $this->data;
     }
+
+    public function demTongSoPhim(){
+        $sql = "SELECT COUNT(*) as total FROM {$this->table}";
+        $result = $this->query($sql, [], true)->fetch();
+        return $result['total'] ?? 0;
+    }
+
     public function layPhimTheoMaPhim($maphim){
         $sql = "SELECT * FROM {$this->table} WHERE Maphim = ?";
         $this->data = $this->query($sql, [$maphim], true)->fetch();

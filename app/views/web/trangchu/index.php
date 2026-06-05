@@ -45,6 +45,31 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
             </div>
         <?php endif; ?>
         </div> <!-- recommend-grid -->
+
+        <!-- Phân trang -->
+        <?php if ($totalPages > 1): ?>
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center custom-pagination">
+                <li class="page-item <?php echo ($currentPage <= 1) ? 'disabled' : ''; ?>">
+                    <a class="page-link" href="?page=<?php echo $currentPage - 1; ?>#kham-pha" aria-label="Previous">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                    <li class="page-item <?php echo ($i == $currentPage) ? 'active' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $i; ?>#kham-pha"><?php echo $i; ?></a>
+                    </li>
+                <?php endfor; ?>
+
+                <li class="page-item <?php echo ($currentPage >= $totalPages) ? 'disabled' : ''; ?>">
+                    <a class="page-link" href="?page=<?php echo $currentPage + 1; ?>#kham-pha" aria-label="Next">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <?php endif; ?>
     </div>
 </div> <!-- container -->
 
@@ -55,4 +80,32 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
     .recommend-card img { border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease; }
     /* Hiệu ứng đổi màu tên phim */
     .recommend-card:hover .recommend-name { color: #f4d06f; transition: color 0.3s; }
+
+    /* Tùy chỉnh phân trang */
+    .custom-pagination .page-link {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        padding: 10px 18px;
+        margin: 0 4px;
+        border-radius: 10px !important;
+        transition: all 0.3s;
+    }
+    .custom-pagination .page-item.active .page-link {
+        background: #f4d06f;
+        border-color: #f4d06f;
+        color: #000;
+        font-weight: bold;
+    }
+    .custom-pagination .page-link:hover {
+        background: rgba(244, 208, 111, 0.2);
+        color: #f4d06f;
+    }
 </style>
+
+<script>
+//phân trang
+var currentPage = <?php echo $currentPage; ?>;
+var totalPages = <?php echo $totalPages; ?>;
+var perPage = <?php echo $perPage; ?>;
+</script>

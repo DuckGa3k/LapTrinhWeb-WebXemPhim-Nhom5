@@ -12,20 +12,30 @@ class TrangChu extends Controller
 
     public function index()
     {
-        // Lấy danh sách 16 phim (tương ứng với dữ liệu mẫu của bạn)
-        $phims = $this->trangChuModel->layDanhSachPhim(16);
+        // Cấu hình phân trang
+        $perPage = 12; // Số lượng phim hiển thị trên mỗi trang
+        $currentPage = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);
+        $offset = ($currentPage - 1) * $perPage;
+
+        // Lấy tổng số phim từ DB để tính số trang
+        $totalPhims = $this->trangChuModel->demTongSoPhim();
+        $totalPages = (int)ceil($totalPhims / $perPage);
+
+        // Chỉ lấy đúng danh sách phim cho trang hiện tại từ DB (Hiệu suất cao)
+        $phims = $this->trangChuModel->layDanhSachPhim($perPage, $offset);
 
         // Chuyển đổi ID ảnh Cloudinary thành URL
-        if (!empty($phims)) {
-            foreach ($phims as &$phim) {
-                // Lấy URL cho poster (ảnh dọc)
-                $phim['poster_url'] = CloudinaryHelper::getImageUrl($phim['poster_public_id']);
-                // Lấy URL cho thumbnail (ảnh ngang)
-                $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
-            }
+        foreach ($phims as &$phim) {
+            // Lấy URL cho poster (ảnh dọc)
+            $phim['poster_url'] = CloudinaryHelper::getImageUrl($phim['poster_public_id']);
+            // Lấy URL cho thumbnail (ảnh ngang)
+            $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
         }
 
         $this->data['sub_content']['phims'] = $phims;
+        $this->data['sub_content']['currentPage'] = $currentPage;
+        $this->data['sub_content']['totalPages'] = $totalPages;
+        $this->data['sub_content']['perPage'] = $perPage;
         $this->data['content'] = 'trangchu/index';
         $this->data['title'] = 'Trang chủ';
         
