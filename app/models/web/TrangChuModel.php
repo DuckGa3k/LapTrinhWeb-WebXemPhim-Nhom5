@@ -22,11 +22,18 @@ class TrangChuModel extends Model{
         return $this->query($sql, [], true)->fetchAll();
     }
 
-   // public function layTopPhimDiem($limit = 5) {
-     //   $limit = (int)$limit;
-       // $sql = "SELECT * FROM {$this->table} ORDER BY Diemimdb DESC LIMIT $limit";
-        //return $this->query($sql, [], true)->fetchAll();
-    //}
+    public function layTopPhimDiem($limit = 5) {
+        $limit = (int)$limit;
+        $sql = "SELECT * FROM {$this->table} ORDER BY IMDb DESC LIMIT $limit";
+        return $this->query($sql, [], true)->fetchAll();
+    }
+
+    public function layPhimTheoDangPhim($dangPhim, $limit = 8) {
+        $limit = (int)$limit;
+        $sql = "SELECT * FROM {$this->table} WHERE Dangphim = ? ORDER BY Maphim DESC LIMIT $limit";
+        return $this->query($sql, [$dangPhim], true)->fetchAll();
+    }
+
     public function layPhimTheoMaPhim($maphim){
         $sql = "SELECT * FROM {$this->table} WHERE Maphim = ?";
         $this->data = $this->query($sql, [$maphim], true)->fetch();

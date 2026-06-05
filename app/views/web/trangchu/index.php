@@ -33,14 +33,24 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
         <div class="col-lg-9">
             <!-- Phần Phim Đề Cử Nổi Bật -->
             <?php if (!empty($deCu)): ?>
-            <div class="recommend-section mb-5">
-                <h2 class="recommend-title"><i class="fas fa-fire text-danger me-2"></i>Phim Đề Cử</h2>
-                <div class="recommend-grid featured-grid pb-4">
+            <div class="featured-section mb-5 p-4 rounded-4" style="background: linear-gradient(135deg, rgba(255,193,7,0.05) 0%, rgba(0,0,0,0) 100%); border: 1px solid rgba(255,193,7,0.1);">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="recommend-title mb-0 fs-3"><i class="fas fa-fire text-danger me-2 anim-pulse"></i>Phim Đề Cử</h2>
+                    <div class="slider-nav d-none d-md-flex gap-2">
+                        <button class="nav-btn" onclick="scrollSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="nav-btn" onclick="scrollSlider(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="featured-slider pb-3" id="featuredSlider">
                     <?php foreach ($deCu as $pdc): ?>
                         <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $pdc['Maphim']; ?>" class="recommend-card featured-card">
                             <div class="poster-wrapper">
                                 <img src="<?php echo $pdc['poster_url']; ?>" alt="<?php echo htmlspecialchars($pdc['Tenphim']); ?>">
-                                <div class="card-badge">HOT</div>
+                                <div class="featured-badge"><i class="fas fa-bolt me-1"></i>HOT</div>
+                                <div class="card-year"><?php echo $pdc['Namsanxuat']; ?></div>
+                                <div class="featured-overlay">
+                                    <div class="play-icon"><i class="fas fa-play"></i></div>
+                                </div>
                             </div>
                             <div class="recommend-name"><?php echo htmlspecialchars($pdc['Tenphim']); ?></div>
                         </a>
@@ -50,7 +60,7 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
             <?php endif; ?>
 
             <div class="recommend-section">
-                <h2 class="recommend-title">Phim Mới Cập Nhật</h2>
+                <h2 class="recommend-title"><i class="fas fa-sync-alt text-primary me-2"></i>Phim Mới Cập Nhật</h2>
                 <div class="recommend-grid">
                     <?php if (!empty($ds)): ?>
                         <?php foreach ($ds as $phim): ?>
@@ -87,9 +97,9 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
                 <?php endif; ?>
             </div>
         </div>
-
         <!-- Cột Phải: Bảng xếp hạng -->
         <div class="col-lg-3 mt-5 mt-lg-0">
+            <!-- BXH Xem Nhiều -->
             <div class="ranking-sidebar p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px);">
                 <h3 class="recommend-title fs-4 mb-4 text-warning"><i class="fas fa-crown me-2"></i>BXH Xem Nhiều</h3>
                 <div class="ranking-list">
@@ -114,29 +124,168 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
                     <?php endif; ?>
                 </div>
             </div>
+
+            <!-- BXH Điểm Cao (IMDb) - Nằm ngay dưới -->
+            <div class="ranking-sidebar p-4 rounded-4 mt-5" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px);">
+                <h3 class="recommend-title fs-4 mb-4 text-info"><i class="fas fa-star me-2"></i>BXH Điểm Cao</h3>
+                <div class="ranking-list">
+                    <?php if(!empty($topDiem)): ?>
+                        <?php foreach($topDiem as $index => $tp): ?>
+                        <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $tp['Maphim']; ?>" class="ranking-item d-flex align-items-center mb-3 text-decoration-none group">
+                            <div class="rank-num me-3 <?php echo $index < 3 ? 'top-rank' : ''; ?>">
+                                <?php echo $index + 1; ?>
+                            </div>
+                            <div class="rank-thumb me-3">
+                                <img src="<?php echo $tp['poster_url']; ?>" alt="" style="width: 50px; height: 70px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                            <div class="rank-info overflow-hidden">
+                                <div class="text-white fw-semibold text-truncate mb-1"><?php echo htmlspecialchars($tp['Tenphim']); ?></div>
+                                <div class="text-secondary small d-flex align-items-center">
+                                    <i class="fas fa-star me-1 text-info" style="font-size: 10px;"></i>
+                                    <?php echo number_format($tp['IMDb'], 1); ?>
+                                </div>
+                            </div>
+                        </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
-        <!-- cột phải bên dưới xếp hạng mức điểm ImDB -->
-         <div class="col-lg-3 mt-5 mt-lg-0">
-            
-    </div>
-</div>
-
-
 <style>
     /* Layout & Grid */
     .recommend-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 18px;
+        justify-content: center;
     }
 
     /* Card Styles */
-    .poster-wrapper { position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 12px; }
+    .recommend-card {
+        display: block;
+        max-width: 220px;
+        width: 100%;
+    }
+    .featured-slider {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    .featured-slider::-webkit-scrollbar {
+        height: 8px;
+    }
+    .featured-slider::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.18);
+        border-radius: 999px;
+    }
+    .featured-slider::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .featured-card {
+        flex: 0 0 180px;
+        max-width: 180px;
+        scroll-snap-align: start;
+        text-decoration: none;
+    }
+    .featured-card .poster-wrapper {
+        margin-bottom: 10px;
+    }
+    .recommend-card .poster-wrapper { position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 12px; }
     .card-badge { position: absolute; top: 10px; left: 10px; background: #ffc107; color: #000; font-weight: 800; font-size: 10px; padding: 2px 8px; border-radius: 4px; z-index: 2; }
     .card-year { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px); }
     
+    .featured-badge { 
+        position: absolute; 
+        top: 8px; 
+        left: 8px; 
+        background: #ff4757; 
+        color: #fff; 
+        font-weight: 800; 
+        font-size: 12px; 
+        padding: 5px 10px; 
+        border-radius: 4px; 
+        z-index: 10; 
+        display: flex; 
+        align-items: center; 
+        gap: 5px;
+        backdrop-filter: blur(4px);
+    }
+    
+    .featured-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 5;
+        border-radius: 16px;
+    }
+    
+    .featured-card:hover .featured-overlay {
+        opacity: 1;
+    }
+    
+    .play-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255,255,255,0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ff4757;
+        font-size: 24px;
+        transition: all 0.3s ease;
+    }
+    
+    .featured-card:hover .play-icon {
+        transform: scale(1.1);
+        background: #fff;
+    }
+    
+    .featured-card .card-year {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(0,0,0,0.75);
+        color: #fff;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        backdrop-filter: blur(4px);
+        z-index: 10;
+        font-weight: 600;
+    }
+    
+    .slider-nav .nav-btn {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .slider-nav .nav-btn:hover {
+        transform: scale(1.05);
+        background: rgba(255,255,255,0.15);
+    }
+
     /* Hiệu ứng phóng to poster khi di chuột vào */
-    .recommend-card:hover img { transform: scale(1.1); }
+    .recommend-card:hover img { transform: scale(1.08); }
     .recommend-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.1); }
     
     /* Hiệu ứng đổi màu tên phim */
@@ -149,6 +298,23 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
     .rank-num { font-size: 24px; font-weight: 800; color: rgba(255,255,255,0.2); min-width: 30px; font-style: italic; }
     .rank-num.top-rank { color: #ffc107; text-shadow: 0 0 10px rgba(255, 193, 7, 0.3); }
 
+    /*hover poster*/
+    .poster-wrapper { position: relative; }
+    .overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.6);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .poster-wrapper:hover .overlay { opacity: 1; }
+    .overlay-content { color: #fff; text-align: center; }
+    .overlay-content h5 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .overlay-content .badge { font-size: 12px; }
+    
     /* Tùy chỉnh phân trang */
     .custom-pagination .page-link {
         background: rgba(255, 255, 255, 0.05);
@@ -204,4 +370,53 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+function setauto() {
+    var auto = document.getElementById("auto");
+    if (auto.checked) {
+        auto.value = "1";
+    } else {
+        auto.value = "0";
+    }
+}
+
+// Logic cho Slider Phim Đề Cử
+const slider = document.getElementById('featuredSlider');
+if (slider) {
+    let isPaused = false;
+
+    // Tự động chuyển sau mỗi 4 giây
+    let autoSlide = setInterval(() => {
+        if (!isPaused) {
+            // Kiểm tra nếu đã cuộn đến gần cuối thì quay lại đầu trang
+            if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth - 10) {
+                slider.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                scrollSlider(1);
+            }
+        }
+    }, 4000);
+
+    // Tạm dừng khi di chuột vào vùng đề cử
+    const featuredSection = document.querySelector('.featured-section');
+    if (featuredSection) {
+        featuredSection.addEventListener('mouseenter', () => {
+            isPaused = true;
+        });
+        featuredSection.addEventListener('mouseleave', () => {
+            isPaused = false;
+        });
+    }
+}
+
+// Hàm cuộn bằng nút điều hướng
+function scrollSlider(direction) {
+    const slider = document.getElementById('featuredSlider');
+    if (slider) {
+        const scrollAmount = 400; // Độ dài mỗi lần cuộn
+        slider.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+}
 </script>
