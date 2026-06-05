@@ -15,6 +15,8 @@ class Timkiemnangcao extends Controller {
         $this->data['title'] = "Tìm kiếm nâng cao";
         $this->data['custom_css'][] = "header";
         $this->data['custom_css'][] = "footer";
+        $this->data['custom_css'][] = "timkiem";
+        $this->data['custom_css'][] = "chitietphim";
         $this->data['custom_js'][] = "header";
         
         $filters = [

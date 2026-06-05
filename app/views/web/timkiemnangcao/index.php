@@ -1,29 +1,20 @@
+<?php require_once _DIR_ROOT . "/app/views/web/blocks/header.php"; ?>
+<link rel="stylesheet" href="<?= _WEB_ROOT ?>/public/css/web/timkiem.css">
 
-<style>
-    .filter-section { background: #2f2f2f; padding: 25px; border-radius: 8px; margin-bottom: 30px; }
-    .form-label { font-weight: 600; color: #ccc; }
-    .checkbox-container { max-height: 130px; overflow-y: auto; border: 1px solid #444; padding: 10px; border-radius: 4px; background: #222; }
-    .movie-card { background: #222; border: 1px solid #333; border-radius: 6px; overflow: hidden; margin-bottom: 25px; transition: 0.3s; }
-    .movie-card:hover { transform: scale(1.03); }
-    .movie-card img { width: 100%; height: 300px; object-fit: cover; }
-    .movie-title { padding: 12px; font-weight: bold; font-size: 15px; text-align: center; color: #fff; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-    .page-link { background-color: #222; border-color: #333; color: #fff; }
-    .page-item.active .page-link { background-color: #dc3545; border-color: #dc3545; }
-</style>
-
-<div class="container mt-5">
+<div class="search-page-wrapper">
+<div class="container">
     <h2 class="mb-4 text-warning">🔎 Tìm kiếm nâng cao</h2>
 
-    <form method="GET" action="" class="filter-section">
+    <form method="GET" action="" class="filter-section" shadow-ig>
         <div class="row g-3">
             <div class="col-md-4">
-                <label class="form-label">Tên phim / Tên khác</label>
-                <input type="text" name="q" class="form-control bg-dark text-white border-secondary" value="<?= htmlspecialchars($filters['ten_phim']) ?>" placeholder="Nhập tên phim...">
+                <label class="filter-label">Tên phim / Tên khác</label>
+                <input type="text" name="q" class="form-control custom-select-search" value="<?= htmlspecialchars($filters['ten_phim']) ?>" placeholder="Nhập tên phim...">
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">Dạng phim</label>
-                <select name="type" class="form-select bg-dark text-white border-secondary">
+                <label class="filter-label">Dạng phim</label>
+                <select name="type" class="form-select custom-select-search">
                     <option value="">-- Tất cả --</option>
                     <option value="0" <?= $filters['dang_phim'] === '0' ? 'selected' : '' ?>>Phim lẻ</option>
                     <option value="1" <?= $filters['dang_phim'] === '1' ? 'selected' : '' ?>>Phim bộ</option>
@@ -31,8 +22,8 @@
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">Trạng thái phát hành</label>
-                <select name="status" class="form-select bg-dark text-white border-secondary">
+                <label class="filter-label">Trạng thái phát hành</label>
+                <select name="status" class="form-select custom-select-search">
                     <option value="">-- Tất cả --</option>
                     <option value="0" <?= $filters['trang_thai'] === '0' ? 'selected' : '' ?>>Đang tiến hành</option>
                     <option value="1" <?= $filters['trang_thai'] === '1' ? 'selected' : '' ?>>Đã hoàn thành</option>
@@ -42,7 +33,7 @@
 
         <div class="row mt-3">
             <div class="col-md-4">
-                <label class="form-label">Thể loại (Chọn nhiều)</label>
+                <label class="filter-label">Thể loại (Chọn nhiều)</label>
                 <div class="checkbox-container">
                     <?php foreach ($listTheLoai as $tl): ?>
                         <div class="form-check">
@@ -54,7 +45,7 @@
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">Quốc gia (Chọn nhiều)</label>
+                <label class="filter-label">Quốc gia (Chọn nhiều)</label>
                 <div class="checkbox-container">
                     <?php foreach ($listQuocGia as $qg): ?>
                         <div class="form-check">
@@ -66,7 +57,7 @@
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">Năm sản xuất (Chọn nhiều)</label>
+                <label class="filter-label">Năm sản xuất (Chọn nhiều)</label>
                 <div class="checkbox-container">
                     <?php foreach ($listNam as $nam): ?>
                         <div class="form-check">
@@ -79,23 +70,32 @@
         </div>
 
         <div class="mt-4 text-end">
-            <button type="submit" class="btn btn-danger px-4 fw-bold">Tìm kiếm phim</button>
+            <button type="submit" class="btn btn-submit-search px-4 fw-bold">Tìm kiếm phim</button>
             <a href="?" class="btn btn-outline-secondary text-white ms-2">Xóa bộ lọc</a>
         </div>
     </form>
 
-    <h3 class="mb-4 text-white-50">Kết quả tìm kiếm (<?= $totalMovies ?> kết quả)</h3>
-    <div class="row">
+    <div class="result-info-bar">
+        <div class="result-count">Kết quả tìm kiếm: <span><?= $totalMovies ?></span> bộ phim</div>
+    </div>
+
+    <div class="recommend-grid mt-4">
         <?php if (!empty($movies)): ?>
             <?php foreach ($movies as $movie): ?>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="movie-card">
-                        <img src="<?= CloudinaryHelper::getImageUrl($movie['poster_public_id']) ?>" alt="<?= htmlspecialchars($movie['Tenphim']) ?>">
-                        <div class="movie-title" title="<?= htmlspecialchars($movie['Tenphim']) ?>">
-                            <?= htmlspecialchars($movie['Tenphim']) ?>
+                <a href="<?= _WEB_ROOT ?>/chitietphim/<?= $movie['Maphim'] ?>" class="recommend-card">
+                    <div class="poster-wrapper">
+                        <img src="<?= CloudinaryHelper::getImageUrl($movie['poster_public_id']) ?>" alt="<?= htmlspecialchars($movie['Tenphim']) ?>" loading="lazy">
+                        <div class="overlay">
+                            <div class="overlay-content">
+                                <h5><?= htmlspecialchars($movie['Tenphim']) ?></h5>
+                                <p><?= htmlspecialchars($movie['Tentheloai'] ?? '') ?></p>
+                                <span class="badge bg-secondary"><?= $movie['Namsanxuat'] ?></span>
+                            </div>
                         </div>
+                        <div class="card-year"><?= $movie['Namsanxuat'] ?></div>
                     </div>
-                </div>
+                    <div class="recommend-name"><?= htmlspecialchars($movie['Tenphim']) ?></div>
+                </a>
             <?php endforeach; ?>
         <?php else: ?>
             <div class="col-12 text-center my-5">
@@ -106,7 +106,7 @@
 
     <?php if ($totalPages > 1): ?>
         <nav class="mt-4">
-            <ul class="pagination justify-content-center">
+            <ul class="pagination justify-content-center custom-pagination">
                 <?php $queryString = $_GET; ?>
                 
                 <li class="page-item <?= $currentPage <= 1 ? 'disabled' : '' ?>">
@@ -128,4 +128,5 @@
             </ul>
         </nav>
     <?php endif; ?>
+</div>
 </div>

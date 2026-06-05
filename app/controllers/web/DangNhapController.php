@@ -31,7 +31,15 @@ class DangNhapController extends Controller
 
                 if ($checkPass) {
                     $_SESSION['user_login'] = $user;
-                    header("Location: " . _WEB_ROOT . "/trangchu");
+                    
+                    // Kiểm tra vai trò của người dùng
+                    if ($user['Vaitro'] === 'Admin') {
+                        // Nếu là Admin, chuyển hướng vào trang Dashboard của Admin
+                        header("Location: " . _WEB_ROOT . "/admin/phim");
+                    } else {
+                        // Nếu là Thành viên bình thường, về trang chủ
+                        header("Location: " . _WEB_ROOT . "/trangchu");
+                    }
                     exit;
                 } else {
                     $this->data['sub_content']['thong_bao'] = "Email hoặc mật khẩu không chính xác!";

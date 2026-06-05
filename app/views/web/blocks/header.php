@@ -128,12 +128,10 @@ $dsQuocGia =
 
         <nav class="main-nav">
 
-            <nav class="main-nav">
-
-                <a href="<?= _WEB_ROOT ?>" class="nav-item">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
+            <a href="<?= _WEB_ROOT ?>" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
 
                 
 
@@ -229,9 +227,7 @@ $dsQuocGia =
 
                 </a>
 
-
             </nav>
-
 
         </nav>
 

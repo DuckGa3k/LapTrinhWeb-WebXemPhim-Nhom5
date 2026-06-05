@@ -16,6 +16,17 @@ class TrangChuModel extends Model{
         return $result['total'] ?? 0;
     }
 
+    public function layTopPhim($limit = 5) {
+        $limit = (int)$limit;
+        $sql = "SELECT * FROM {$this->table} ORDER BY Soluotxem DESC LIMIT $limit";
+        return $this->query($sql, [], true)->fetchAll();
+    }
+
+   // public function layTopPhimDiem($limit = 5) {
+     //   $limit = (int)$limit;
+       // $sql = "SELECT * FROM {$this->table} ORDER BY Diemimdb DESC LIMIT $limit";
+        //return $this->query($sql, [], true)->fetchAll();
+    //}
     public function layPhimTheoMaPhim($maphim){
         $sql = "SELECT * FROM {$this->table} WHERE Maphim = ?";
         $this->data = $this->query($sql, [$maphim], true)->fetch();

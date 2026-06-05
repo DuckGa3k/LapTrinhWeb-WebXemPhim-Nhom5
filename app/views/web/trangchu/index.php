@@ -1,8 +1,11 @@
 <?php
 // Lấy danh sách phim từ biến $phims được controller truyền qua
 $ds = $phims ?? [];
+$deCu = $phimDeCu ?? []; // Sử dụng dữ liệu phim đề cử
+$topTuan = $topPhims ?? []; // Sử dụng dữ liệu top phim
 require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 ?>
+<?php require_once _DIR_ROOT . "/app/views/web/blocks/header.php"; ?>
 <!-- Hero Section -->
 <?php if(empty($_SESSION['user_login'])): ?>
 <div class="modal fade" id="heroModal" tabindex="-1" aria-hidden="true">
@@ -25,65 +28,126 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 <?php endif; ?>
 
 <div class="container my-5" id="kham-pha">
-    <div class="recommend-section">
-        <h2 class="recommend-title">Phim Mới Cập Nhật</h2>
-        
-        <div class="recommend-grid">
-        <?php if (!empty($ds)): ?>
-            <?php foreach ($ds as $phim): ?>
-                <!-- Thẻ card phim -->
-                <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $phim['Maphim']; ?>" class="recommend-card">
-                    <div class="poster-wrapper">
-                        <!-- Ảnh poster nằm trên - Sử dụng poster_url từ Cloudinary -->
-                        <img src="<?php echo !empty($phim['poster_url']) ? $phim['poster_url'] : ''; ?>" 
-                             alt="<?php echo htmlspecialchars($phim['Tenphim']); ?>" 
-                             loading="lazy">
-                    </div>
-                    <!-- Tên phim hiển thị dưới ảnh -->
-                    <div class="recommend-name"><?php echo htmlspecialchars($phim['Tenphim']); ?></div>
-                </a>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <div class="w-100">
-                <p class="text-white-50 italic text-center py-5">Hệ thống đang cập nhật danh sách phim mới...</p>
+    <div class="row">
+        <!-- Cột Trái: Danh sách phim chính -->
+        <div class="col-lg-9">
+            <!-- Phần Phim Đề Cử Nổi Bật -->
+            <?php if (!empty($deCu)): ?>
+            <div class="recommend-section mb-5">
+                <h2 class="recommend-title"><i class="fas fa-fire text-danger me-2"></i>Phim Đề Cử</h2>
+                <div class="recommend-grid featured-grid pb-4">
+                    <?php foreach ($deCu as $pdc): ?>
+                        <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $pdc['Maphim']; ?>" class="recommend-card featured-card">
+                            <div class="poster-wrapper">
+                                <img src="<?php echo $pdc['poster_url']; ?>" alt="<?php echo htmlspecialchars($pdc['Tenphim']); ?>">
+                                <div class="card-badge">HOT</div>
+                            </div>
+                            <div class="recommend-name"><?php echo htmlspecialchars($pdc['Tenphim']); ?></div>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
             </div>
-        <?php endif; ?>
-        </div> <!-- recommend-grid -->
+            <?php endif; ?>
 
-        <!-- Phân trang -->
-        <?php if ($totalPages > 1): ?>
-        <nav aria-label="Page navigation" class="mt-5">
-            <ul class="pagination justify-content-center custom-pagination">
-                <li class="page-item <?php echo ($currentPage <= 1) ? 'disabled' : ''; ?>">
-                    <a class="page-link" href="?page=<?php echo $currentPage - 1; ?>#kham-pha" aria-label="Previous">
-                        <i class="fas fa-chevron-left"></i>
-                    </a>
-                </li>
+            <div class="recommend-section">
+                <h2 class="recommend-title">Phim Mới Cập Nhật</h2>
+                <div class="recommend-grid">
+                    <?php if (!empty($ds)): ?>
+                        <?php foreach ($ds as $phim): ?>
+                            <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $phim['Maphim']; ?>" class="recommend-card">
+                                <div class="poster-wrapper">
+                                    <img src="<?php echo $phim['poster_url']; ?>" alt="<?php echo htmlspecialchars($phim['Tenphim']); ?>" loading="lazy">
+                                    <div class="card-year"><?php echo $phim['Namsanxuat']; ?></div>
+                                </div>
+                                <div class="recommend-name"><?php echo htmlspecialchars($phim['Tenphim']); ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="w-100"><p class="text-white-50 text-center py-5 italic">Đang cập nhật...</p></div>
+                    <?php endif; ?>
+                </div>
 
-                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                    <li class="page-item <?php echo ($i == $currentPage) ? 'active' : ''; ?>">
-                        <a class="page-link" href="?page=<?php echo $i; ?>#kham-pha"><?php echo $i; ?></a>
-                    </li>
-                <?php endfor; ?>
+                <!-- Phân trang -->
+                <?php if ($totalPages > 1): ?>
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center custom-pagination">
+                        <li class="page-item <?php echo ($currentPage <= 1) ? 'disabled' : ''; ?>">
+                            <a class="page-link" href="?page=<?php echo $currentPage - 1; ?>#kham-pha"><i class="fas fa-chevron-left"></i></a>
+                        </li>
+                        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                            <li class="page-item <?php echo ($i == $currentPage) ? 'active' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $i; ?>#kham-pha"><?php echo $i; ?></a>
+                            </li>
+                        <?php endfor; ?>
+                        <li class="page-item <?php echo ($currentPage >= $totalPages) ? 'disabled' : ''; ?>">
+                            <a class="page-link" href="?page=<?php echo $currentPage + 1; ?>#kham-pha"><i class="fas fa-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+                <?php endif; ?>
+            </div>
+        </div>
 
-                <li class="page-item <?php echo ($currentPage >= $totalPages) ? 'disabled' : ''; ?>">
-                    <a class="page-link" href="?page=<?php echo $currentPage + 1; ?>#kham-pha" aria-label="Next">
-                        <i class="fas fa-chevron-right"></i>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-        <?php endif; ?>
+        <!-- Cột Phải: Bảng xếp hạng -->
+        <div class="col-lg-3 mt-5 mt-lg-0">
+            <div class="ranking-sidebar p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px);">
+                <h3 class="recommend-title fs-4 mb-4 text-warning"><i class="fas fa-crown me-2"></i>BXH Xem Nhiều</h3>
+                <div class="ranking-list">
+                    <?php if(!empty($topTuan)): ?>
+                        <?php foreach($topTuan as $index => $tp): ?>
+                        <a href="<?php echo _WEB_ROOT;?>/chitietphim/<?php echo $tp['Maphim']; ?>" class="ranking-item d-flex align-items-center mb-3 text-decoration-none group">
+                            <div class="rank-num me-3 <?php echo $index < 3 ? 'top-rank' : ''; ?>">
+                                <?php echo $index + 1; ?>
+                            </div>
+                            <div class="rank-thumb me-3">
+                                <img src="<?php echo $tp['poster_url']; ?>" alt="" style="width: 50px; height: 70px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                            <div class="rank-info overflow-hidden">
+                                <div class="text-white fw-semibold text-truncate mb-1" style="font-size: 14px;"><?php echo htmlspecialchars($tp['Tenphim']); ?></div>
+                                <div class="text-secondary small d-flex align-items-center">
+                                    <i class="fas fa-eye me-1 text-warning" style="font-size: 10px;"></i>
+                                    <?php echo number_format($tp['Soluotxem']); ?>
+                                </div>
+                            </div>
+                        </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <!-- cột phải bên dưới xếp hạng mức điểm ImDB -->
+         <div class="col-lg-3 mt-5 mt-lg-0">
+            
     </div>
-</div> <!-- container -->
+</div>
 
 
 <style>
+    /* Layout & Grid */
+    .recommend-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 24px;
+    }
+
+    /* Card Styles */
+    .poster-wrapper { position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 12px; }
+    .card-badge { position: absolute; top: 10px; left: 10px; background: #ffc107; color: #000; font-weight: 800; font-size: 10px; padding: 2px 8px; border-radius: 4px; z-index: 2; }
+    .card-year { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px); }
+    
     /* Hiệu ứng phóng to poster khi di chuột vào */
-    .recommend-card:hover img { transform: scale(1.05); transition: transform 0.3s ease; }
-    .recommend-card img { border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease; }
+    .recommend-card:hover img { transform: scale(1.1); }
+    .recommend-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.1); }
+    
     /* Hiệu ứng đổi màu tên phim */
-    .recommend-card:hover .recommend-name { color: #f4d06f; transition: color 0.3s; }
+    .recommend-name { font-size: 15px; font-weight: 600; color: #e5e7eb; transition: color 0.3s; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .recommend-card:hover .recommend-name { color: #ffc107; }
+
+    /* Ranking Styles */
+    .ranking-item { transition: all 0.3s ease; }
+    .ranking-item:hover { transform: translateX(8px); }
+    .rank-num { font-size: 24px; font-weight: 800; color: rgba(255,255,255,0.2); min-width: 30px; font-style: italic; }
+    .rank-num.top-rank { color: #ffc107; text-shadow: 0 0 10px rgba(255, 193, 7, 0.3); }
 
     /* Tùy chỉnh phân trang */
     .custom-pagination .page-link {
@@ -115,6 +179,19 @@ var perPage = <?php echo $perPage; ?>;
 
 // Tự động hiển thị Hero Modal khi vào trang (chỉ dành cho khách)
 document.addEventListener('DOMContentLoaded', function() {
+    //Nếu vừa đăng xuất
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('logged_out') === 'true') {
+        //Xóa trạng thái đã đóng modal trong sessionStorage để lần sau vào lại sẽ hiển thị modal
+        sessionStorage.removeItem('heroModalDismissed');
+    }
+    //Hiển thị modal khi reset trang và chưa từng nhấn "Khám phá" trong phiên làm việc này
+    var heroModalEl = document.getElementById('heroModal');
+    const urlParams2 = new URLSearchParams(window.location.search);
+    if (urlParams2.get('page') === null) {
+            sessionStorage.removeItem('heroModalDismissed');
+        }
+
     var heroModalEl = document.getElementById('heroModal');
     // Chỉ hiển thị nếu chưa nhấn "Khám phá" trong phiên làm việc này
     if (heroModalEl && !sessionStorage.getItem('heroModalDismissed')) {

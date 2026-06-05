@@ -9,7 +9,7 @@ class TrangChu extends Controller
     {
         $this->trangChuModel = $this->model("web", "TrangChuModel");
     }
-
+   
     public function index()
     {
         // Cấu hình phân trang
@@ -32,10 +32,31 @@ class TrangChu extends Controller
             $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
         }
 
+        // Lấy phim đề cử (ví dụ lấy 4 phim đầu tiên)
+        $phimDeCu = $this->trangChuModel->layDanhSachPhim(4, 0);
+        foreach ($phimDeCu as &$pdc) {
+            $pdc['poster_url'] = CloudinaryHelper::getImageUrl($pdc['poster_public_id']);
+        }
+
+        // Lấy Top phim tuần và xử lý ảnh
+        $topPhims = $this->trangChuModel->layTopPhim(5);
+        foreach ($topPhims as &$tp) {
+            $tp['poster_url'] = CloudinaryHelper::getImageUrl($tp['poster_public_id']);
+        }
+        //lấy top phim về điểm IMDB
+      //  $topPhimsDiem = $this->trangChuModel->layTopPhimDiem(5);
+        //foreach ($topPhimsDiem as &$tpd) {
+          //  $tpd['poster_url'] = CloudinaryHelper::getImageUrl($tpd['poster_public_id']);
+        //}
+        $this->data['sub_content']['phimDeCu'] = $phimDeCu;
         $this->data['sub_content']['phims'] = $phims;
         $this->data['sub_content']['currentPage'] = $currentPage;
         $this->data['sub_content']['totalPages'] = $totalPages;
         $this->data['sub_content']['perPage'] = $perPage;
+        $this->data['sub_content']['topPhims'] = $topPhims;
+        //$this->data['sub_content']['topPhimsDiem'] = $topPhimsDiem;
+        $this->data['sub_content']['totalPhims'] = $totalPhims;
+
         $this->data['content'] = 'trangchu/index';
         $this->data['title'] = 'Trang chủ';
         

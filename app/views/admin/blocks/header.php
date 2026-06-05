@@ -11,7 +11,7 @@
                     <i class="fas fa-user-circle me-2"></i><span class="d-none d-md-inline">Xin chào, Admin</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-                    <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
+                    <li><a class="dropdown-item text-danger" href="<?php echo _WEB_ROOT; ?>/dangxuat"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
                 </ul>
             </div>
         </div>
