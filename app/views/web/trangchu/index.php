@@ -5,15 +5,19 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 ?>
 <!-- Hero Section -->
 <?php if(empty($_SESSION['user_login'])): ?>
-<div class="container-fluid px-0 mb-5">
-    <div class="position-relative vh-100 d-flex align-items-center" 
-         style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
-        <div class="container text-white">
-            <h1 class="display-3 fw-bold mb-3">MovieHub</h1>
-            <p class="fs-4 mb-4" style="max-width: 600px;">Trải nghiệm hàng ngàn bộ phim bom tấn, phim bộ đặc sắc và anime hấp dẫn với chất lượng cao nhất ngay tại nhà.</p>
-            <div class="d-flex gap-3">
-                <a href="<?php echo _WEB_ROOT; ?>/dangky" class="btn btn-primary btn-lg rounded-pill px-4">Tham gia ngay</a>
-                <a href="#kham-pha" class="btn btn-outline-light btn-lg rounded-pill px-4">Khám phá</a>
+<div class="modal fade" id="heroModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content border-0" 
+             style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
+            <div class="modal-body d-flex align-items-center justify-content-center text-center">
+                <div class="container text-white">
+                    <h1 class="display-2 fw-bold mb-3">MovieHub</h1>
+                    <p class="fs-4 mb-5 mx-auto" style="max-width: 700px;">Trải nghiệm hàng ngàn bộ phim bom tấn, phim bộ đặc sắc và anime hấp dẫn với chất lượng cao nhất ngay tại nhà.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="<?php echo _WEB_ROOT; ?>/dangky" class="btn btn-primary btn-lg rounded-pill px-5">Tham gia ngay</a>
+                        <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-5" data-bs-dismiss="modal">Khám phá</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -108,4 +112,19 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 var currentPage = <?php echo $currentPage; ?>;
 var totalPages = <?php echo $totalPages; ?>;
 var perPage = <?php echo $perPage; ?>;
+
+// Tự động hiển thị Hero Modal khi vào trang (chỉ dành cho khách)
+document.addEventListener('DOMContentLoaded', function() {
+    var heroModalEl = document.getElementById('heroModal');
+    // Chỉ hiển thị nếu chưa nhấn "Khám phá" trong phiên làm việc này
+    if (heroModalEl && !sessionStorage.getItem('heroModalDismissed')) {
+        var heroModal = new bootstrap.Modal(heroModalEl);
+        heroModal.show();
+
+        // Lưu trạng thái vào sessionStorage khi modal bị đóng (nhấn Khám phá)
+        heroModalEl.addEventListener('hidden.bs.modal', function () {
+            sessionStorage.setItem('heroModalDismissed', 'true');
+        });
+    }
+});
 </script>
