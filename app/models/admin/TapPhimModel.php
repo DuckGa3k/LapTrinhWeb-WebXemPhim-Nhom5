@@ -124,4 +124,9 @@
             $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], true)->fetch();
             return $this->data['video_public_id'];
         }
+        public function xoaTapPhim($ma_tap_phim){
+            $sql = "DELETE FROM {$this->table} WHERE Matapphim = :ma_tap_phim";
+            $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], false);
+            return $this->data;
+        }
     }

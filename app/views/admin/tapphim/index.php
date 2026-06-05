@@ -197,7 +197,7 @@
                                                      data-video-tap-phim="<?php echo $tap_phim['VideoLink']?>" 
                                                      data-che-do-hien-thi="<?php echo $tap_phim['Chedohienthi']?>"
                                                      class="btn btn-xs btn-sm btn-outline-primary btn-edit" title="Sửa"><i class="fas fa-edit"></i></button>
-                                                     <button class="btn btn-xs btn-sm btn-outline-danger btn-delete" title="Xóa"><i class="fas fa-trash"></i></button>
+                                                     <button data-ma-tap-phim="<?php echo $tap_phim['Matapphim'] ?>" class="btn btn-xs btn-sm btn-outline-danger btn-delete" title="Xóa"><i class="fas fa-trash"></i></button>
                                                  </div>
                                              </td>
                                          </tr>

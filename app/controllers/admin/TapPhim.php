@@ -3,14 +3,16 @@
     class TapPhim extends Controller{
         private $PhimModel;
         private $TapPhimModel;
-        private $ChiTietTheLoaiModel;
+        private $BaoLoiModel;
+        private $LichSuXemModel;
         private $data = [];
         private $admin_id = null;
         public function __construct()
         {
             $this->PhimModel = $this->model("admin","PhimModel");
             $this->TapPhimModel = $this->model("admin","TapPhimModel");
-            $this->ChiTietTheLoaiModel = $this->model("admin","ChiTietTheLoaiModel");
+            $this->BaoLoiModel = $this->model("admin","BaoLoiModel");
+            $this->LichSuXemModel = $this->model("admin","LichSuXemModel");
             $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function chitiettap($ma_phim){
@@ -251,6 +253,31 @@
                     $response['status'] = true;
                     $response['message'] = "Cập nhật tập phim thành công!";
                 }
+            }
+            echo json_encode($response);
+        }
+        public function xoatapphim($ma_tap_phim){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
+            $response['status'] = false;
+            if($this->TapPhimModel->layTapPhimTheoMa($ma_tap_phim)){
+                // xóa báo lỗi
+                $this->BaoLoiModel->xoaBaoLoiTheoMaTapPhim($ma_tap_phim);
+                // xóa lịch sử xen
+                $this->LichSuXemModel->xoaLichSuXemTheoMaTapPhim($ma_tap_phim);
+                $video_public_id = $this->TapPhimModel->layVideoPublicID($ma_tap_phim);
+                // xóa tài nguyên trên cloudinary 
+                if(!empty($video_public_id)){
+                    CloudinaryHelper::deleteResource($video_public_id, "video"); //xóa tài nguyên (nếu có) theo public_id
+                }
+                // xóa tập phim
+                $this->TapPhimModel->xoaTapPhim($ma_tap_phim);
+                $response['status'] = true;
+                $response['message'] = "Đã xóa tập phim thành công!";
+            }else{
+                $response['message'] = "Không tìm thấy tập phim có mã " . $ma_tap_phim;
             }
             echo json_encode($response);
         }
