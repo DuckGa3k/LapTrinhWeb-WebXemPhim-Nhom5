@@ -88,7 +88,6 @@
                         <div class="overlay">
                             <div class="overlay-content">
                                 <h5><?= htmlspecialchars($movie['Tenphim']) ?></h5>
-                                <p><?= htmlspecialchars($movie['Tentheloai'] ?? '') ?></p>
                                 <span class="badge bg-secondary"><?= $movie['Namsanxuat'] ?></span>
                             </div>
                         </div>
