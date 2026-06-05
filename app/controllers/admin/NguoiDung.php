@@ -2,11 +2,17 @@
     class NguoiDung extends Controller{
         private $NguoiDungModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->NguoiDungModel = $this->model("admin","NguoiDungModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "nguoidung/index";
             $this->data['title'] = "Quản lý người dùng";
             $this->data['custom_css'][] = "nguoidung";

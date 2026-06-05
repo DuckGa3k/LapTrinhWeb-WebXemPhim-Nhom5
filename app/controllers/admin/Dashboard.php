@@ -3,12 +3,18 @@
         private $DashboardModel;
         private $PhimModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->DashboardModel = $this->model("admin","DashboardModel");
             $this->PhimModel = $this->model("admin","PhimModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "dashboard/index";
             $this->data['title'] = "Dashboard";
             $this->data['custom_js'][] = "dashboard";
@@ -20,6 +26,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function layTop5PhimTheoLuotXem($thoi_gian = "month"){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $labelsTenPhim = []; // Mảng chứa tên các phim
             $dataLuotXem = [];  // Mảng chứa số lượt xem tương ứng
             $top_5_phim_theo_luot_xem = $this->DashboardModel->layTop5PhimXemNhieuNhatTheoThang();
@@ -36,6 +46,10 @@
             echo json_encode($response);
         }
         public function layXuHuongLuotXem($thoi_gian = "month"){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $labelsThoiGian = []; //có thể là ngày trong tháng, tháng trong năm hoặc các năm
             $dataLuotXem = [];
             
@@ -70,6 +84,10 @@
             echo json_encode($response);
         }
         public function layTop5PhimTheoBaoLoiChuaXuLy(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $labelsTenPhim = [];
             $dataBaoLoi = [];
             $top_5_phim_theo_bao_loi = $this->DashboardModel->layTop5PhimNhieuBaoLoiChuaXuLy();

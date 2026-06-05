@@ -2,11 +2,17 @@
     class BinhLuan extends Controller{
         private $BinhLuanModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->BinhLuanModel = $this->model("admin","BinhLuanModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "binhluan/index";
             $this->data['title'] = "Quản lý bình luận";
             $this->data['custom_css'][0] = 'pagination';

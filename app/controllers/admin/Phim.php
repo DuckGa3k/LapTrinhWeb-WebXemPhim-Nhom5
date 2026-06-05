@@ -6,6 +6,7 @@
         private $TheLoaiModel;
         private $TapPhimModel;
         private $ChiTietTheLoaiModel;
+        private $admin_id = null;
         private $data = [];
         public function __construct()
         {
@@ -14,9 +15,14 @@
             $this->TheLoaiModel = $this->model("admin","TheLoaiModel");
             $this->TapPhimModel = $this->model("admin","TapPhimModel");
             $this->ChiTietTheLoaiModel = $this->model("admin","ChiTietTheLoaiModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
             // echo '<pre>'; print_r($this->ChiTietTheLoaiModel); echo '</pre>';
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "phim/index";
             $this->data['title'] = "Quản lý phim";
             $this->data['custom_css'][] = "phim";
@@ -108,6 +114,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function themphim(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "phim/them";
             $this->data['title'] = "Thêm phim";
             $this->data['custom_css'][] = "themphim";
@@ -118,6 +128,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function postThemPhim(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['status'] = false;
             $response['postData'] = $_POST;
             $response['postFiles'] = $_FILES;
@@ -386,6 +400,10 @@
             return ["errors"=>$errors, "valid_data"=>$valid_data];
         }
         public function suaphim($ma_phim){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "phim/sua";
             $this->data['title'] = "Sửa phim";
             $this->data['custom_css'][] = "suaphim";
@@ -398,6 +416,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function postSuaPhim(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['status'] = false;
             $response['postData'] = $_POST;
             $response['postFiles'] = $_FILES;
@@ -467,6 +489,10 @@
         public function kiemTraTaiNguyenPhim($ma_phim){
             // kiểm tra phim có tồn tại
             // lấy public id 
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['true'] = false;
             $public_id_phim = $this->PhimModel->layPublicIDCacTaiNguyenTheoPhim($ma_phim);
             if($public_id_phim === false){

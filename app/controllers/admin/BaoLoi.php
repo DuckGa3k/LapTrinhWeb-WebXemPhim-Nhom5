@@ -2,11 +2,17 @@
     class BaoLoi extends Controller{
         private $BaoLoiModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->BaoLoiModel = $this->model("admin","BaoLoiModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "baoloi/index";
             $this->data['title'] = "Quản lý báo lỗi";
             $this->data['custom_css'][0] = 'pagination';
@@ -56,6 +62,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function capnhattrangthai($ma_bao_loi){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['status'] = false;
             if(filter_var($ma_bao_loi, FILTER_VALIDATE_INT) == false){
                 $response['message'] = "Mã báo lỗi không hợp lệ";

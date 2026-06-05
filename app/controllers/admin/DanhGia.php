@@ -2,11 +2,17 @@
     class DanhGia extends Controller{
         private $DanhGiaModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->DanhGiaModel = $this->model("admin","DanhGiaModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "danhgia/index";
             $this->data['title'] = "Danh sách đánh giá";
             $this->data['custom_css'][0] = 'pagination';

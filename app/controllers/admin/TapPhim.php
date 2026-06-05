@@ -5,13 +5,19 @@
         private $TapPhimModel;
         private $ChiTietTheLoaiModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->PhimModel = $this->model("admin","PhimModel");
             $this->TapPhimModel = $this->model("admin","TapPhimModel");
             $this->ChiTietTheLoaiModel = $this->model("admin","ChiTietTheLoaiModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function chitiettap($ma_phim){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "tapphim/index";
             $this->data['title'] = "Quản lý tập phim";
             // $this->data['custom_css'][] = 'pagination';
@@ -72,6 +78,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function themtapphim(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['status'] = false;
             $response['postData'] = $_POST;
             $response['postFile'] = $_FILES;
@@ -210,6 +220,10 @@
             return ["errors"=>$errors, "valid_data"=>$valid_data];
         }
         public function suatapphim(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             $response['status'] = false;
             $response['postData'] = $_POST;
             $response['postFile'] = $_FILES;

@@ -3,12 +3,18 @@
         private $TheLoaiModel;
         private $ChiTietTheLoaiModel;
         private $data = [];
+        private $admin_id = null;
         public function __construct()
         {
             $this->TheLoaiModel = $this->model("admin","TheLoaiModel");
             $this->ChiTietTheLoaiModel = $this->model("admin","ChiTietTheLoaiModel");
+            $this->admin_id = $_SESSION['admin_id']??null;
         }
         public function index(){
+            if(is_null($this->admin_id)){
+                header("Location: " . _WEB_ROOT . "/dangnhap");
+                exit;
+            }
             $this->data['content'] = "theloai/index";
             $this->data['title'] = "Quản lý thể loại";
             $this->data['custom_css'][0] = 'pagination';
@@ -42,6 +48,10 @@
             $this->render("layouts/admin_layout", $this->data);
         }
         public function themtheloai(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             header('Content-Type: application/json');
             $json = file_get_contents('php://input');
             // Chuyển đổi JSON thành mảng PHP
@@ -74,6 +84,10 @@
             echo json_encode($response);
         }
         public function suatheloai(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             header('Content-Type: application/json');
             $json = file_get_contents('php://input');
             $data = json_decode($json, true);
@@ -106,6 +120,10 @@
             echo json_encode($response);
         }
         public function xoatheloai(){
+            if(is_null($this->admin_id)){
+                echo json_encode(["message"=>"Bạn cần đăng nhập để thực hiện chức năng"]);
+                exit;
+            }
             header('Content-Type: application/json');
             $json = file_get_contents('php://input');
             $data = json_decode($json, true);
