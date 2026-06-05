@@ -3,13 +3,23 @@
         echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>";
         exit;
     }
+    if (!isset($ma_phim)) {
+        echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>";
+        exit;
+    }
     if ($thong_tin_phim === false) {
         echo "<p class='mt-2 fs-3 fw-bold text-center'>Không tìm thấy phim</p>";
         exit;
     }
     ?>
-
+ <?php
+    // Xác định giá trị của cột STT và gán các giá trị cho việc phân trang
+    $trang_hien_tai = $pagination_info['trang_hien_tai'] ?? 1;;
+    $so_ban_ghi_moi_trang = $pagination_info['so_ban_ghi_moi_trang'] ?? 5;
+    $so_trang = $pagination_info['so_trang'] ?? 1;
+    ?>
  <div class="container-fluid py-4">
+     <!-- Thông tin phim -->
      <div class="card mb-4 border-0 shadow-sm bg-dark text-white">
          <div class="card-body d-flex align-items-center">
              <img src="<?php echo $thong_tin_phim['Poster']; ?>"
@@ -23,7 +33,7 @@
              <a href="<?php echo _WEB_ROOT . "/admin/phim/index" ?>" class="btn btn-outline-light btn-sm ms-auto"><i class="fas fa-arrow-left me-1"></i> Quay lại DS Phim</a>
          </div>
      </div>
-
+     <!-- Khu vực form thêm tập phim mới -->
      <div class="row g-4">
          <div class="col-lg-4">
              <div class="card shadow-sm border-0">
@@ -60,18 +70,72 @@
                  </div>
              </div>
          </div>
-
+         <!-- Khu vực danh sách các tập phim -->
          <div class="col-lg-8">
+             <!-- Bộ lọc tập phim -->
+             <div class="card shadow-sm border-0 mt-3 mb-4">
+                 <div class="card-body p-4">
+                     <form id="filter-form" action="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim; ?>" method="GET" class="mx-auto">
+                         <!-- Thanh tìm kiếm chính -->
+                         <div class="row mb-4">
+                             <div class="col-md-10">
+                                 <div class="input-group">
+                                     <span class="input-group-text bg-white border-end-0">
+                                         <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                                     </span>
+                                     <input type="text" class="form-control border-start-0 ps-0" name="so-tap"
+                                         placeholder="Nhập số tập cần tìm.." id="searchContent">
+                                 </div>
+                             </div>
+                             <div class="col-md-2">
+                                 <button type="submit" class="btn btn-primary w-100">
+                                     <i class="fa-solid fa-filter me-1"></i> <span class="d-md-none d-lg-inline">Lọc</span>
+                                 </button>
+                             </div>
+                         </div>
+                         <div class="row g-3 mb-4">
+                             <div class="col-lg-4">
+                                 <label class="form-label fw-bold small">Mã tập phim</label>
+                                 <input type="text" class="form-control" name="ma-tap-phim"
+                                     placeholder="Nhập mã tập phim...">
+                             </div>
+                             <div class="col-lg-4">
+                                 <label class="form-label fw-bold small">Tên tập phim</label>
+                                 <input type="text" class="form-control" name="ten-tap-phim"
+                                     placeholder="Nhập tên tập phim...">
+                             </div>
+                             <div class="col-lg-4">
+                                 <label class="form-label fw-bold small">Chế độ hiển thị</label>
+                                 <select class="form-select" name="che-do-hien-thi" id="filterHienThi">
+                                     <option value="" selected>-- Tất cả chế độ hiển thị --</option>
+                                     <option value="0">Ẩn</option>
+                                     <option value="1">Hiển thị</option>
+                                 </select>
+                             </div>
+                         </div>
+                         <!-- Nút Reset -->
+                         <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                             <div id="resultCount" class="mx-auto text-success">
+                                 <?php
+                                    $so_tap_phim = $so_tap_phim ?? 0;
+                                    if (isset($is_filterd)) {
+                                        if ($is_filterd) {
+                                            echo "<strong>Đã tìm thấy " . $so_tap_phim . " tập phim phù hợp với điều kiện lọc!</strong>";
+                                        }
+                                    }
+                                    ?>
+                             </div>
+                             <button type="reset" class="btn btn-outline-secondary btn-sm" id="btnReset">
+                                 <i class="fa-solid fa-rotate-left me-1"></i> Hủy bộ lọc
+                             </button>
+                         </div>
+                     </form>
+                 </div>
+             </div>
+             <!-- Danh sách tập phim -->
              <div class="card shadow-sm border-0">
                  <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                      <span class="fw-bold text-secondary">Danh sách các tập phim</span>
-                     <div class="d-flex gap-2">
-                         <select class="form-select form-select-sm" style="width: 150px;">
-                             <option value="">-- Tất cả trạng thái --</option>
-                             <option value="1">Đang hiện</option>
-                             <option value="0">Đang ẩn</option>
-                         </select>
-                     </div>
                  </div>
                  <div class="card-body p-0">
                      <div class="table-responsive">
@@ -108,8 +172,8 @@
                                              </td>
                                              <td>
                                                  <div class="d-flex justify-content-center gap-1">
-                                                     <button class="btn btn-xs btn-sm btn-outline-info btn-preview" onclick="hienThiXemTruocTapPhim(this)" 
-                                                     data-video-link="<?php echo $tap_phim['VideoLink']; ?>" title="Xem thử"><i class="fas fa-play"></i></button>
+                                                     <button class="btn btn-xs btn-sm btn-outline-info btn-preview" onclick="hienThiXemTruocTapPhim(this)"
+                                                         data-video-link="<?php echo $tap_phim['VideoLink']; ?>" title="Xem thử"><i class="fas fa-play"></i></button>
                                                      <button class="btn btn-xs btn-sm btn-outline-primary btn-edit" title="Sửa"><i class="fas fa-edit"></i></button>
                                                      <button class="btn btn-xs btn-sm btn-outline-danger btn-delete" title="Xóa"><i class="fas fa-trash"></i></button>
                                                  </div>
@@ -125,10 +189,44 @@
                      </div>
                  </div>
              </div>
+             <!-- Phân trang -->
+             <?php
+                //Dùng để giữ lại thông tin về điều kiện tìm kiếm khi chuyển trang
+                $params = $_GET;
+                unset($params['page']);
+                $query_string = http_build_query($params);
+                $search_string = !empty($query_string) ? ("&" . $query_string) : ""; //nếu ko tìm kiếm gì thì ko nối thêm gì vào URL 
+                ?>
+             <div id="my-pagination" class="d-flex flex-wrap justify-content-center gap-3 mt-3">
+                 <a href="<?php echo (_WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim . "?page=1" . $search_string); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-left fs-3"></i></a>
+                 <!-- chặn tương tác khi ở trang đầu -->
+                 <?php if ($trang_hien_tai <= 1) { ?>
+                     <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
+          rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
+                 <?php } else { ?>
+                     <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim . "?page=" . ($trang_hien_tai - 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
+                 <?php } ?>
+                 <?php for ($i = 1; $i <= $so_trang; $i++) { ?>
+                     <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim . "?page=" . $i . $search_string; ?>" class="pagination-item d-none p-1 px-3 
+          border border-secondary rounded fs-4 text-dark text-decoration-none"><?php echo $i; ?></a>
+                 <?php } ?>
+                 <!-- chặn tương tác khi ở trang cuối -->
+                 <?php if ($trang_hien_tai >= $so_trang) { ?>
+                     <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
+          rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
+                 <?php } else { ?>
+                     <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim . "?page=" . ($trang_hien_tai + 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
+                 <?php } ?>
+                 <a href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $ma_phim . "?page=" . $so_trang . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
+             </div>
          </div>
      </div>
  </div>
-  <!-- Modal giới thiệu phim -->
+ <!-- Modal giới thiệu phim -->
  <div class="modal fade" id="preview-tap-modal" tabindex="-1">
      <div class="modal-dialog modal-lg">
          <div class="modal-content">

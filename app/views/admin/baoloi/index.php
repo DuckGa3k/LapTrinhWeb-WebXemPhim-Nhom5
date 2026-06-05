@@ -151,11 +151,9 @@
           <?php echo $trangthai_text; ?></span>
         </td> 
         <td scope="row" class="text-center">
-          <button class="btn btn-outline-danger btn-check-phim" 
-          data-ma-tap-phim="<?php echo htmlspecialchars($baoloi['Matapphim']); ?>" 
-          data-ma-phim="<?php echo htmlspecialchars($baoloi['Maphim']); ?>">
+          <a class="btn btn-outline-danger btn-check-phim" href="<?php echo _WEB_ROOT . "/admin/quan-ly-tap-phim/" . $baoloi['Maphim'] . "?ma-tap-phim=" . $baoloi['Matapphim']; ?>">
           <i class="fa-solid fa-magnifying-glass"></i> Kiểm tra
-        </button>
+        </a>
         </td>
       </tr>
     </tbody>
