@@ -17,7 +17,7 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
                     <h1 class="display-2 fw-bold mb-3">MovieHub</h1>
                     <p class="fs-4 mb-5 mx-auto" style="max-width: 700px;">Trải nghiệm hàng ngàn bộ phim bom tấn, phim bộ đặc sắc và anime hấp dẫn với chất lượng cao nhất ngay tại nhà.</p>
                     <div class="d-flex gap-3 justify-content-center">
-                        <a href="<?php echo _WEB_ROOT; ?>/dangky" class="btn btn-primary btn-lg rounded-pill px-5">Tham gia ngay</a>
+                        <a href="<?php echo _WEB_ROOT; ?>/dangnhap" class="btn btn-primary btn-lg rounded-pill px-5">Tham gia ngay</a>
                         <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-5" data-bs-dismiss="modal">Khám phá</button>
                     </div>
                 </div>
@@ -172,7 +172,7 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
         gap: 16px;
         overflow-x: auto;
         padding-bottom: 4px;
-        scroll-snap-type: x proximity;
+        scroll-snap-type: none; /* Tắt snap để trôi mượt mà không bị giật */
         -webkit-overflow-scrolling: touch;
     }
     .featured-slider::-webkit-scrollbar {
@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
         //Xóa trạng thái đã đóng modal trong sessionStorage để lần sau vào lại sẽ hiển thị modal
         sessionStorage.removeItem('heroModalDismissed');
     }
-    //Hiển thị modal khi reset trang và chưa từng nhấn "Khám phá" trong phiên làm việc này
+    //Hiển thị modal khi reset trang 
     var heroModalEl = document.getElementById('heroModal');
     const urlParams2 = new URLSearchParams(window.location.search);
     if (urlParams2.get('page') === null) {
@@ -382,28 +382,40 @@ function setauto() {
 // Logic cho Slider Phim Đề Cử
 const slider = document.getElementById('featuredSlider');
 if (slider) {
-    let isPaused = false;
+    // 1. Tạo vòng lặp vô tận bằng cách nhân đôi các card phim bên trong HTML
+    const originalContent = slider.innerHTML;
+    slider.innerHTML = originalContent + originalContent;
 
-    // Tự động chuyển sau mỗi 4 giây
-    let autoSlide = setInterval(() => {
+    let isPaused = false;
+    let scrollSpeed = 0.8; // Tốc độ trôi (pixel mỗi frame), có thể chỉnh tùy ý
+    
+    // 2. Sử dụng requestAnimationFrame để tạo hiệu ứng trôi cực kỳ mượt mà
+    function autoPlay() {
         if (!isPaused) {
-            // Kiểm tra nếu đã cuộn đến gần cuối thì quay lại đầu trang
-            if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth - 10) {
-                slider.scrollTo({ left: 0, behavior: 'smooth' });
-            } else {
-                scrollSlider(1);
+            slider.scrollLeft += scrollSpeed;
+            
+            // Nếu đã trôi hết một nửa (tương đương hết danh sách gốc), nhảy về 0 ngay lập tức
+            // Vì danh sách đã được nhân đôi nên người dùng không thấy sự khác biệt
+            if (slider.scrollLeft >= slider.scrollWidth / 2) {
+                slider.scrollLeft = 0;
             }
         }
-    }, 4000);
+        requestAnimationFrame(autoPlay);
+    }
+    
+    // Bắt đầu chạy ngay khi tải trang
+    requestAnimationFrame(autoPlay);
 
     // Tạm dừng khi di chuột vào vùng đề cử
     const featuredSection = document.querySelector('.featured-section');
     if (featuredSection) {
         featuredSection.addEventListener('mouseenter', () => {
             isPaused = true;
+            slider.style.scrollBehavior = 'smooth'; // Cho phép cuộn mượt khi dùng nút
         });
         featuredSection.addEventListener('mouseleave', () => {
             isPaused = false;
+            slider.style.scrollBehavior = 'auto'; // Tắt mượt để autoPlay không bị khựng
         });
     }
 }
@@ -412,7 +424,7 @@ if (slider) {
 function scrollSlider(direction) {
     const slider = document.getElementById('featuredSlider');
     if (slider) {
-        const scrollAmount = 400; // Độ dài mỗi lần cuộn
+        const scrollAmount = 360; 
         slider.scrollBy({
             left: direction * scrollAmount,
             behavior: 'smooth'
