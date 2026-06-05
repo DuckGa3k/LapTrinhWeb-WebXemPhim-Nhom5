@@ -439,8 +439,8 @@ $avatarUrl = !empty($user_data['Avatar'])
                                             'H:i - d/m/Y',
                                             strtotime(
                                                 $item['Capnhatgannhat']
-                                            )
-                                        );
+                                            ) 
+                                        ) . " | Bạn đã xem tới phút thứ "  . $item['Khoangthoigian'];
 
                                         ?>
 

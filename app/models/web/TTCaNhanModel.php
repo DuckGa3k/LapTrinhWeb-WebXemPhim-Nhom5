@@ -122,6 +122,8 @@ class TTCaNhanModel extends Model {
 
                     l.Malichsuxem,
 
+                    l.Khoangthoigian, 
+
                     l.Capnhatgannhat,
 
                     p.Maphim,
@@ -142,12 +144,13 @@ class TTCaNhanModel extends Model {
                 INNER JOIN phim p
                     ON t.Maphim = p.Maphim
 
-                WHERE l.Manguoidung = ?
+                WHERE l.Manguoidung = :manguoidung1 AND 
+                l.Capnhatgannhat = (SELECT MAX(Capnhatgannhat) FROM lichsuxem WHERE l.Matapphim = Matapphim AND l.Manguoidung = :manguoidung2)
 
                 ORDER BY l.Capnhatgannhat DESC";
 
         $statement =
-            $this->query($sql, [$manguoidung], true);
+            $this->query($sql, [":manguoidung1"=>$manguoidung, ":manguoidung2"=>$manguoidung], true);
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
