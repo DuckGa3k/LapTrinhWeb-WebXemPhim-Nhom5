@@ -205,4 +205,28 @@ public function baoLoi()
 
     exit;
 }
+public function capNhatTienDo()
+{
+    if(!isset($_SESSION['user_login']))
+    {
+        exit;
+    }
+
+    $matap =
+        (int)($_POST['matap'] ?? 0);
+
+    $thoigian =
+        (int)($_POST['thoigian'] ?? 0);
+
+    $this->LichSuXemModel
+         ->capNhatThoiGian(
+             $_SESSION['user_login']['Manguoidung'],
+             $matap,
+             $thoigian
+         );
+
+    echo json_encode([
+        'success' => true
+    ]);
+}
 }

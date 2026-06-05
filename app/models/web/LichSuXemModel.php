@@ -1,7 +1,10 @@
 <?php
 class LichSuXemModel extends Model
 {
-public function luuLichSu($maNguoiDung, $maPhim)
+public function luuLichSu(
+    $maNguoiDung,
+    $maTapPhim
+)
 {
     $sql = "
         SELECT *
@@ -12,7 +15,7 @@ public function luuLichSu($maNguoiDung, $maPhim)
 
     $check = $this->query(
         $sql,
-        [$maNguoiDung, $maPhim],
+        [$maNguoiDung, $maTapPhim],
         true
     )->fetch();
 
@@ -27,7 +30,7 @@ public function luuLichSu($maNguoiDung, $maPhim)
 
         $this->query(
             $sql,
-            [$maNguoiDung, $maPhim]
+            [$maNguoiDung, $maTapPhim]
         );
     }
     else
@@ -51,8 +54,27 @@ public function luuLichSu($maNguoiDung, $maPhim)
 
         $this->query(
             $sql,
-            [$maNguoiDung, $maPhim]
+            [$maNguoiDung, $maTapPhim]
         );
     }
+}
+public function capNhatThoiGian($maNguoiDung, $maTapPhim, $thoiGian)
+{
+    $sql = "
+        UPDATE lichsuxem
+        SET Khoangthoigian = ?,
+            Capnhatgannhat = NOW()
+        WHERE Manguoidung = ?
+        AND Matapphim = ?
+    ";
+
+    return $this->query(
+        $sql,
+        [
+            $thoiGian,
+            $maNguoiDung,
+            $maTapPhim
+        ]
+    );
 }
 }

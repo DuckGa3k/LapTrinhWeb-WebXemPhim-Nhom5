@@ -227,3 +227,29 @@ if (submitReportBtn) {
 });
 });
 }
+/*Thời gian xem phim*/
+    setInterval(() => {
+
+    if (!player.paused)
+    {
+        fetch(
+            "/LapTrinhWeb-WebXemPhim-Nhom5/XemPhimController/capNhatTienDo",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                    "application/x-www-form-urlencoded"
+                },
+                body:
+                    "matap=" +
+                    encodeURIComponent(MA_TAP) +
+                    "&thoigian=" +
+                    Math.floor(player.currentTime)
+            }
+        )
+        .then(res => res.text())
+        .then(data => console.log(data))
+        .catch(err => console.log(err));
+    }
+
+}, 10000);

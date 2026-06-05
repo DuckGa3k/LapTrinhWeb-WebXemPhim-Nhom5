@@ -300,4 +300,9 @@ if (!empty($tapHienTai['video_public_id'])) {
 <script>
     const WEB_ROOT = "<?php echo _WEB_ROOT; ?>";
     const MA_PHIM = "<?php echo $phim['Maphim'] ?? ''; ?>";
+    const MA_TAP =
+document.getElementById("tapId").value;
+    document.addEventListener('DOMContentLoaded', () => {
+        const player = new Plyr('#player'); 
+    });
 </script>
