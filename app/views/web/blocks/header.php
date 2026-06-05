@@ -22,7 +22,7 @@ $dsQuocGia =
         <div class="header-top">
 
             <!-- LOGO -->
-            <a href="#" class="logo-area">
+            <a href="<?= _WEB_ROOT ?>/trangchu/index" class="logo-area">
     <div class="logo-icon-box" style="background: rgba(255,255,255,0.03); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ffc107; box-shadow: inset 0 0 8px rgba(255,193,7,0.2);">
         <!-- Icon Play màu vàng hổ phách -->
         <i class="fas fa-play" style="color: #ffc107; font-size: 16px; margin-left: 3px;"></i>

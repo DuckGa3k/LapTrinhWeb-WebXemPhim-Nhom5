@@ -4,12 +4,16 @@ class XemPhimController extends Controller
 {
     private $XemPhimModel;
     private $HeaderModel;
+    private $LichSuXemModel;
     private $data = [];
+
 
     public function __construct()
     {
         $this->XemPhimModel = $this->model("web", "XemPhimModel");
         $this->HeaderModel = $this->model("web", "HeaderModel");
+        $this->LichSuXemModel =
+    $this->model("web", "LichSuXemModel");
     }
 
     public function index($maphim = 0, $matap = 0)
@@ -81,6 +85,14 @@ $soDanhGia = $this->XemPhimModel->demDanhGia($maphim);
         $this->data['sub_content']['tapHienTai'] = $tapHienTai;
         $this->data['sub_content']['diemTB'] = $diemTB;
 $this->data['sub_content']['soDanhGia'] = $soDanhGia;
+if(isset($_SESSION['user_login']))
+{
+    $this->LichSuXemModel
+         ->luuLichSu(
+             $_SESSION['user_login']['Manguoidung'],
+             $maphim
+         );
+}
         
 
         $this->render("layouts/client_layout", $this->data);
