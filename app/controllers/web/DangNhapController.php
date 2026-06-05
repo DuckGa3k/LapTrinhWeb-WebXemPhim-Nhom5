@@ -35,7 +35,8 @@ class DangNhapController extends Controller
                     // Kiểm tra vai trò của người dùng
                     if ($user['Vaitro'] === 'Admin') {
                         // Nếu là Admin, chuyển hướng vào trang Dashboard của Admin
-                        header("Location: " . _WEB_ROOT . "/admin/phim");
+                        $_SESSION['admin_id'] = $user;
+                        header("Location: " . _WEB_ROOT . "/admin/dashboard");
                     } else {
                         // Nếu là Thành viên bình thường, về trang chủ
                         header("Location: " . _WEB_ROOT . "/trangchu");
