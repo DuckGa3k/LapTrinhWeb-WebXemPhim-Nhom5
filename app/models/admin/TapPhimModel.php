@@ -129,4 +129,8 @@
             $this->data = $this->query($sql, [":ma_tap_phim"=>$ma_tap_phim], false);
             return $this->data;
         }
+        public function layDSTapPhimTheoMaPhim2($ma_phim){
+            $sql = "SELECT * FROM {$this->table} WHERE Maphim = :ma_phim ORDER BY Sotapphim ASC";
+            return $this->query($sql, [":ma_phim"=>$ma_phim], true)->fetchAll();
+        }
     }

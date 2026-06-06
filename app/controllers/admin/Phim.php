@@ -500,19 +500,10 @@
                 echo json_encode($response);
                 exit;
             }
-            // lấy public id các tập phim
-            $cac_tap_phim = $this->TapPhimModel->layDSTapPhimTheoMaPhim($ma_phim);
-            $public_id_tap_phim = [];
-            foreach($cac_tap_phim as $tap_phim){
-                if(!empty($tap_phim['Tentapphim'])){
-                    $public_id_tap_phim[$tap_phim['Tentapphim']] = $tap_phim['video_public_id'];
-                }else{
-                    $public_id_tap_phim[$tap_phim['Sotapphim']] = $tap_phim['video_public_id'];
-                }
-        
-            }
+            // lấy các tập phim
+            $cac_tap_phim = $this->TapPhimModel->layDSTapPhimTheoMaPhim2($ma_phim);
             // $response['public_id_phim'] = $public_id_phim;
-            // $response['public_id_tap_phim'] = $public_id_tap_phim;
+
             // tạo url từ public id đó và kiểm tra
             // kiểm tra poster
             $response['check_result'] = [];
@@ -539,13 +530,13 @@
                     "action"=>$is_trailer_ok?"":"admin/sua-phim/{$ma_phim}" 
                 ];
             }
-            foreach($public_id_tap_phim as $ten_tap=>$public_id){
-                $url = CloudinaryHelper::getVideoUrl($public_id);
+            foreach($cac_tap_phim as $tap_phim){
+                $url = CloudinaryHelper::getVideoUrl($tap_phim['video_public_id']);
                 $is_url_ok = CloudinaryHelper::checkUrlAvailability($url);
                 $response['check_result'][] = [
-                    "name"=>"Tên tập/Số tập: " . $ten_tap,
+                    "name"=>"Số tập: " . $tap_phim['Sotapphim'],
                     "status"=>$is_url_ok?"Link OK":"Link lỗi",
-                    "action"=>$is_url_ok?"":"admin/quan-ly-tap-phim/{$ma_phim}" 
+                    "action"=>$is_url_ok?"":"admin/quan-ly-tap-phim/{$ma_phim}?ma-tap-phim=" . $tap_phim['Matapphim'] 
                 ];
             }
             // gọi phương thức kiểm tra

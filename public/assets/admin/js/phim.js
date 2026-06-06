@@ -63,7 +63,7 @@ function kiemTraTinhKhaDungTaiNguyen(btnKiemTra){
 
                 let actionButton = '';
                 if (data.check_result[i]['status'] === 'Link lỗi') {
-                    actionButton = `<a href="${data.check_result[i]['action']}" class="btn btn-sm btn-outline-danger fw-semibold px-3 rounded-pill">
+                    actionButton = `<a href="${WEB_ROOT}/${data.check_result[i]['action']}" class="btn btn-sm btn-outline-danger fw-semibold px-3 rounded-pill">
                                         <i class="fa-solid fa-cloud-arrow-up me-1"></i>Upload lại
                                     </a>`;
                 } else {
