@@ -86,11 +86,11 @@
                   <label class="form-label fw-bold small">Xếp hạng</label>
                   <select class="form-select" name="xep-hang" id="filterStatus">
                       <option value="" selected>-- Tất cả xếp hạng --</option>
-                      <option value="1">Tuyệt vời</option>
-                      <option value="2">Phim hay</option>
+                      <option value="5">Tuyệt vời</option>
+                      <option value="4">Phim hay</option>
                       <option value="3">Khá ổn</option>
-                      <option value="4">Phim chán</option>
-                      <option value="5">Dở tệ</option>
+                      <option value="2">Phim chán</option>
+                      <option value="1">Dở tệ</option>
                   </select>
               </div>
             </div>
@@ -138,13 +138,13 @@
         <?php 
           $html_xep_hang = "";
           switch($danhgia['Xephang']){
-            case "1": {
+            case "5": {
               $html_xep_hang = '<span class="badge bg-success px-2 py-1 fs-7">
                     <i class="fas fa-heart me-1"></i>Tuyệt vời
                 </span>';
                 break;
             }
-            case "2": {
+            case "4": {
               $html_xep_hang = '<span class="badge bg-success-subtle text-success border border-success px-2 py-1">
                     <i class="fas fa-thumbs-up me-1"></i> Phim hay
                 </span>';
@@ -156,13 +156,13 @@
                 </span>';
                 break;
             }
-            case "4": {
+            case "2": {
               $html_xep_hang = '<span class="badge bg-warning-subtle text-warning border border-warning px-2 py-1">
                     <i class="fas fa-thumbs-down me-1"></i>Phim chán
                 </span>';
                 break;
             }
-            case "5": {
+            case "1": {
               $html_xep_hang = '<span class="badge bg-danger px-2 py-1">
                     <i class="fas fa-sad-tear me-1"></i>Dở tệ
                 </span>';
