@@ -154,7 +154,7 @@ $dsQuocGia =
                         <?php foreach ($dsTheLoai as $theLoai): ?>
 
                             <a
-                                href="<?= _WEB_ROOT ?>/TheLoaiController/index/<?= $theLoai['Matheloai'] ?>">
+                                href="<?= _WEB_ROOT ?>/theloai/<?= $theLoai['Matheloai'] ?>">
 
                                 <?= htmlspecialchars($theLoai['Tentheloai']) ?>
 
@@ -167,7 +167,7 @@ $dsQuocGia =
                 </div>
 
                 <a
-                    href="<?= _WEB_ROOT ?>/DanhSachPhimController/phimle"
+                    href="<?= _WEB_ROOT ?>/phimle"
                     class="nav-item">
 
                     <i class="fa-solid fa-film"></i>
@@ -177,7 +177,7 @@ $dsQuocGia =
                 </a>
 
                 <a
-                    href="<?= _WEB_ROOT ?>/DanhSachPhimController/phimbo"
+                    href="<?= _WEB_ROOT ?>/phimbo"
                     class="nav-item">
 
                     <i class="fa-solid fa-tv"></i>
@@ -205,7 +205,7 @@ $dsQuocGia =
                         <?php foreach ($dsQuocGia as $quocGia): ?>
 
                             <a
-                                href="<?= _WEB_ROOT ?>/QuocGiaController/index/<?= $quocGia['Maquocgia'] ?>">
+                                href="<?= _WEB_ROOT ?>/quocgia/<?= $quocGia['Maquocgia'] ?>">
 
                                 <?= htmlspecialchars($quocGia['Tenquocgia']) ?>
 

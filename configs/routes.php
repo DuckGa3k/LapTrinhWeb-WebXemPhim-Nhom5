@@ -42,10 +42,14 @@ $routes['xem-phim'] = 'XemPhimController/index'; // Route mặc định cho xem 
 $routes['timkiemnangcao/index'] = 'TimKiemNangCao/index';
 $routes['timkiemnangcao'] = 'TimKiemNangCao/index';
 
-
-
-
-
+// Route cho trang thể loại
+$routes['theloai/(\d+)'] = 'TheLoaiController/index/$1';
+// Route cho trang phim lẻ
+$routes['phimle'] = 'DanhSachPhimController/phimle';
+// Route cho trang phim bộ
+$routes['phimbo'] = 'DanhSachPhimController/phimbo';
+// Route cho trang quốc gia
+$routes['quocgia/(\d+)'] = 'QuocGiaController/index/$1';
 
 
 
