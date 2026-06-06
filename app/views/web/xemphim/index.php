@@ -92,7 +92,7 @@ if (!empty($tapHienTai['video_public_id'])) {
                                     </div>
                                     <div class="movie-category">
                                         <?php if (!empty($theLoai)): foreach ($theLoai as $item): ?>
-                                            <a href="<?php echo _WEB_ROOT; ?>/TheLoaiController/index/<?php echo $item['Matheloai']; ?>" class="genre-item">
+                                            <a href="<?php echo _WEB_ROOT; ?>/theloai/<?php echo $item['Matheloai']; ?>" class="genre-item">
                                                 <?php echo $item['Tentheloai']; ?>
                                             </a>
                                         <?php endforeach; endif; ?>
@@ -123,7 +123,7 @@ if (!empty($tapHienTai['video_public_id'])) {
                 <div class="episode-box">
                     <div class="episode-list">
                         <?php if (!empty($dsTap)): foreach ($dsTap as $tap): ?>
-                            <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>" 
+                            <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>" 
                                class="episode-btn <?php echo ($tap['Matapphim'] == $tapHienTai['Matapphim']) ? 'active' : ''; ?>">
                                 <i class="fa-solid fa-play"></i> Tập <?php echo $tap['Sotapphim']; ?>
                             </a>
@@ -138,7 +138,7 @@ if (!empty($tapHienTai['video_public_id'])) {
 
                     <?php if (!isset($_SESSION['user_login'])): ?>
                         <div class="comment-login">
-                            Vui lòng <a href="<?php echo _WEB_ROOT; ?>/DangNhapController">đăng nhập</a> để tham gia bình luận.
+                            Vui lòng <a href="<?php echo _WEB_ROOT; ?>/dangnhap">đăng nhập</a> để tham gia bình luận.
                         </div>
                     <?php endif; ?>
 
@@ -263,11 +263,11 @@ if (!empty($tapHienTai['video_public_id'])) {
                         <h3 class="recommend-title">
                             <i class="fa-solid fa-fire"></i> Phim đề xuất
                         </h3>
-                        <a href="<?php echo _WEB_ROOT; ?>/trangchu" class="recommend-all">Xem tất cả</a>
+                        <a href="<?php echo _WEB_ROOT; ?>/" class="recommend-all">Xem tất cả</a>
                     </div>
 
                     <?php if(!empty($phimDeXuat)): foreach ($phimDeXuat as $item): ?>
-                        <a href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>" class="recommend-item">
+                        <a href="<?php echo _WEB_ROOT; ?>/chitietphim/<?php echo $item['Maphim']; ?>" class="recommend-item">
                             <div class="recommend-thumb">
                                 <img src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>" alt="poster">
                                 <span class="recommend-quality">HD</span>

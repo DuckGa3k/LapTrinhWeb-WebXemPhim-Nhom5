@@ -33,7 +33,7 @@ $dsQuocGia =
             <!-- SEARCH -->
            <form
     class="search-area"
-    action="<?= _WEB_ROOT ?>/Timkiemnangcao/index"
+    action="<?= _WEB_ROOT ?>/timkiemnangcao"
     method="GET">
 
     <input

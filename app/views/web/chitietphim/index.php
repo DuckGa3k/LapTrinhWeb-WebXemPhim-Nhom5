@@ -81,7 +81,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                         <?php foreach ($theLoai as $item): ?>
 
                             <a
-                                href="<?php echo _WEB_ROOT; ?>/TheLoaiController/index/<?php echo $item['Matheloai']; ?>"
+                                href="<?php echo _WEB_ROOT; ?>/theloai/<?php echo $item['Matheloai']; ?>"
                                 class="genre-item">
 
                                 <?php echo $item['Tentheloai']; ?>
@@ -178,7 +178,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                 <!-- ACTION -->
                 <div class="movie-action">
 
-                    <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>"
+                    <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>"
                         class="btn-watch">
 
                         <i class="fas fa-play"></i>
@@ -263,7 +263,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                             <?php foreach ($tapPhim as $tap): ?>
 
-                                <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>" class="episode-item">
+                                <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>" class="episode-item">
 
                                     <i class="fas fa-play"></i>
 
@@ -275,7 +275,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                         <?php else: ?>
 
-                            <a href="<?php echo _WEB_ROOT; ?>/XemPhimController/index/<?php echo $phim['Maphim']; ?>" class="episode-item movie-full">
+                            <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>" class="episode-item movie-full">
 
                                 <i class="fas fa-play"></i>
                                 Full HD
@@ -303,7 +303,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
 
                             <div class="comment-login">
                                 Vui lòng
-                                <a href="<?php echo _WEB_ROOT; ?>/DangNhapController">
+                                <a href="<?php echo _WEB_ROOT; ?>/dangnhap">
                                     đăng nhập
                                 </a>
                                 để tham gia bình luận.
