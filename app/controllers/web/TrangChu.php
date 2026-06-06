@@ -23,7 +23,7 @@ class TrangChu extends Controller
 
         // Chỉ lấy đúng danh sách phim cho trang hiện tại từ DB (Hiệu suất cao)
         $phims = $this->trangChuModel->layDanhSachPhim($perPage, $offset);
-
+        
         // Chuyển đổi ID ảnh Cloudinary thành URL
         foreach ($phims as &$phim) {
             // Lấy URL cho poster (ảnh dọc)
@@ -32,8 +32,8 @@ class TrangChu extends Controller
             $phim['thumbnail_url'] = CloudinaryHelper::getImageUrl($phim['thumbnail_public_id']);
         }
 
-        // Lấy 16 phim đề cử
-        $phimDeCu = $this->trangChuModel->layDanhSachPhim(16, 0);
+        // Lấy 16 phim đề cử dựa trên lượt xem và xử lý ảnh
+        $phimDeCu = $this->trangChuModel->layphimdecu(8);
         foreach ($phimDeCu as &$pdc) {
             $pdc['poster_url'] = CloudinaryHelper::getImageUrl($pdc['poster_public_id']);
         }

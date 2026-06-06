@@ -9,7 +9,11 @@ class TrangChuModel extends Model{
         $this->data = $this->query($sql, [], true)->fetchAll();
         return $this->data;
     }
-
+    public function layphimdecu($limit = 8) {
+        $limit = (int)$limit;
+        $sql = "SELECT * FROM {$this->table} ORDER BY Soluotxem  DESC LIMIT $limit";
+        return $this->query($sql, [], true)->fetchAll();
+    }
     public function demTongSoPhim(){
         $sql = "SELECT COUNT(*) as total FROM {$this->table}";
         $result = $this->query($sql, [], true)->fetch();
