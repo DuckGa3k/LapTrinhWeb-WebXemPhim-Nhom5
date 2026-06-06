@@ -5,7 +5,14 @@
         </a>
 
         <?php if (!empty($thong_bao)): ?>
-            <div class="alert alert-info"><?php echo $thong_bao; ?></div>
+            <div class="alert alert-danger text-center border-0 mb-4"><?php echo $thong_bao; ?></div>
+        <?php endif; ?>
+
+        <?php if (!empty($msg_success)): ?>
+            <div class="alert alert-success alert-dismissible fade show text-center border-0 mb-4" role="alert">
+                <i class="fas fa-check-circle me-2"></i> <?php echo $msg_success; ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         <?php endif; ?>
 
         <form action="" method="POST">
@@ -28,3 +35,16 @@
         </div>
     </div>
 </div>
+
+<script>
+// Tự động ẩn các alert thành công sau 5 giây
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        let alerts = document.querySelectorAll('.alert-success');
+        alerts.forEach(function(alert) {
+            let bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+});
+</script>

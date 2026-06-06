@@ -12,8 +12,8 @@ class NguoidungModel extends Model{
                 VALUES (:ten, :gioitinh, :ngaysinh, :email, :sdt, :matkhau, NOW(), 1)";
         return $this->query($sql, [
             ':ten' => $data['tenhienthi'],
-            ':gioitinh' => $data['gioitinh'],
-            ':ngaysinh' => $data['ngaysinh'],
+            ':gioitinh' => $data['gioitinh'] ?? 0,
+            ':ngaysinh' => !empty($data['ngaysinh']) ? $data['ngaysinh'] : null,
             ':email' => $data['email'],
             ':sdt' => $data['sdt'],
             ':matkhau' => password_hash($data['matkhau'], PASSWORD_DEFAULT)

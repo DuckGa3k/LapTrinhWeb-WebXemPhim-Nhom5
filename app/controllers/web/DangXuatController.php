@@ -12,6 +12,7 @@ class DangXuatController extends Controller
     public function index()
     {
         unset($_SESSION['user_login']);
+        unset($_SESSION['admin_id']);
 
         // Nếu muốn dọn sạch hoàn toàn session
         session_destroy();
@@ -20,4 +21,3 @@ class DangXuatController extends Controller
         exit;
     }
 }
-

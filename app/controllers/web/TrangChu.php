@@ -7,11 +7,20 @@ class TrangChu extends Controller
 
     public function __construct()
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         $this->trangChuModel = $this->model("web", "TrangChuModel");
     }
    
     public function index()
     {
+        // Lấy thông báo đăng nhập thành công từ session
+        if (isset($_SESSION['login_success'])) {
+            $this->data['sub_content']['msg_success'] = $_SESSION['login_success'];
+            unset($_SESSION['login_success']);
+        }
+
         // Cấu hình phân trang
         $perPage = 10; // Số lượng phim hiển thị trên mỗi trang
         $currentPage = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);

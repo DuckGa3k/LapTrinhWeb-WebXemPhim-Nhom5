@@ -14,6 +14,16 @@ class DangNhapController extends Controller
 
     public function index()
     {
+        // Kiểm tra và lấy thông báo thành công từ session (từ trang Đăng ký hoặc Quên mật khẩu)
+        if (isset($_SESSION['register_success'])) {
+            $this->data['sub_content']['msg_success'] = $_SESSION['register_success'];
+            unset($_SESSION['register_success']);
+        }
+        if (isset($_SESSION['password_reset_success'])) {
+            $this->data['sub_content']['msg_success'] = $_SESSION['password_reset_success'];
+            unset($_SESSION['password_reset_success']);
+        }
+
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $email = $_POST['email'];
             $password = $_POST['matkhau'];
@@ -31,10 +41,12 @@ class DangNhapController extends Controller
 
                 if ($checkPass) {
                     $_SESSION['user_login'] = $user;
-                    
+                    // Lưu thông báo đăng nhập thành công vào session để hiển thị ở trang tiếp theo
+                    $_SESSION['login_success'] = "Chào mừng " . $user['Tenhienthi'] . ", bạn đã đăng nhập thành công!";
+
                     // Kiểm tra vai trò của người dùng
                     if ($user['Vaitro'] === 'Admin') {
-                        // Nếu là Admin, chuyển hướng vào trang Dashboard của Admin
+                        // Chỉ gán admin_id nếu vai trò là Admin
                         $_SESSION['admin_id'] = $user;
                         header("Location: " . _WEB_ROOT . "/admin/dashboard");
                     } else {

@@ -7,6 +7,14 @@ require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 ?>
 <?php require_once _DIR_ROOT . "/app/views/web/blocks/header.php"; ?>
 
+<?php if (!empty($msg_success)): ?>
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show text-center border-0 shadow-sm" role="alert" style="background-color: #d4edda; color: #155724;">
+            <i class="fas fa-check-circle me-2"></i> <?php echo $msg_success; ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+<?php endif; ?>
 
 <div class="container my-5" id="kham-pha">
     <div class="row">
@@ -384,4 +392,15 @@ function scrollSlider(direction) {
         });
     }
 }
+
+// Tự động ẩn các alert thành công sau 5 giây
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        let alerts = document.querySelectorAll('.alert-success');
+        alerts.forEach(function(alert) {
+            let bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+});
 </script>

@@ -7,10 +7,14 @@ class DangKyController extends Controller
 
     public function __construct() {
         $this->userModel = $this->model("web", "NguoidungModel");
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
     }
 
     public function index()
     {
+        //thông báo thành công sau khi đăng ký 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $postData = $_POST;
             $error = '';
@@ -39,29 +43,33 @@ class DangKyController extends Controller
             elseif ($this->userModel->checkEmailExit($postData['email'])) {
                 $error = "Email này đã được sử dụng bởi một tài khoản khác!";
             } 
-            //7. Kiểm tra ngày sinh hợp lệ độ tuổi
-            elseif (!empty($postData['ngaysinh']) && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $postData['ngaysinh'])) {
-                $error = "Ngày sinh không hợp lệ (định dạng phải là YYYY-MM-DD)!";
-            }
-            //8 Kiểm tra ngày sinh có độ tuổi từ 13 đến 100 tuổi
-            elseif (!empty($postData['ngaysinh'])) {
-                $birthDate = new DateTime($postData['ngaysinh']);
-                $today = new DateTime();
-                $age = $today->diff($birthDate)->y;
-                if ($age < 13) {
-                    $error = "Bạn phải đủ 13 tuổi để đăng ký!";
-                } elseif ($age > 100) {
-                    $error = "Ngày sinh không hợp lý!";
+
+            // 7. Kiểm tra ngày sinh nếu có nhập (tách riêng để tránh bị skip logic đăng ký)
+            if (empty($error) && !empty($postData['ngaysinh'])) {
+                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $postData['ngaysinh'])) {
+                    $error = "Ngày sinh không hợp lệ (định dạng phải là YYYY-MM-DD)!";
+                } else {
+                    $birthDate = new DateTime($postData['ngaysinh']);
+                    $today = new DateTime();
+                    $age = $today->diff($birthDate)->y;
+                    if ($age < 13) {
+                        $error = "Bạn phải đủ 13 tuổi để đăng ký!";
+                    } elseif ($age > 100) {
+                        $error = "Ngày sinh không hợp lý!";
+                    }
                 }
             }
-            else {
+
+            // 8. Tiến hành đăng ký nếu không có lỗi nào
+            if (empty($error)) {
                 $status = $this->userModel->register($postData);
                 if ($status) {
                     // Đăng ký thành công, chuyển hướng sang đăng nhập
+                    $_SESSION['register_success'] = "Đăng ký tài khoản thành công! Vui lòng đăng nhập.";
                     header("Location: " . _WEB_ROOT . "/dangnhap");
                     exit;
                 } else {
-                    $this->data['sub_content']['thong_bao'] = "Có lỗi xảy ra, vui lòng thử lại!";
+                    $error = "Có lỗi xảy ra trong quá trình lưu dữ liệu, vui lòng thử lại!";
                 }
             }
 
