@@ -715,7 +715,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                             <?php foreach ($phimDeXuat as $item): ?>
 
                                 <a
-                                    href="http://localhost/LapTrinhWeb-WebXemPhim-Nhom5/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
+                                   href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
                                     class="recommend-card">
 
                                     <img

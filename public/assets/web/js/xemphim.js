@@ -108,8 +108,7 @@ document
     const maphim =
         document.getElementById("movieId").value;
 
-    fetch(
-        "/LapTrinhWeb-WebXemPhim-Nhom5/XemPhimController/danhGia",
+    fetch(`${WEB_ROOT}/XemPhimController/danhgia`,
         {
             method: "POST",
             headers: {
@@ -190,8 +189,7 @@ if (submitReportBtn) {
             return;
         }
 
-       fetch(
-    "/LapTrinhWeb-WebXemPhim-Nhom5/XemPhimController/baoLoi",
+       fetch(`${WEB_ROOT}/XemPhimController/baoLoi`,
     {
         method: "POST",
         headers: {
@@ -232,8 +230,7 @@ if (submitReportBtn) {
 
     if (!player.paused)
     {
-        fetch(
-            "/LapTrinhWeb-WebXemPhim-Nhom5/XemPhimController/capNhatTienDo",
+         fetch(`${WEB_ROOT}/XemPhimController/capNhapTienDo`,
             {
                 method: "POST",
                 headers: {
