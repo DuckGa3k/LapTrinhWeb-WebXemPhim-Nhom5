@@ -93,15 +93,17 @@ class ChiTietPhimModel extends Model
 public function layDanhSachBinhLuan($maphim)
 {
     $sql = "
-        SELECT bl.*,
-               nd.Tenhienthi,
+        SELECT
+            bl.*,
+            nd.Tenhienthi,
+            nd.Avatar,
 
-               (
-                   SELECT COUNT(*)
-                   FROM tuongtacbinhluan tt
-                   WHERE tt.Mabinhluan = bl.Mabinhluan
-                   AND tt.Loaituongtac = 1
-               ) AS TongLike
+            (
+                SELECT COUNT(*)
+                FROM tuongtacbinhluan tt
+                WHERE tt.Mabinhluan = bl.Mabinhluan
+                AND tt.Loaituongtac = 1
+            ) AS TongLike
 
         FROM binhluan bl
 

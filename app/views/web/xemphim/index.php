@@ -73,7 +73,7 @@ if (!empty($tapHienTai['video_public_id'])) {
             <div class="col-lg-9">
                 <div class="movie-info-box" style="--backdrop-url: url('<?php echo CloudinaryHelper::getImageUrl($phim['poster_public_id'] ?? ''); ?>');">
                     <div class="row align-items-stretch position-relative" style="z-index: 2;">
-                    
+
                         <div class="col-lg-9">
                             <div class="d-flex gap-4">
                                 <img class="watch-poster" src="<?php echo CloudinaryHelper::getImageUrl($phim['poster_public_id'] ?? ''); ?>" alt="poster">
@@ -92,10 +92,11 @@ if (!empty($tapHienTai['video_public_id'])) {
                                     </div>
                                     <div class="movie-category">
                                         <?php if (!empty($theLoai)): foreach ($theLoai as $item): ?>
-                                            <a href="<?php echo _WEB_ROOT; ?>/theloai/<?php echo $item['Matheloai']; ?>" class="genre-item">
-                                                <?php echo $item['Tentheloai']; ?>
-                                            </a>
-                                        <?php endforeach; endif; ?>
+                                                <a href="<?php echo _WEB_ROOT; ?>/theloai/<?php echo $item['Matheloai']; ?>" class="genre-item">
+                                                    <?php echo $item['Tentheloai']; ?>
+                                                </a>
+                                        <?php endforeach;
+                                        endif; ?>
                                     </div>
                                     <div class="movie-status">
                                         <i class="fa-solid fa-circle-check"></i> Đã cập nhật: Tập <?php echo $tapHienTai['Sotapphim'] ?? ''; ?>
@@ -123,11 +124,12 @@ if (!empty($tapHienTai['video_public_id'])) {
                 <div class="episode-box">
                     <div class="episode-list">
                         <?php if (!empty($dsTap)): foreach ($dsTap as $tap): ?>
-                            <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>" 
-                               class="episode-btn <?php echo ($tap['Matapphim'] == $tapHienTai['Matapphim']) ? 'active' : ''; ?>">
-                                <i class="fa-solid fa-play"></i> Tập <?php echo $tap['Sotapphim']; ?>
-                            </a>
-                        <?php endforeach; endif; ?>
+                                <a href="<?php echo _WEB_ROOT; ?>/xem-phim/<?php echo $phim['Maphim']; ?>/<?php echo $tap['Matapphim']; ?>"
+                                    class="episode-btn <?php echo ($tap['Matapphim'] == $tapHienTai['Matapphim']) ? 'active' : ''; ?>">
+                                    <i class="fa-solid fa-play"></i> Tập <?php echo $tap['Sotapphim']; ?>
+                                </a>
+                        <?php endforeach;
+                        endif; ?>
                     </div>
                 </div>
 
@@ -154,7 +156,9 @@ if (!empty($tapHienTai['video_public_id'])) {
                                     <div class="comment-item">
                                         <div class="comment-avatar">
                                             <?php if (!empty($bl['Avatar'])): ?>
-                                                <img src="<?php echo CloudinaryHelper::getImageUrl($bl['Avatar']); ?>" alt="avatar">
+                                                <img
+                                                    src="<?= _WEB_ROOT; ?>/<?= $bl['Avatar']; ?>"
+                                                    alt="avatar">
                                             <?php else: ?>
                                                 <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($bl['Tenhienthi']); ?>&background=3b82f6&color=fff" alt="avatar">
                                             <?php endif; ?>
@@ -169,7 +173,9 @@ if (!empty($tapHienTai['video_public_id'])) {
                                             <?php
                                             $soReply = 0;
                                             foreach ($dsBinhLuan as $reply) {
-                                                if ($reply['Mabinhluancha'] == $bl['Mabinhluan']) { $soReply++; }
+                                                if ($reply['Mabinhluancha'] == $bl['Mabinhluan']) {
+                                                    $soReply++;
+                                                }
                                             }
                                             ?>
 
@@ -192,7 +198,7 @@ if (!empty($tapHienTai['video_public_id'])) {
                                                 <div class="comment-menu">
                                                     <button class="comment-menu-btn" type="button"><i class="fas fa-ellipsis"></i></button>
                                                     <div class="comment-dropdown">
-                                                        <?php if(isset($_SESSION['user_login']) && $_SESSION['user_login']['Manguoidung'] == $bl['Manguoidung']): ?>
+                                                        <?php if (isset($_SESSION['user_login']) && $_SESSION['user_login']['Manguoidung'] == $bl['Manguoidung']): ?>
                                                             <button class="edit-comment-btn" data-id="<?php echo $bl['Mabinhluan']; ?>"><i class="fas fa-pen"></i> Sửa</button>
                                                             <button class="delete-comment-btn" data-id="<?php echo $bl['Mabinhluan']; ?>"><i class="fas fa-trash"></i> Xóa</button>
                                                         <?php else: ?>
@@ -208,7 +214,9 @@ if (!empty($tapHienTai['video_public_id'])) {
                                                         <div class="reply-item">
                                                             <div class="comment-avatar">
                                                                 <?php if (!empty($reply['Avatar'])): ?>
-                                                                    <img src="<?php echo CloudinaryHelper::getImageUrl($reply['Avatar']); ?>" alt="avatar">
+                                                                    <img
+                                                                        src="<?= _WEB_ROOT; ?>/<?= $reply['Avatar']; ?>"
+                                                                        alt="avatar">
                                                                 <?php else: ?>
                                                                     <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($reply['Tenhienthi']); ?>&background=6366f1&color=fff" alt="avatar">
                                                                 <?php endif; ?>
@@ -227,7 +235,7 @@ if (!empty($tapHienTai['video_public_id'])) {
                                                                     <div class="comment-menu">
                                                                         <button class="comment-menu-btn" type="button"><i class="fas fa-ellipsis"></i></button>
                                                                         <div class="comment-dropdown">
-                                                                            <?php if(isset($_SESSION['user_login']) && $_SESSION['user_login']['Manguoidung'] == $reply['Manguoidung']): ?>
+                                                                            <?php if (isset($_SESSION['user_login']) && $_SESSION['user_login']['Manguoidung'] == $reply['Manguoidung']): ?>
                                                                                 <button class="edit-comment-btn" data-id="<?php echo $reply['Mabinhluan']; ?>"><i class="fas fa-pen"></i> Sửa</button>
                                                                                 <button class="delete-comment-btn" data-id="<?php echo $reply['Mabinhluan']; ?>"><i class="fas fa-trash"></i> Xóa</button>
                                                                             <?php else: ?>
@@ -266,20 +274,21 @@ if (!empty($tapHienTai['video_public_id'])) {
                         <a href="<?php echo _WEB_ROOT; ?>/" class="recommend-all">Xem tất cả</a>
                     </div>
 
-                    <?php if(!empty($phimDeXuat)): foreach ($phimDeXuat as $item): ?>
-                        <a href="<?php echo _WEB_ROOT; ?>/chitietphim/<?php echo $item['Maphim']; ?>" class="recommend-item">
-                            <div class="recommend-thumb">
-                                <img src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>" alt="poster">
-                                <span class="recommend-quality">HD</span>
-                            </div>
-                            <div class="recommend-content">
-                                <div class="recommend-name"><?php echo $item['Tenphim']; ?></div>
-                                <div class="recommend-rating">
-                                    <i class="fa-solid fa-star"></i> <?php echo $item['IMDb'] ?? '0.0'; ?>
+                    <?php if (!empty($phimDeXuat)): foreach ($phimDeXuat as $item): ?>
+                            <a href="<?php echo _WEB_ROOT; ?>/chitietphim/<?php echo $item['Maphim']; ?>" class="recommend-item">
+                                <div class="recommend-thumb">
+                                    <img src="<?php echo CloudinaryHelper::getImageUrl($item['poster_public_id']); ?>" alt="poster">
+                                    <span class="recommend-quality">HD</span>
                                 </div>
-                            </div>
-                        </a>
-                    <?php endforeach; endif; ?>
+                                <div class="recommend-content">
+                                    <div class="recommend-name"><?php echo $item['Tenphim']; ?></div>
+                                    <div class="recommend-rating">
+                                        <i class="fa-solid fa-star"></i> <?php echo $item['IMDb'] ?? '0.0'; ?>
+                                    </div>
+                                </div>
+                            </a>
+                    <?php endforeach;
+                    endif; ?>
                 </div>
             </div>
         </div>
@@ -301,8 +310,8 @@ if (!empty($tapHienTai['video_public_id'])) {
     const WEB_ROOT = "<?php echo _WEB_ROOT; ?>";
     const MA_PHIM = "<?php echo $phim['Maphim'] ?? ''; ?>";
     const MA_TAP =
-document.getElementById("tapId").value;
+        document.getElementById("tapId").value;
     document.addEventListener('DOMContentLoaded', () => {
-        const player = new Plyr('#player'); 
+        const player = new Plyr('#player');
     });
 </script>

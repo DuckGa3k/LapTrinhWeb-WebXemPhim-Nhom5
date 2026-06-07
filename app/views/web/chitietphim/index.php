@@ -349,9 +349,8 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                                             <?php if (!empty($bl['Avatar'])): ?>
 
                                                 <img
-                                                    src="<?php echo CloudinaryHelper::getImageUrl($bl['Avatar']); ?>"
+                                                    src="<?= _WEB_ROOT; ?>/<?= $bl['Avatar']; ?>"
                                                     alt="avatar">
-
                                             <?php else: ?>
 
                                                 <img
@@ -491,7 +490,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                                                                 <?php if (!empty($reply['Avatar'])): ?>
 
                                                                     <img
-                                                                        src="<?php echo CloudinaryHelper::getImageUrl($reply['Avatar']); ?>"
+                                                                        src="<?= _WEB_ROOT; ?>/<?= $reply['Avatar']; ?>"
                                                                         alt="avatar">
 
                                                                 <?php else: ?>
@@ -715,7 +714,7 @@ $tongBinhLuan = $tongBinhLuan ?? 0;
                             <?php foreach ($phimDeXuat as $item): ?>
 
                                 <a
-                                   href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
+                                    href="<?php echo _WEB_ROOT; ?>/ChiTietPhimController/index/<?php echo $item['Maphim']; ?>"
                                     class="recommend-card">
 
                                     <img
