@@ -77,7 +77,7 @@ class TTCaNhan extends Controller {
 
         if (!empty($_FILES['avatar']['name'])) {
 
-            $targetDir = "./public/uploads/avatar/";
+            $targetDir = "public/uploads/web/avatar/";
 
             if (!file_exists($targetDir)) {
 
@@ -94,8 +94,7 @@ class TTCaNhan extends Controller {
                 $targetFile
             );
 
-            $data['Avatar'] =
-                _WEB_ROOT . "/public/uploads/avatar/" . $fileName;
+            $data['Avatar'] ="public/uploads/web/avatar/" . $fileName;
         }
 
         $this->TTCaNhanModel->updateUser($manguoidung, $data);

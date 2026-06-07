@@ -22,7 +22,7 @@
                              <i class="fa-solid fa-magnifying-glass text-muted"></i>
                          </span>
                          <input type="text" class="form-control border-start-0 ps-0" name="ten-phim"
-                             placeholder="Nhập tên phim hoặc tên khác cần tìm..." id="searchContent">
+                             placeholder="Nhập tên phim cần tìm..." id="searchContent">
                      </div>
                  </div>
                  <div class="col-md-2">

@@ -1,5 +1,7 @@
 <?php
 
+use Cloudinary\Transformation\WhiteBalance;
+
 require_once(_DIR_ROOT . "/helper/CloudinaryHelper.php");
 
 $user_data = $user ?? [];
@@ -37,7 +39,7 @@ $avatarUrl = !empty($user_data['Avatar'])
                     <div class="profile-avatar-container">
 
                         <img
-                            src="<?php echo $avatarUrl; ?>"
+                            src="<?php echo _WEB_ROOT . "/" . $avatarUrl; ?>"
                             alt="Avatar"
                             id="avatar-preview"
                             class="profile-user-avatar"

@@ -126,7 +126,7 @@
         <div class="col-lg-6" style="height:300px;">
             <div class="card dashboard-card h-100">
                 <div class="card-header py-3 d-flex align-items-center justify-content-between">
-                    <span class="fw-semibold"><i class="fa-solid fa-chart-simple text-info me-2"></i>Top 5 phim theo số báo lỗi chưa xử lý</span>
+                    <span class="fw-semibold"><i class="fa-solid fa-chart-simple text-info me-2"></i>Top phim theo số báo lỗi chưa xử lý</span>
                 </div>
                 <div class="card-body">
                     <div class="chart-wrapper h-100">
