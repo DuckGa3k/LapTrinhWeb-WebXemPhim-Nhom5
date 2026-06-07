@@ -16,7 +16,7 @@ if (shareBtn) {
     shareBtn.addEventListener("click", (e) => {
         e.preventDefault(); 
         navigator.clipboard.writeText(window.location.href);
-        showToast("Đã sao chép link!"); // Sửa từ alert sang showToast cho đẹp
+        showToast("Đã sao chép link!");
     });
 }
 
@@ -45,11 +45,7 @@ document.querySelectorAll(".reply-btn").forEach(btn => {
         const form = document.getElementById("reply-form-" + id);
         
         if (form) {
-            if (form.style.display === "none" || form.style.display === "") {
-                form.style.display = "block";
-            } else {
-                form.style.display = "none";
-            }
+            form.style.display = (form.style.display === "none" || form.style.display === "") ? "block" : "none";
         }
     });
 });
@@ -62,11 +58,10 @@ if (submitCommentBtn) {
         const content = contentInput.value.trim();
 
         if (content === "") {
-            alert("Nhập nội dung bình luận");
+            showToast("Nhập nội dung bình luận");
             return;
         }
 
-        
         fetch(WEB_ROOT + "/ChiTietPhimController/themBinhLuan", {
             method: "POST",
             headers: {
@@ -79,7 +74,7 @@ if (submitCommentBtn) {
             if (data.success) {
                 showToast("Bình luận thành công!");
                 setTimeout(() => {
-                    location.reload();
+                    location.reload(); // Giữ nguyên reload nếu bạn chưa muốn dựng HTML động cho phần này
                 }, 1000);
             } else {
                 showToast("Có lỗi xảy ra!");
@@ -87,6 +82,16 @@ if (submitCommentBtn) {
         })
         .catch(err => console.error("Lỗi:", err));
     });
+}
+
+// Hàm tiện ích để chuẩn hóa cấu trúc nút Hiển thị/Ẩn phản hồi
+function updateToggleBtnText(btn, isVisible, totalCount) {
+    if (!btn) return;
+    if (isVisible) {
+        btn.innerHTML = `<i class="fas fa-chevron-up"></i> <span class="toggle-text">Ẩn phản hồi</span>`;
+    } else {
+        btn.innerHTML = `<i class="fas fa-chevron-down"></i> <span class="toggle-text">Xem ${totalCount} phản hồi</span>`;
+    }
 }
 
 // 6. Gửi phản hồi (Reply AJAX)
@@ -103,7 +108,6 @@ document.querySelectorAll(".send-reply-btn").forEach(btn => {
 
         const maCha = this.dataset.parent;
 
-        
         fetch(WEB_ROOT + "/ChiTietPhimController/themReply", {
             method: "POST",
             headers: {
@@ -130,59 +134,28 @@ document.querySelectorAll(".send-reply-btn").forEach(btn => {
                     </div>
                 </div>`;
 
-               const children =
-    form.parentElement.querySelector(
-        ".comment-children"
-    );
+                // Tìm bằng ID để đồng bộ với mục số 8
+                const children = document.getElementById("children-" + maCha);
 
-if (children)
-{
-    children.insertAdjacentHTML(
-        "beforeend",
-        html
-    );
+                if (children) {
+                    children.insertAdjacentHTML("beforeend", html);
+                    children.style.display = "block"; // Hiển thị ngay phản hồi vừa viết
 
-    children.style.display = "block";
-
-    const total =
-        children.querySelectorAll(
-            ".reply-item"
-        ).length;
-
-    const toggleBtn =
-        document.querySelector(
-            '.toggle-replies-btn[data-id="' +
-            maCha +
-            '"]'
-        );
-
-    if(toggleBtn)
-    {
-        toggleBtn.innerHTML =
-        `
-        <i class="fas fa-chevron-down"></i>
-        <span class="toggle-text">
-            Xem ${total} phản hồi
-        </span>
-        `;
-    }
-}
+                    const total = children.querySelectorAll(".reply-item").length;
+                    const toggleBtn = document.querySelector(`.toggle-replies-btn[data-id="${maCha}"]`);
+                    
+                    // Cập nhật lại text theo cấu trúc chuẩn hóa (đang hiển thị thì để trạng thái là true)
+                    updateToggleBtnText(toggleBtn, true, total);
+                }
 
                 input.value = "";
                 form.style.display = "none";
                 showToast("Đã phản hồi thành công!");
-                const countEl =
-    document.getElementById(
-        "comment-count"
-    );
-
-if(countEl)
-{
-    countEl.textContent =
-        parseInt(
-            countEl.textContent
-        ) + 1;
-}
+                
+                const countEl = document.getElementById("comment-count");
+                if (countEl) {
+                    countEl.textContent = parseInt(countEl.textContent) + 1;
+                }
             } else {
                 showToast("Có lỗi xảy ra!");
             }
@@ -199,7 +172,6 @@ document.querySelectorAll(".like-btn").forEach(btn => {
     btn.addEventListener("click", function() {
         const mabinhluan = this.dataset.id;
 
-        
         fetch(WEB_ROOT + "/ChiTietPhimController/toggleLike", {
             method: "POST",
             headers: {
@@ -216,519 +188,219 @@ document.querySelectorAll(".like-btn").forEach(btn => {
         });
     });
 });
-// 8. Ẩn hiện comment
-document
-.querySelectorAll(".toggle-replies-btn")
-.forEach(btn => {
 
+// 8. Ẩn hiện comment (Đã sửa lỗi nuốt icon/thừa chữ)
+document.querySelectorAll(".toggle-replies-btn").forEach(btn => {
     btn.addEventListener("click", function () {
-
         const id = this.dataset.id;
-
-        const box =
-            document.getElementById(
-                "children-" + id
-            );
+        const box = document.getElementById("children-" + id);
 
         if (!box) return;
 
-        if (box.style.display === "none") {
+        const total = box.querySelectorAll(".reply-item").length;
 
+        if (box.style.display === "none" || box.style.display === "") {
             box.style.display = "block";
-
-            this.innerText = "Ẩn phản hồi";
-
+            updateToggleBtnText(this, true, total);
         } else {
-
             box.style.display = "none";
-
-            const total =
-                box.querySelectorAll(".reply-item").length;
-
-            this.innerText =
-                `Xem ${total} phản hồi`;
+            updateToggleBtnText(this, false, total);
         }
-
     });
-
 });
+
 // 9. Thêm Watchlist
-const watchlistBtn =
-    document.querySelector(".watchlist-btn");
-
-if(watchlistBtn)
-{
-    watchlistBtn.addEventListener(
-        "click",
-        function(e)
-        {
-            e.preventDefault();
-
-            fetch(
-                WEB_ROOT +
-                "/ChiTietPhimController/themWatchlist",
-                {
-                    method:"POST",
-                    headers:{
-                        "Content-Type":
-                        "application/x-www-form-urlencoded"
-                    },
-                    body:
-                        "maphim=" +
-                        encodeURIComponent(MA_PHIM)
-                }
-            )
-            .then(res => res.json())
-            .then(data => {
-
-                if(data.success)
-                {
-                    showToast(
-                        "Đã thêm vào Watchlist!"
-                    );
-                }
-                else
-                {
-                    showToast(
-                        data.message
-                    );
-                }
-
-            });
-        }
-    );
-}
-// 10. Thêm Yêu Thích
-const favoriteBtn =
-    document.querySelector(".favorite-btn");
-
-if(favoriteBtn)
-{
-    favoriteBtn.addEventListener(
-        "click",
-        function(e)
-        {
-            e.preventDefault();
-
-            fetch(
-                WEB_ROOT +
-                "/ChiTietPhimController/toggleYeuThich",
-                {
-                    method:"POST",
-                    headers:{
-                        "Content-Type":
-                        "application/x-www-form-urlencoded"
-                    },
-                    body:
-                        "maphim=" +
-                        encodeURIComponent(MA_PHIM)
-                }
-            )
-            .then(res => res.json())
-            .then(data => {
-
-                if(data.success)
-                {
-                    if(data.action === "add")
-                    {
-                        favoriteBtn.classList.add("active");
-
-                        showToast(
-                            "Đã thêm vào yêu thích!"
-                        );
-                    }
-                    else
-                    {
-                        favoriteBtn.classList.remove("active");
-
-                        showToast(
-                            "Đã xóa khỏi yêu thích!"
-                        );
-                    }
-                }
-                else
-                {
-                    showToast(data.message);
-                }
-
-            });
-        }
-    );
-}
-// 11. mở menu ...
-document.addEventListener("click", function(e)
-{
-    const btn =
-        e.target.closest(".comment-menu-btn");
-
-    document
-        .querySelectorAll(".comment-dropdown")
-        .forEach(menu =>
-            menu.classList.remove("show")
-        );
-
-    if(btn)
-    {
-        e.stopPropagation();
-
-        btn.nextElementSibling
-            .classList.add("show");
-    }
-});
-// 12 . Xóa bình luận
-document.addEventListener(
-    "click",
-    function(e)
-    {
-        const deleteBtn =
-            e.target.closest(
-                ".delete-comment-btn"
-            );
-
-        if(!deleteBtn) return;
-
-        e.stopPropagation();
-
-        if(
-            !confirm(
-                "Bạn có chắc muốn xóa bình luận này?"
-            )
-        )
-        {
-            return;
-        }
-
-        const maBinhLuan =
-            deleteBtn.dataset.id;
-
-        fetch(
-            WEB_ROOT +
-            "/ChiTietPhimController/xoaBinhLuan",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type":
-                    "application/x-www-form-urlencoded"
-                },
-                body:
-                    "mabinhluan=" +
-                    encodeURIComponent(
-                        maBinhLuan
-                    )
-            }
-        )
-        .then(res => res.text())
-        .then(data => {
-
-            console.log(data);
-
-            let result;
-
-            try
-            {
-                result =
-                    JSON.parse(data);
-            }
-            catch(error)
-            {
-                console.log(
-                    "Response lỗi:",
-                    data
-                );
-
-                showToast(
-                    "Có lỗi xảy ra!"
-                );
-
-                return;
-            }
-
-            if(result.success)
-            {
-                const replyItem =
-                    deleteBtn.closest(
-                        ".reply-item"
-                    );
-
-                const commentItem =
-                    deleteBtn.closest(
-                        ".comment-item"
-                    );
-
-                if(replyItem)
-                {
-                    replyItem.remove();
-                }
-                else if(commentItem)
-                {
-                    commentItem.remove();
-                }
-
-                const countEl =
-                    document.getElementById(
-                        "comment-count"
-                    );
-
-                if(countEl)
-                {
-                    countEl.textContent =
-                        Math.max(
-                            0,
-                            parseInt(
-                                countEl.textContent
-                            ) - 1
-                        );
-                }
-
-                showToast(
-                    "Đã xóa bình luận!"
-                );
-            }
-            else
-            {
-                showToast(
-                    result.message ||
-                    "Xóa thất bại!"
-                );
-            }
-
+const watchlistBtn = document.querySelector(".watchlist-btn");
+if (watchlistBtn) {
+    watchlistBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        fetch(WEB_ROOT + "/ChiTietPhimController/themWatchlist", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "maphim=" + encodeURIComponent(MA_PHIM)
         })
-        .catch(error => {
-
-            console.log(error);
-
-            showToast(
-                "Có lỗi xảy ra!"
-            );
-
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast("Đã thêm vào Watchlist!");
+            } else {
+                showToast(data.message);
+            }
         });
+    });
+}
+
+// 10. Thêm Yêu Thích
+const favoriteBtn = document.querySelector(".favorite-btn");
+if (favoriteBtn) {
+    favoriteBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        fetch(WEB_ROOT + "/ChiTietPhimController/toggleYeuThich", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "maphim=" + encodeURIComponent(MA_PHIM)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                if (data.action === "add") {
+                    favoriteBtn.classList.add("active");
+                    showToast("Đã thêm vào yêu thích!");
+                } else {
+                    favoriteBtn.classList.remove("active");
+                    showToast("Đã xóa khỏi yêu thích!");
+                }
+            } else {
+                showToast(data.message);
+            }
+        });
+    });
+}
+
+// 11. mở menu ...
+document.addEventListener("click", function(e) {
+    const btn = e.target.closest(".comment-menu-btn");
+    document.querySelectorAll(".comment-dropdown").forEach(menu => menu.classList.remove("show"));
+
+    if (btn) {
+        e.stopPropagation();
+        btn.nextElementSibling.classList.add("show");
     }
-);
-// 13. Sửa bình luận
-document.addEventListener("click", function(e)
-{
-    const editBtn =
-        e.target.closest(
-            ".edit-comment-btn"
-        );
-
-    if(!editBtn) return;
-
-    const commentItem =
-        editBtn.closest(
-            ".comment-content"
-        );
-
-    const textDiv =
-        commentItem.querySelector(
-            ".comment-text"
-        );
-
-    const oldContent =
-        textDiv.innerText.trim();
-
-    textDiv.innerHTML =
-    `
-    <textarea
-        class="edit-comment-input"
-        rows="3">${oldContent}</textarea>
-
-    <div class="edit-actions">
-        <button
-            class="save-comment-btn"
-            data-id="${editBtn.dataset.id}">
-            Lưu
-        </button>
-
-        <button
-            class="cancel-edit-btn">
-            Hủy
-        </button>
-    </div>
-    `;
 });
-document.addEventListener(
-    "click",
-    function(e)
-{
-    const cancelBtn =
-        e.target.closest(
-            ".cancel-edit-btn"
-        );
 
-    if(!cancelBtn) return;
+// 12 . Xóa bình luận
+document.addEventListener("click", function(e) {
+    const deleteBtn = e.target.closest(".delete-comment-btn");
+    if (!deleteBtn) return;
 
+    e.stopPropagation();
+
+    if (!confirm("Bạn có chắc muốn xóa bình luận này?")) return;
+
+    const maBinhLuan = deleteBtn.dataset.id;
+
+    fetch(WEB_ROOT + "/ChiTietPhimController/xoaBinhLuan", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "mabinhluan=" + encodeURIComponent(maBinhLuan)
+    })
+    .then(res => res.json()) // Sửa trực tiếp thành res.json() vì backend trả về JSON sạch
+    .then(result => {
+        if (result.success) {
+            const replyItem = deleteBtn.closest(".reply-item");
+            const commentItem = deleteBtn.closest(".comment-item");
+
+            if (replyItem) replyItem.remove();
+            else if (commentItem) commentItem.remove();
+
+            const countEl = document.getElementById("comment-count");
+            if (countEl) {
+                countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+            }
+            showToast("Đã xóa bình luận!");
+        } else {
+            showToast(result.message || "Xóa thất bại!");
+        }
+    })
+    .catch(error => {
+        console.error("Lỗi:", error);
+        showToast("Có lỗi xảy ra!");
+    });
+});
+
+// 13. Sửa bình luận
+document.addEventListener("click", function(e) {
+    const editBtn = e.target.closest(".edit-comment-btn");
+    if (!editBtn) return;
+
+    const commentItem = editBtn.closest(".comment-content");
+    const textDiv = commentItem.querySelector(".comment-text");
+    const oldContent = textDiv.innerText.trim();
+
+    textDiv.innerHTML = `
+    <textarea class="edit-comment-input" rows="3">${oldContent}</textarea>
+    <div class="edit-actions">
+        <button class="save-comment-btn" data-id="${editBtn.dataset.id}">Lưu</button>
+        <button class="cancel-edit-btn">Hủy</button>
+    </div>`;
+});
+
+document.addEventListener("click", function(e) {
+    const cancelBtn = e.target.closest(".cancel-edit-btn");
+    if (!cancelBtn) return;
     location.reload();
 });
-document.addEventListener(
-    "click",
-    function(e)
-{
-    const saveBtn =
-        e.target.closest(
-            ".save-comment-btn"
-        );
 
-    if(!saveBtn) return;
+document.addEventListener("click", function(e) {
+    const saveBtn = e.target.closest(".save-comment-btn");
+    if (!saveBtn) return;
 
-    const wrapper =
-        saveBtn.closest(
-            ".comment-text"
-        );
+    const wrapper = saveBtn.closest(".comment-text");
+    const content = wrapper.querySelector(".edit-comment-input").value.trim();
 
-    const content =
-        wrapper.querySelector(
-            ".edit-comment-input"
-        ).value.trim();
-
-    if(content === "")
-    {
-        showToast(
-            "Nội dung không được để trống"
-        );
+    if (content === "") {
+        showToast("Nội dung không được để trống");
         return;
     }
 
-    fetch(
-        WEB_ROOT +
-        "/ChiTietPhimController/suaBinhLuan",
-        {
-            method:"POST",
-            headers:{
-                "Content-Type":
-                "application/x-www-form-urlencoded"
-            },
-            body:
-                "mabinhluan=" +
-                encodeURIComponent(
-                    saveBtn.dataset.id
-                )
-                +
-                "&noidung=" +
-                encodeURIComponent(
-                    content
-                )
-        }
-    )
+    fetch(WEB_ROOT + "/ChiTietPhimController/suaBinhLuan", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "mabinhluan=" + encodeURIComponent(saveBtn.dataset.id) + "&noidung=" + encodeURIComponent(content)
+    })
     .then(res => res.json())
-    .then(data =>
-    {
-        if(data.success)
-        {
-            wrapper.innerHTML =
-                content;
-
-            showToast(
-                "Đã cập nhật bình luận!"
-            );
+    .then(data => {
+        if (data.success) {
+            wrapper.innerHTML = content;
+            showToast("Đã cập nhật bình luận!");
         }
     });
 });
+
 // 14. Báo cáo bình luận
 let reportCommentId = null;
 
-document.addEventListener(
-    "click",
-    function(e)
-{
-    const btn =
-        e.target.closest(
-            ".report-comment-btn"
-        );
+document.addEventListener("click", function(e) {
+    const btn = e.target.closest(".report-comment-btn");
+    if (!btn) return;
 
-    if(!btn) return;
-
-    reportCommentId =
-        btn.dataset.id;
-
-    document
-        .getElementById(
-            "reportCommentModal"
-        )
-        .classList.add(
-            "active"
-        );
+    reportCommentId = btn.dataset.id;
+    document.getElementById("reportCommentModal").classList.add("active");
 });
-document
-.querySelector(
-    ".close-report-modal"
-)
-.addEventListener(
-    "click",
-    function()
-{
-    document
-    .getElementById(
-        "reportCommentModal"
-    )
-    .classList.remove(
-        "active"
-    );
-});
-document
-.getElementById(
-    "submitReportComment"
-)
-.addEventListener(
-    "click",
-    function()
-{
-    const content =
-        document
-        .getElementById(
-            "reportCommentContent"
-        )
-        .value
-        .trim();
 
-    if(content === "")
-    {
-        showToast(
-            "Nhập lý do báo cáo"
-        );
+document.querySelector(".close-report-modal").addEventListener("click", function() {
+    document.getElementById("reportCommentModal").classList.remove("active");
+});
+
+document.getElementById("submitReportComment").addEventListener("click", function() {
+    const content = document.getElementById("reportCommentContent").value.trim();
+
+    if (content === "") {
+        showToast("Nhập lý do báo cáo");
         return;
     }
 
-    fetch(
-        WEB_ROOT +
-        "/ChiTietPhimController/baoCaoBinhLuan",
-        {
-            method:"POST",
-            headers:{
-                "Content-Type":
-                "application/x-www-form-urlencoded"
-            },
-            body:
-                "mabinhluan="
-                + reportCommentId
-                + "&noidung="
-                + encodeURIComponent(
-                    content
-                )
-        }
-    )
+    fetch(WEB_ROOT + "/ChiTietPhimController/baoCaoBinhLuan", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "mabinhluan=" + reportCommentId + "&noidung=" + encodeURIComponent(content)
+    })
     .then(res => res.json())
-    .then(data =>
-    {
-        if(data.success)
-        {
-            showToast(
-                "Đã gửi báo cáo"
-            );
-
-            document
-            .getElementById(
-                "reportCommentModal"
-            )
-            .classList.remove(
-                "active"
-            );
-
-            document
-            .getElementById(
-                "reportCommentContent"
-            )
-            .value = "";
+    .then(data => {
+        if (data.success) {
+            showToast("Đã gửi báo cáo");
+            document.getElementById("reportCommentModal").classList.remove("active");
+            document.getElementById("reportCommentContent").value = "";
         }
     });
 });

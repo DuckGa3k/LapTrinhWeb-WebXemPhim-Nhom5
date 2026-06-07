@@ -333,11 +333,34 @@ public function xoaYeuThich($maNguoiDung, $maPhim)
         ]
     );
 }
- public function xoaBinhLuan(
+public function xoaBinhLuan(
     $maBinhLuan,
     $maNguoiDung
 )
 {
+    // Xóa lượt thích/tương tác
+    $sql0 = "
+        DELETE FROM tuongtacbinhluan
+        WHERE Mabinhluan = ?
+    ";
+
+    $this->query(
+        $sql0,
+        [$maBinhLuan]
+    );
+
+    // Xóa báo cáo
+    $sql00 = "
+        DELETE FROM baocaobinhluan
+        WHERE Mabinhluan = ?
+    ";
+
+    $this->query(
+        $sql00,
+        [$maBinhLuan]
+    );
+
+    // Xóa bình luận con
     $sql1 = "
         DELETE FROM binhluan
         WHERE Mabinhluancha = ?
@@ -348,6 +371,7 @@ public function xoaYeuThich($maNguoiDung, $maPhim)
         [$maBinhLuan]
     );
 
+    // Xóa bình luận cha
     $sql2 = "
         DELETE FROM binhluan
         WHERE Mabinhluan = ?

@@ -100,7 +100,7 @@ $this->data['sub_content']['tongBinhLuan']
     );
 
     echo json_encode([
-        'success' => true
+        'success' => true,
     ]);
 
     exit;
@@ -125,10 +125,10 @@ $this->data['sub_content']['tongBinhLuan']
         $maPhim,
         $maCha
     );
-
     echo json_encode([
         'success' => true,
         'ten' => $_SESSION['user_login']['Tenhienthi'],
+        'avatar' => $_SESSION['user_login']['Avatar'] ?? '',
         'noiDung' => $noiDung,
         'ngayTao' => date('Y-m-d H:i:s')
     ]);
