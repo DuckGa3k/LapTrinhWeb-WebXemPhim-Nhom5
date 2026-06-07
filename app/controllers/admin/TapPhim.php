@@ -95,7 +95,7 @@
             }else{
                 $valid_data = $validator['valid_data'];
                 $result = $this->TapPhimModel->themTapPhim($valid_data);
-                if($result['success']){
+                if($result['success']){ 
                     $ma_tap_phim = $result['ma_tap_phim'];
                     // tải video lên cloudinary
                     $upload_video_tap_phim_result = CloudinaryHelper::uploadResource($_FILES['video-tap-phim']['tmp_name'], "video");

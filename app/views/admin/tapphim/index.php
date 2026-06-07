@@ -27,7 +27,7 @@
              <div>
                  <span class="badge bg-primary mb-1"><?php echo $thong_tin_phim['Dangphim'] == 0 ? "Phim lẻ" : "Phim bộ"; ?></span>
                  <h3 class="mb-0 fw-bold"><?php echo htmlspecialchars($thong_tin_phim['Tenphim']) ?></h3>
-                 <small><?php echo empty($thong_tin_phim['Tenkhac']) == false ? htmlspecialchars($thong_tin_phim['Tenkhac']) : "Không có" ?></small><br>
+                 <small><?php echo empty($thong_tin_phim['Tenkhac']) == false ? htmlspecialchars($thong_tin_phim['Tenkhac']) : "Không có tên khác" ?></small><br>
                  <small>Mã phim: <?php echo htmlspecialchars($thong_tin_phim['Maphim']); ?> • Tổng số tập hiện có: <span class="text-white fw-bold"><?php echo $thong_tin_phim['Sotaphienco'] ?> tập</span></small>
              </div>
              <a href="<?php echo _WEB_ROOT . "/admin/phim/index" ?>" class="btn btn-outline-light btn-sm ms-auto"><i class="fas fa-arrow-left me-1"></i> Quay lại DS Phim</a>
